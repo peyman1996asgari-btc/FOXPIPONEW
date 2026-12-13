@@ -1,0 +1,97 @@
+name: Import ZIP release
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['**.zip']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: foxpipo-zip-import
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Refuse to touch the old 0.17 repository
+        run: |
+          if [ -f config/app.config.js ]; then
+            echo "::error::This is the old 0.17 project. Use a NEW repository for 0.18."
+            exit 1
+          fi
+
+      - name: Find and extract ZIP
+        id: z
+        run: |
+          set -euo pipefail
+          ZIP="$(find . -type f -iname '*.zip' ! -path './.git/*' | sort -V | tail -n1)"
+          if [ -z "$ZIP" ]; then
+            if [ "${{ github.event_name }}" = "push" ]; then echo "No ZIP, nothing to do."; exit 0; fi
+            echo "::error::No ZIP found."; exit 1
+          fi
+          if unzip -Z1 "$ZIP" | grep -E '(^/|(^|/)\.\.(/|$))'; then
+            echo "::error::Unsafe path in ZIP."; exit 1
+          fi
+          rm -rf /tmp/imp && mkdir -p /tmp/imp
+          unzip -q "$ZIP" -d /tmp/imp
+          PKG="$(find /tmp/imp -name package.json ! -path '*/node_modules/*' -exec grep -l '"name": "foxpipo"' {} + | head -n1 || true)"
+          if [ -z "$PKG" ]; then echo "::error::FOXPIPO 0.18 project not found in ZIP."; exit 1; fi
+          SRC="$(dirname "$PKG")"
+          rm -rf "$SRC/.git" "$SRC/.github"
+          echo "src=$SRC" >> "$GITHUB_OUTPUT"
+          echo "zip=$ZIP" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-node@v4
+        if: steps.z.outputs.src != ''
+        with:
+          node-version: 'lts/*'
+
+      - name: Replace project files
+        if: steps.z.outputs.src != ''
+        run: |
+          set -euo pipefail
+          [ -f package.json ] && cp package.json /tmp/old-package.json
+          [ -f package-lock.json ] && cp package-lock.json /tmp/old-lock.json
+          git ls-files -z | { grep -zv '^\.github/' || true; } | xargs -0 -r git rm -q -f
+          rm -f "${{ steps.z.outputs.zip }}"
+          cp -a "${{ steps.z.outputs.src }}/." ./
+          [ -f package-lock.json ] || { [ -f /tmp/old-lock.json ] && cp /tmp/old-lock.json package-lock.json; } || true
+          # keep already installed versions
+          node -e '
+            const fs = require("fs");
+            if (!fs.existsSync("/tmp/old-package.json")) process.exit(0);
+            const old = JSON.parse(fs.readFileSync("/tmp/old-package.json"));
+            const pkg = JSON.parse(fs.readFileSync("package.json"));
+            for (const k of ["dependencies", "devDependencies"])
+              if (old[k]) pkg[k] = { ...old[k], ...pkg[k] };
+            fs.writeFileSync("package.json", JSON.stringify(pkg, null, 2) + "\n");
+          '
+
+      - name: Install packages
+        if: steps.z.outputs.src != ''
+        run: |
+          if grep -q '"devDependencies"' package.json; then npm install; else npm run setup; fi
+
+      - name: Check project
+        if: steps.z.outputs.src != ''
+        run: npm run check
+
+      - name: Publish to main
+        if: steps.z.outputs.src != ''
+        run: |
+          set -euo pipefail
+          git config user.name "foxpipo-bot"
+          git config user.email "foxpipo-bot@users.noreply.github.com"
+          git add -A -- . ':!.github'
+          git diff --cached --quiet && exit 0
+          git commit -m "Import FOXPIPO from ZIP"
+          git push origin HEAD:main
