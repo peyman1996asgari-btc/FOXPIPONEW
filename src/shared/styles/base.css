@@ -1,0 +1,10 @@
+/* Colors, spacing and fonts come from tokens.css in M1. */
+body {
+  margin: 0;
+}
+
+main {
+  display: grid;
+  place-items: center;
+  min-block-size: 100vh;
+}
