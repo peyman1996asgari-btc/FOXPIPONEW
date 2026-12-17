@@ -1,0 +1,204 @@
+name: Import ZIP
+
+# Usage: upload ONE .zip of the whole project to the repository root (Add file > Upload files).
+# This workflow unpacks it, replaces the project files, removes the zip, commits, then starts CI and the site deploy.
+on:
+  push:
+    branches: [main]
+    paths: ['*.zip']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: import-zip
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main          # always the latest main, so queued uploads never conflict
+          fetch-depth: 0
+
+      - name: Pick the newest ZIP
+        id: pick
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          zips=( *.zip )
+          if [ ${#zips[@]} -eq 0 ]; then
+            echo "No ZIP in the repository root. Nothing to do."
+            echo "found=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          newest=""; t=0
+          for f in "${zips[@]}"; do
+            ct=$(git log -1 --format=%ct -- "$f" || echo 0)
+            if [ "${ct:-0}" -ge "$t" ]; then t=${ct:-0}; newest="$f"; fi
+          done
+          echo "found=true" >> "$GITHUB_OUTPUT"
+          echo "zip=$newest" >> "$GITHUB_OUTPUT"
+          echo "Using: $newest"
+
+      - name: Validate and unpack (nothing is copied yet)
+        if: steps.pick.outputs.found == 'true'
+        id: unpack
+        env:
+          ZIP: ${{ steps.pick.outputs.zip }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, re, stat, sys, zipfile
+          zip_path = os.environ["ZIP"]
+          dest = os.path.join(os.environ["RUNNER_TEMP"], "unzipped")
+          os.makedirs(dest, exist_ok=True)
+
+          def fail(msg):
+              print(f"::error::{msg}")
+              sys.exit(1)
+
+          try:
+              z = zipfile.ZipFile(zip_path)
+          except zipfile.BadZipFile:
+              fail("This file is not a valid ZIP. Nothing was changed.")
+          infos = z.infolist()
+          if len(infos) > 5000:
+              fail("ZIP has more than 5000 entries. Nothing was changed.")
+          if sum(i.file_size for i in infos) > 300 * 1024 * 1024:
+              fail("ZIP is larger than 300 MB when unpacked. Nothing was changed.")
+          for i in infos:
+              n = i.filename
+              parts = n.replace("\\", "/").split("/")
+              if n.startswith("/") or ".." in parts or re.match(r"^[A-Za-z]:", n):
+                  fail(f"Unsafe path in ZIP: {n}. Nothing was changed.")
+              if stat.S_ISLNK(i.external_attr >> 16):
+                  fail(f"Symbolic link in ZIP: {n}. Nothing was changed.")
+          for i in infos:
+              rel = i.filename.replace("\\", "/")
+              target = os.path.join(dest, *[p for p in rel.split("/") if p])
+              if i.is_dir() or rel.endswith("/"):
+                  os.makedirs(target, exist_ok=True)
+                  continue
+              os.makedirs(os.path.dirname(target), exist_ok=True)
+              with z.open(i) as r, open(target, "wb") as w:
+                  w.write(r.read())
+
+          # Find the project root: the shallowest folder that has package.json and src/app/main.tsx
+          cands = []
+          for root, dirs, files in os.walk(dest):
+              dirs[:] = [d for d in dirs if d not in ("node_modules", "__MACOSX", ".git")]
+              if "package.json" in files and os.path.isfile(os.path.join(root, "src", "app", "main.tsx")):
+                  cands.append(root)
+          if not cands:
+              fail("FOXPIPO project not found in ZIP (package.json and src/app/main.tsx are required). Upload the whole project ZIP. Nothing was changed.")
+          depth = lambda p: p[len(dest):].count(os.sep)
+          best = min(depth(c) for c in cands)
+          top = [c for c in cands if depth(c) == best]
+          if len(top) != 1:
+              fail("More than one project found in ZIP. Nothing was changed.")
+          root = top[0]
+          with open(os.path.join(root, "package.json"), encoding="utf-8") as f:
+              pkg = json.load(f)
+          if pkg.get("name") != "foxpipo":
+              fail(f'package.json name is "{pkg.get("name")}", expected "foxpipo". Wrong project? Nothing was changed.')
+          print("Project root in ZIP:", root[len(dest):] or "/")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write(f"root={root}\n")
+          PY
+
+      - name: Replace project files
+        if: steps.pick.outputs.found == 'true'
+        env:
+          ROOT: ${{ steps.unpack.outputs.root }}
+          ZIP: ${{ steps.pick.outputs.zip }}
+        run: |
+          python3 - <<'PY'
+          import os, shutil, sys
+          src = os.environ["ROOT"]
+          SKIP_DIRS = {"node_modules", "dist", "__MACOSX", ".git"}
+          TOP_SKIP = {".git", ".github"}          # never touched
+
+          def listing(base, top_skip):
+              out = set()
+              for root, dirs, files in os.walk(base):
+                  rel_root = os.path.relpath(root, base)
+                  dirs[:] = [d for d in dirs if d not in SKIP_DIRS and not (rel_root == "." and d in top_skip)]
+                  for f in files:
+                      rel = os.path.normpath(os.path.join(rel_root, f))
+                      if f == ".DS_Store" or (rel_root == "." and f.endswith(".zip")):
+                          continue
+                      out.add(rel)
+              return out
+
+          def protected(rel):
+              # never deleted when missing from the ZIP: top-level dotfiles, lockfile, existing DB migrations
+              top = rel.split(os.sep)[0]
+              return top.startswith(".") or rel == "package-lock.json" or rel.startswith(os.path.join("supabase", "migrations") + os.sep)
+
+          new = listing(src, TOP_SKIP)
+          old = listing(".", TOP_SKIP)
+          deleted = [f for f in old - new if not protected(f)]
+          if len(old) >= 10 and len(deleted) > len(old) / 2 and "force" not in os.environ["ZIP"].lower():
+              print(f"::error::This ZIP would delete {len(deleted)} of {len(old)} files. It looks like a partial ZIP, so nothing was changed. "
+                    "Upload the whole project, or put the word 'force' in the ZIP file name if this is intended.")
+              sys.exit(1)
+          for f in deleted:
+              os.remove(f)
+          for f in new:
+              os.makedirs(os.path.dirname(f) or ".", exist_ok=True)
+              shutil.copy2(os.path.join(src, f), f)
+          # remove folders left empty
+          for root, dirs, files in os.walk(".", topdown=False):
+              if root == "." or root.startswith(("./.git", "./.github")):
+                  continue
+              if not os.listdir(root):
+                  os.rmdir(root)
+          print(f"copied {len(new)} files, deleted {len(deleted)} files not in the ZIP")
+          PY
+
+      - name: Commit
+        if: steps.pick.outputs.found == 'true'
+        id: commit
+        env:
+          ZIP: ${{ steps.pick.outputs.zip }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          git rm -q --ignore-unmatch -- *.zip
+          git add -A
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "### ZIP import: no changes (the project already matches \`$ZIP\`)." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git diff --cached --shortstat >> "$GITHUB_STEP_SUMMARY" || true
+          if git diff --cached --name-only | grep -qv '\.zip$'; then
+            echo "project=true" >> "$GITHUB_OUTPUT"
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Import project ZIP: $ZIP"
+          for i in 1 2 3; do
+            git push origin HEAD:main && break
+            git pull --rebase origin main
+          done
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          {
+            echo "### ZIP import done: \`$ZIP\`"
+            echo
+            echo "CI and the site deploy were started. Watch the Actions tab."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Start CI and site deploy
+        if: steps.commit.outputs.project == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Pushes made with the built-in token do not trigger other workflows, so start them explicitly.
+          gh workflow run ci.yml --ref main
+          gh workflow run pages.yml --ref main
