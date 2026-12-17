@@ -43,9 +43,9 @@
   --color-success: #2ecc71;
 
   /* Typography (VDS section 05). */
-  --font-family-fa: Vazirmatn, 'Exo 2', Inter, system-ui, sans-serif;
-  --font-family-latin: 'Exo 2', Inter, Vazirmatn, system-ui, sans-serif;
-  --font-family-brand: 'Exo 2', Inter, system-ui, sans-serif;
+  --font-family-fa: 'Vazirmatn', 'Exo 2', 'Inter', system-ui, sans-serif;
+  --font-family-latin: 'Exo 2', 'Inter', 'Vazirmatn', system-ui, sans-serif;
+  --font-family-brand: 'Exo 2', 'Inter', system-ui, sans-serif;
   --font-size-caption: 13px;
   --font-size-body: 15px;
   --font-size-h3: 18px;
