@@ -1,6 +1,7 @@
 /* Light is the supported alternate theme. Values: VDS section 03 (proposed), adjusted where contrast was below 4.5:1. */
 :root[data-theme='light'] {
   color-scheme: light;
+
   --color-bg-canvas: #f4f7fc;
   --color-bg-surface: #fff;
   --color-bg-elevated: #eaf0f8;
