@@ -200,5 +200,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           # Pushes made with the built-in token do not trigger other workflows, so start them explicitly.
-          gh workflow run ci.yml --ref main
-          gh workflow run pages.yml --ref main
+          # A failure here must not turn the import red: the files are already committed.
+          gh workflow run pages.yml --ref main || echo "::warning::Could not start the site deploy (pages.yml needs a workflow_dispatch trigger)."
+          gh workflow run ci.yml --ref main || echo "::warning::Could not start CI (ci.yml needs a workflow_dispatch trigger)."
