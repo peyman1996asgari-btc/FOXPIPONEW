@@ -1,6 +1,7 @@
 /* Dark is the default theme. Values: VDS section 03. */
 :root {
   color-scheme: dark;
+
   --color-bg-canvas: #0a0e1a;
   --color-bg-surface: #121a2e;
   --color-bg-elevated: #17243b;
