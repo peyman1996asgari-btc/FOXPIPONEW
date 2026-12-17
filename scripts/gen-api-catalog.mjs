@@ -3,7 +3,8 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 const dir = 'supabase/migrations';
 const out = 'docs/API_CATALOG.md';
 const rows = [];
-for (const file of readdirSync(dir).filter((f) => f.endsWith('.sql')).sort()) {
+const files = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.sql')).sort() : [];
+for (const file of files) {
   const module = file.match(/^\d{14}_(.+?)__/)?.[1] ?? '?';
   const sql = readFileSync(`${dir}/${file}`, 'utf8');
   for (const [, type, name] of sql.matchAll(/create\s+(?:or\s+replace\s+)?(table|function)\s+(?:public\.)?(\w+)/gi))
