@@ -1,0 +1,10 @@
+.shell {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100dvh;
+  background: var(--color-bg-canvas);
+}
+
+.main {
+  flex: 1;
+}

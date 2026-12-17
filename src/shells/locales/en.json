@@ -1,0 +1,182 @@
+{
+  "public": {
+    "skip": "Skip to main content",
+    "nav": {
+      "label": "Page sections",
+      "principles": "Principles",
+      "features": "Features",
+      "preview": "Preview",
+      "how": "How it helps"
+    },
+    "header": {
+      "login": "Log in",
+      "openMenu": "Open menu",
+      "menuTitle": "Menu",
+      "closeMenu": "Close menu"
+    },
+    "hero": {
+      "eyebrow": "Trade Smarter. Grow Stronger.",
+      "title": "A calm, precise companion for your trading journey",
+      "subtitle": "A journal, education and risk support in one organized place, so you can record your decisions carefully and always keep capital preservation first.",
+      "ctaPrimary": "Get started",
+      "ctaSecondary": "Our principles"
+    },
+    "principles": {
+      "title": "Our four principles",
+      "subtitle": "Every part of FOXPIPO is built on these.",
+      "items": {
+        "accuracy": {
+          "title": "Accuracy",
+          "text": "Data and labels are clear and dependable, with no decorative numbers."
+        },
+        "education": {
+          "title": "Education",
+          "text": "We aim at learning and skill growth, not at encouraging more trades."
+        },
+        "risk": {
+          "title": "Risk discipline",
+          "text": "Protecting capital always comes before profit."
+        },
+        "transparency": {
+          "title": "Transparency",
+          "text": "We show what exists and never promise more than that."
+        }
+      }
+    },
+    "features": {
+      "title": "What is coming",
+      "subtitle": "These capabilities are switched on one by one, after full testing.",
+      "soon": "Coming soon",
+      "items": {
+        "journal": {
+          "title": "Trading journal",
+          "text": "Record decisions, reasons and outcomes in one organized, private place."
+        },
+        "education": {
+          "title": "Education",
+          "text": "Clear, step-by-step learning content for traders."
+        },
+        "risk": {
+          "title": "Risk support",
+          "text": "Gentle reminders to follow the risk rules you set for yourself."
+        }
+      }
+    },
+    "preview": {
+      "title": "A look at the workspace",
+      "text": "A calm, readable, data-first workspace with the same quality on mobile and desktop.",
+      "caption": "Sample layout; data appears once the modules are enabled.",
+      "widgetJournal": "Journal",
+      "widgetAlerts": "Alerts",
+      "widgetRisk": "Risk"
+    },
+    "how": {
+      "title": "How it helps",
+      "subtitle": "A simple, responsible path.",
+      "steps": {
+        "record": {
+          "title": "Record",
+          "text": "Write down every decision with its reasons and context."
+        },
+        "review": {
+          "title": "Review",
+          "text": "Look back calmly and see your own patterns."
+        },
+        "improve": {
+          "title": "Improve",
+          "text": "Refine your rules and move forward with discipline."
+        }
+      }
+    },
+    "cta": {
+      "title": "Ready for the first step?",
+      "text": "No rush and no promise of profit; just a companion for better decisions.",
+      "button": "Enter FOXPIPO"
+    },
+    "footer": {
+      "tagline": "Trade Smarter. Grow Stronger.",
+      "notice": "Trading in financial markets involves risk and you may lose part or all of your capital. FOXPIPO content is educational and is not financial or investment advice.",
+      "product": "Product",
+      "account": "Account",
+      "login": "Log in",
+      "register": "Sign up",
+      "rights": "© {{year}} FOXPIPO. All rights reserved."
+    },
+    "notFound": {
+      "title": "Page not found",
+      "text": "Check the address or go back to the home page."
+    }
+  },
+  "auth": {
+    "brandTitle": "Welcome to FOXPIPO",
+    "brandText": "Trade Smarter. Grow Stronger.",
+    "placeholderTitle": "Log in and sign up",
+    "placeholderText": "The sign-in form is built in the next step."
+  },
+  "app": {
+    "skip": "Skip to main content",
+    "primaryNav": "Main navigation",
+    "menu": "Menu",
+    "more": "More",
+    "closeMenu": "Close menu",
+    "collapse": "Collapse sidebar",
+    "expand": "Expand sidebar",
+    "title": "Workspace",
+    "notifications": "Notifications",
+    "profile": "Profile",
+    "menuItems": {
+      "home": "Home",
+      "journal": "Journal",
+      "education": "Education",
+      "tools": "Tools",
+      "settings": "Settings"
+    },
+    "home": {
+      "title": "Home",
+      "placeholder": "This area fills up as modules are enabled.",
+      "overview": "Overview",
+      "journal": "Journal",
+      "alerts": "Alerts",
+      "risk": "Risk"
+    },
+    "comingSoon": {
+      "title": "This area is coming soon",
+      "text": "We are working on it and will release it after full testing."
+    }
+  },
+  "admin": {
+    "skip": "Skip to main content",
+    "primaryNav": "Admin navigation",
+    "menu": "Menu",
+    "more": "More",
+    "closeMenu": "Close menu",
+    "collapse": "Collapse sidebar",
+    "expand": "Expand sidebar",
+    "title": "Admin panel",
+    "notifications": "Notifications",
+    "profile": "Profile",
+    "menuItems": {
+      "overview": "Overview",
+      "modules": "Modules",
+      "users": "Users",
+      "audit": "Audit log"
+    },
+    "home": {
+      "title": "Overview",
+      "modulesTitle": "Sample modules",
+      "caption": "Sample module list",
+      "moduleColumn": "Module",
+      "statusColumn": "Status",
+      "emptyTitle": "No modules registered",
+      "errorTitle": "Could not load the list"
+    },
+    "modules": {
+      "journal": "Journal",
+      "sessions": "Sessions"
+    },
+    "comingSoon": {
+      "title": "This area is coming soon",
+      "text": "Full management is built in later versions."
+    }
+  }
+}

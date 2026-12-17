@@ -1,0 +1,33 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  background: var(--color-bg-surface);
+  border: var(--border-width) solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+}
+
+.header {
+  padding-block: var(--space-4) 0;
+  padding-inline: var(--space-4);
+}
+
+.title {
+  font-size: var(--font-size-h3);
+}
+
+.body {
+  flex: 1;
+  padding: var(--space-4);
+}
+
+/* A widget never needs more columns than the grid has: the span applies from medium (2 columns) and up. */
+@media (width >= 768px) {
+  .md {
+    grid-column: span 2;
+  }
+}
+
+.lg {
+  grid-column: 1 / -1;
+}

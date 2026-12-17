@@ -1,0 +1,29 @@
+/* Light is the supported alternate theme. Values: VDS section 03 (proposed), adjusted where contrast was below 4.5:1. */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --color-bg-canvas: #f4f7fc;
+  --color-bg-surface: #fff;
+  --color-bg-elevated: #eaf0f8;
+  --color-text-primary: #17243a;
+  --color-text-secondary: #5b6b84;
+  --color-border-subtle: #d8e1ef;
+  --color-border-accent: rgb(26 99 201 / 40%);
+  --color-action-text: #1a63c9;
+  --color-action-hover: #1f6fd6;
+  --color-accent-teal: #067478;
+  --color-gold-text: #876510;
+  --color-danger-text: #c42b44;
+  --color-danger-surface: rgb(255 90 110 / 12%);
+  --color-danger-border: rgb(196 43 68 / 50%);
+  --color-success-text: #1b7b44;
+  --color-overlay: rgb(23 36 58 / 55%);
+  --color-wordmark-top: #17243a;
+  --color-wordmark-mid: #4a4a3c;
+  --color-wordmark-bottom: #8f6710;
+  --ambient-blue: rgb(47 140 255 / 12%);
+  --ambient-teal: rgb(6 116 120 / 8%);
+  --ambient-coral: rgb(255 90 110 / 6%);
+  --color-mesh: #067478;
+  --shadow-popover: 0 8px 24px rgb(23 36 58 / 16%);
+  --shadow-glow: 0 0 24px rgb(47 140 255 / 22%);
+}

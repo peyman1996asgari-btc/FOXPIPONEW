@@ -1,0 +1,80 @@
+/* Theme-independent design tokens (VDS section 05 and 11). Colors that change per theme live in themes/. */
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --motion-fast: 120ms;
+  --motion-base: 200ms;
+  --motion-slow: 320ms;
+  --control-height: 40px;
+  --touch-target: 44px;
+  --control-height-large: 52px;
+  --target-size: var(--touch-target);
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+  --border-width: 1px;
+  --header-height: 64px;
+  --topbar-height-compact: 56px;
+  --bottom-nav-height: 64px;
+  --sidebar-width: 256px;
+  --rail-width: 72px;
+  --content-max-public: 1200px;
+  --content-max-app: 1280px;
+  --content-max-large: 1440px;
+  --content-max-xlarge: 1600px;
+  --z-header: 20;
+  --z-overlay: 40;
+
+  /* Locked brand colors (Brand Book v1.0): identical in both themes. */
+  --color-brand-coral: #ff5a6e;
+  --color-brand-gold: #e0b44c;
+  --color-action-primary: #2f8cff;
+  --color-on-action: #06101f;
+  --color-on-brand: #0a0e1a;
+  --color-success: #2ecc71;
+
+  /* Typography (VDS section 05). */
+  --font-family-fa: Vazirmatn, 'Exo 2', Inter, system-ui, sans-serif;
+  --font-family-latin: 'Exo 2', Inter, Vazirmatn, system-ui, sans-serif;
+  --font-family-brand: 'Exo 2', Inter, system-ui, sans-serif;
+  --font-size-caption: 13px;
+  --font-size-body: 15px;
+  --font-size-h3: 18px;
+  --font-size-h2: 24px;
+  --font-size-h1: 28px;
+  --line-height-body: 1.6;
+  --line-height-heading: 1.35;
+
+  /* Decoration intensity (VDS section 04). */
+  --mesh-opacity-public: 0.18;
+  --mesh-opacity-app: 0.04;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :root {
+    --target-size: var(--control-height);
+  }
+}
+
+@media (width >= 768px) {
+  :root {
+    --font-size-h1: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+    --motion-base: 0ms;
+    --motion-slow: 0ms;
+  }
+}

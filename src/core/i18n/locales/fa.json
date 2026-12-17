@@ -1,0 +1,26 @@
+{
+  "actions": {
+    "retry": "تلاش دوباره",
+    "close": "بستن",
+    "backHome": "بازگشت به صفحه اصلی"
+  },
+  "theme": {
+    "toLight": "تغییر به تم روشن",
+    "toDark": "تغییر به تم تیره"
+  },
+  "language": {
+    "toEn": "تغییر زبان به انگلیسی",
+    "toFa": "تغییر زبان به فارسی",
+    "codeEn": "EN",
+    "codeFa": "فا"
+  },
+  "states": {
+    "errorTitle": "مشکلی پیش آمد",
+    "emptyTitle": "هنوز چیزی اینجا نیست"
+  },
+  "status": {
+    "enabled": "فعال",
+    "disabled": "غیرفعال",
+    "updating": "در حال به‌روزرسانی"
+  }
+}

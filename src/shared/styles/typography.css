@@ -1,0 +1,28 @@
+:root {
+  --font-family-base: var(--font-family-fa);
+}
+
+:root[lang='en'] {
+  --font-family-base: var(--font-family-latin);
+}
+
+h1 {
+  font-size: var(--font-size-h1);
+  font-weight: 800;
+}
+
+h2 {
+  font-size: var(--font-size-h2);
+  font-weight: 700;
+}
+
+h3 {
+  font-size: var(--font-size-h3);
+  font-weight: 600;
+}
+
+h1,
+h2,
+h3 {
+  line-height: var(--line-height-heading);
+}

@@ -1,0 +1,166 @@
+import { useState } from 'react';
+import type { ReactNode } from 'react';
+import { Link, NavLink } from 'react-router';
+import { Icon } from '@/shared/icons';
+import type { IconName } from '@/shared/icons';
+import { BrandLogo, BrandMark, IconButton, Sheet, cx } from '@/shared/ui';
+import styles from './AppFrame.module.css';
+
+export interface NavItem {
+  id: string;
+  to: string;
+  label: string;
+  icon: IconName;
+  /** Match the exact path only (use for the home item). */
+  end?: boolean;
+}
+
+export interface AppFrameLabels {
+  skip: string;
+  primaryNav: string;
+  /** Title of the menu sheet and name of the menu button. */
+  menu: string;
+  /** Label of the last bottom-navigation item when more than four items exist. */
+  more: string;
+  closeMenu: string;
+  collapse: string;
+  expand: string;
+}
+
+export interface AppFrameProps {
+  /** app: collapsible sidebar and bottom navigation on compact. admin: sidebar always open from 1024 and a drawer on compact. */
+  variant: 'app' | 'admin';
+  /** Name of the area, shown in the top bar from medium up. */
+  title: string;
+  homeTo: string;
+  nav: NavItem[];
+  /** Right side of the top bar (controls, notifications, avatar). */
+  topbarEnd: ReactNode;
+  labels: AppFrameLabels;
+  children: ReactNode;
+}
+
+const COLLAPSE_KEY = 'sidebar.foxpipo';
+const BOTTOM_NAV_MAX = 4;
+
+function readCollapsed(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    return window.localStorage.getItem(COLLAPSE_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function saveCollapsed(value: boolean): void {
+  try {
+    window.localStorage.setItem(COLLAPSE_KEY, value ? '1' : '0');
+  } catch {
+    // Storage can be unavailable (private mode); the choice then lasts only for this visit.
+  }
+}
+
+const linkClass = ({ isActive }: { isActive: boolean }) => cx(styles.link, isActive && styles.active);
+
+/** Shell frame shared by the app and admin shells: sidebar, rail, top bar, bottom navigation and menu sheet. */
+export function AppFrame({ variant, title, homeTo, nav, topbarEnd, labels, children }: AppFrameProps) {
+  const [collapsed, setCollapsed] = useState<boolean>(() => variant === 'app' && readCollapsed());
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const isApp = variant === 'app';
+  const hasMore = isApp && nav.length > BOTTOM_NAV_MAX;
+  const bottomItems = hasMore ? nav.slice(0, BOTTOM_NAV_MAX) : nav;
+  const closeSheet = () => setSheetOpen(false);
+
+  const toggleCollapsed = () => {
+    const next = !collapsed;
+    setCollapsed(next);
+    saveCollapsed(next);
+  };
+
+  return (
+    <div className={styles.frame} data-variant={variant} data-collapsed={collapsed ? 'true' : 'false'}>
+      <a className={styles.skip} href="#main">
+        {labels.skip}
+      </a>
+
+      <aside className={styles.sidebar}>
+        <div className={styles.sidebarHead}>
+          <Link to={homeTo} className={styles.brandFull}>
+            <BrandLogo />
+          </Link>
+          <Link to={homeTo} className={styles.brandMini}>
+            <BrandMark />
+          </Link>
+        </div>
+        <nav className={styles.sidebarNav} aria-label={labels.primaryNav}>
+          {nav.map((item) => (
+            <NavLink key={item.id} to={item.to} end={item.end} className={linkClass} title={item.label}>
+              <Icon name={item.icon} />
+              <span className={styles.sidebarLabel}>{item.label}</span>
+            </NavLink>
+          ))}
+        </nav>
+        {isApp ? (
+          <div className={styles.collapse}>
+            <IconButton
+              label={collapsed ? labels.expand : labels.collapse}
+              icon={collapsed ? 'chevron-left' : 'chevron-right'}
+              flip
+              aria-expanded={!collapsed}
+              onClick={toggleCollapsed}
+            />
+          </div>
+        ) : null}
+      </aside>
+
+      <div className={styles.main}>
+        <header className={styles.topbar}>
+          <div className={styles.topbarStart}>
+            {!isApp ? (
+              <div className={styles.menuButton}>
+                <IconButton label={labels.menu} icon="menu" onClick={() => setSheetOpen(true)} />
+              </div>
+            ) : null}
+            <Link to={homeTo} className={styles.topbarBrand}>
+              <BrandLogo size="sm" />
+            </Link>
+            <span className={styles.titleText}>{title}</span>
+          </div>
+          <div className={styles.topbarEnd}>{topbarEnd}</div>
+        </header>
+
+        <main id="main" className={cx(styles.content, isApp && styles.withBottomNav)}>
+          <div className={styles.inner}>{children}</div>
+        </main>
+      </div>
+
+      {isApp ? (
+        <nav className={styles.bottomNav} aria-label={labels.primaryNav}>
+          {bottomItems.map((item) => (
+            <NavLink key={item.id} to={item.to} end={item.end} className={styles.bottomItem}>
+              <Icon name={item.icon} />
+              <span>{item.label}</span>
+            </NavLink>
+          ))}
+          {hasMore ? (
+            <button type="button" className={styles.bottomItem} onClick={() => setSheetOpen(true)}>
+              <Icon name="more" />
+              <span>{labels.more}</span>
+            </button>
+          ) : null}
+        </nav>
+      ) : null}
+
+      <Sheet open={sheetOpen} onClose={closeSheet} title={labels.menu} closeLabel={labels.closeMenu}>
+        <nav className={styles.sheetNav} aria-label={labels.primaryNav}>
+          {nav.map((item) => (
+            <NavLink key={item.id} to={item.to} end={item.end} className={linkClass} onClick={closeSheet}>
+              <Icon name={item.icon} />
+              <span>{item.label}</span>
+            </NavLink>
+          ))}
+        </nav>
+      </Sheet>
+    </div>
+  );
+}

@@ -1,7 +1,10 @@
+import { BrowserRouter } from 'react-router';
+import { AppRoutes } from './router';
+
 export function App() {
   return (
-    <main>
-      <h1>FOXPIPO</h1>
-    </main>
+    <BrowserRouter>
+      <AppRoutes />
+    </BrowserRouter>
   );
 }

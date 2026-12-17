@@ -1,10 +1,53 @@
-/* Colors, spacing and fonts come from tokens.css in M1. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-block-start: calc(var(--header-height) + var(--space-4));
+}
+
 body {
+  margin: 0;
+  background: var(--color-bg-canvas);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+}
+
+h1,
+h2,
+h3,
+p {
   margin: 0;
 }
 
-main {
-  display: grid;
-  place-items: center;
-  min-block-size: 100vh;
+img {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--color-action-text);
+}
+
+:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-action-primary);
+  outline-offset: var(--focus-ring-offset);
+}
+
+[hidden] {
+  display: none;
+}
+
+:root[dir='rtl'] .rtl-flip {
+  transform: scaleX(-1);
 }

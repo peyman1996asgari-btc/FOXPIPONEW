@@ -1,0 +1,21 @@
+.ambient {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(60% 50% at 70% 20%, var(--ambient-blue), transparent 70%),
+    radial-gradient(50% 50% at 20% 90%, var(--ambient-teal), transparent 70%);
+}
+
+.title {
+  font-size: var(--font-size-h2);
+}
+
+.text {
+  color: var(--color-text-secondary);
+}
+
+.fox {
+  inline-size: min(100%, 280px);
+  filter: drop-shadow(var(--shadow-glow));
+}

@@ -1,0 +1,7 @@
+.mark {
+  display: block;
+  flex: none;
+  inline-size: 40px;
+  block-size: 40px;
+  background: url('../brand/logo-header.png') center / contain no-repeat;
+}

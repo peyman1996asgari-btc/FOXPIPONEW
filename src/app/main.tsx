@@ -1,10 +1,31 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { App } from './App';
+import '@fontsource/vazirmatn/400.css';
+import '@fontsource/vazirmatn/500.css';
+import '@fontsource/vazirmatn/700.css';
+import '@fontsource/vazirmatn/800.css';
+import '@fontsource/exo-2/700.css';
+import '@fontsource/exo-2/800.css';
+import '@/shared/styles/tokens.css';
+import '@/shared/styles/themes/dark.css';
+import '@/shared/styles/themes/light.css';
+import '@/shared/styles/typography.css';
 import '@/shared/styles/base.css';
+import { createI18n } from '@/core/i18n/init';
+import { App } from './App';
+import { AppProviders } from './providers';
+import { applyLocale, applyTheme, readLocale, readTheme } from './preferences';
+import { shellResources } from './resources';
+
+const locale = readLocale();
+applyTheme(readTheme());
+applyLocale(locale);
+const i18n = createI18n(locale, shellResources);
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    <AppProviders i18n={i18n}>
+      <App />
+    </AppProviders>
   </StrictMode>,
 );

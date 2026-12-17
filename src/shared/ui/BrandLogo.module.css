@@ -1,0 +1,187 @@
+/* FOXPIPO logomotion: ported from v0.17.4.3 css/brand.css. Timings, easing and keyframes are unchanged;
+   only names (kebab-case), logical properties and tokens were adapted to the 0.18 lint rules. */
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  direction: ltr;
+  line-height: 1;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The PNG has transparent side padding: the box is trimmed to the visible width and the image shifted by the same amount. */
+.logo {
+  flex: none;
+  inline-size: 31.63px;
+  block-size: 58px;
+  margin-inline-end: clamp(4px, 1.9vw, 9px);
+  background: url('../brand/logo-header.png') -7.19px 50% / 46px 46px no-repeat;
+  filter: drop-shadow(0 0 7px color-mix(in srgb, var(--color-brand-gold) 45%, transparent));
+}
+
+.small .logo {
+  inline-size: 22px;
+  block-size: 40px;
+  margin-inline-end: clamp(3px, 1.4vw, 6px);
+  background-position: -5px 50%;
+  background-size: 32px 32px;
+}
+
+.pipo,
+.word {
+  position: relative;
+  inset-block-start: 3px;
+  font-family: var(--font-family-brand);
+  font-weight: 800;
+  letter-spacing: 3px;
+  background: linear-gradient(
+    180deg,
+    var(--color-wordmark-top) 0%,
+    var(--color-wordmark-mid) 48%,
+    var(--color-wordmark-bottom) 100%
+  );
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.pipo {
+  margin-inline-end: -3px;
+}
+
+.word {
+  display: grid;
+  grid-template-columns: 0fr;
+  opacity: 0;
+}
+
+.wordInner {
+  display: block;
+  min-inline-size: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.play .word {
+  opacity: 1;
+  grid-template-columns: 1fr;
+  animation: fox-eat 2.7s cubic-bezier(0.7, 0, 0.3, 1) 1.1s forwards;
+}
+
+.play .wordInner {
+  transform-origin: left center;
+  animation: fox-letters 2.7s cubic-bezier(0.7, 0, 0.3, 1) 1.1s forwards;
+}
+
+.play .logo {
+  animation:
+    fox-in 0.9s ease-out both,
+    fox-glide 2.7s cubic-bezier(0.7, 0, 0.3, 1) 1.1s both,
+    fox-land 0.8s ease-out 3.6s;
+}
+
+.play .pipo {
+  animation: pipo-glow 1.1s ease-out 3.5s;
+}
+
+@keyframes fox-eat {
+  0% {
+    grid-template-columns: 1fr;
+    opacity: 1;
+  }
+
+  80% {
+    opacity: 0.45;
+  }
+
+  100% {
+    grid-template-columns: 0fr;
+    opacity: 0;
+  }
+}
+
+@keyframes fox-letters {
+  0% {
+    transform: translateX(0) scaleX(1);
+    filter: blur(0);
+    letter-spacing: 3px;
+  }
+
+  100% {
+    transform: translateX(-16px) scaleX(0.2);
+    filter: blur(3px);
+    letter-spacing: -3px;
+  }
+}
+
+@keyframes fox-in {
+  0% {
+    opacity: 0;
+    scale: 0.55;
+  }
+
+  100% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes fox-glide {
+  0% {
+    transform: translateX(-34px) rotate(-9deg);
+  }
+
+  55% {
+    transform: translateX(-6px) rotate(4deg);
+  }
+
+  100% {
+    transform: translateX(0) rotate(0);
+  }
+}
+
+@keyframes fox-land {
+  0% {
+    scale: 1;
+  }
+
+  35% {
+    scale: 1.22;
+  }
+
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes pipo-glow {
+  0% {
+    filter: drop-shadow(0 0 0 transparent);
+  }
+
+  40% {
+    filter: drop-shadow(0 0 8px color-mix(in srgb, var(--color-wordmark-bottom) 90%, transparent));
+  }
+
+  100% {
+    filter: drop-shadow(0 0 0 transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .play .word {
+    opacity: 0;
+    grid-template-columns: 0fr;
+    animation: none;
+  }
+
+  .play .wordInner,
+  .play .logo,
+  .play .pipo {
+    animation: none;
+  }
+}

@@ -1,0 +1,132 @@
+.header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--z-header);
+  background: var(--color-bg-surface);
+  border-block-end: var(--border-width) solid var(--color-border-subtle);
+}
+
+.skip {
+  position: absolute;
+  inset-block-start: var(--space-2);
+  inset-inline-start: var(--space-2);
+  padding-block: var(--space-2);
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-surface);
+  transform: translateY(-200%);
+}
+
+.skip:focus {
+  transform: none;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  block-size: var(--header-height);
+  max-inline-size: var(--content-max-public);
+  margin-inline: auto;
+  padding-inline: var(--space-4);
+}
+
+.brandLink {
+  display: flex;
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+}
+
+.nav {
+  display: none;
+}
+
+.navLink {
+  padding-block: var(--space-2);
+  color: var(--color-text-secondary);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.end {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.controls {
+  display: none;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.cta {
+  display: none;
+}
+
+.menuButton {
+  display: flex;
+}
+
+.sheetNav {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.sheetLink {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--touch-target);
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.sheetControls {
+  display: flex;
+  gap: var(--space-2);
+  margin-block: var(--space-4);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .navLink:hover {
+    color: var(--color-text-primary);
+  }
+
+  .sheetLink:hover {
+    background: var(--color-bg-elevated);
+  }
+}
+
+@media (width >= 1024px) {
+  .bar {
+    padding-inline: var(--space-6);
+  }
+
+  .brandLink {
+    min-inline-size: 200px;
+  }
+
+  .nav {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    gap: var(--space-5);
+  }
+
+  .controls {
+    display: flex;
+  }
+
+  .cta {
+    display: block;
+  }
+
+  .menuButton {
+    display: none;
+  }
+}

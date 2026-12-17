@@ -1,0 +1,58 @@
+.shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-block-size: 100dvh;
+  background: var(--color-bg-canvas);
+}
+
+.brandPanel {
+  display: none;
+}
+
+.main {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: var(--space-5);
+}
+
+.controls {
+  position: absolute;
+  inset-block-start: var(--space-4);
+  inset-inline-end: var(--space-4);
+  display: flex;
+  gap: var(--space-1);
+}
+
+.brandLink {
+  color: inherit;
+  text-decoration: none;
+}
+
+.card {
+  inline-size: 100%;
+  max-inline-size: 440px;
+  padding: var(--space-5);
+  background: var(--color-bg-surface);
+  border: var(--border-width) solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+}
+
+@media (width >= 1024px) {
+  .shell {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .brandPanel {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    gap: var(--space-4);
+    padding: var(--space-8);
+    overflow: hidden;
+    background: var(--color-bg-surface);
+    border-inline-end: var(--border-width) solid var(--color-border-subtle);
+  }
+}

@@ -1,0 +1,29 @@
+/* Dark is the default theme. Values: VDS section 03. */
+:root {
+  color-scheme: dark;
+  --color-bg-canvas: #0a0e1a;
+  --color-bg-surface: #121a2e;
+  --color-bg-elevated: #17243b;
+  --color-text-primary: #eaf0ff;
+  --color-text-secondary: #8c99b3;
+  --color-border-subtle: #263550;
+  --color-border-accent: rgb(47 140 255 / 45%);
+  --color-action-text: #2f8cff;
+  --color-action-hover: #4a9dff;
+  --color-accent-teal: #49d6c8;
+  --color-gold-text: #e0b44c;
+  --color-danger-text: #ff8a98;
+  --color-danger-surface: rgb(255 90 110 / 14%);
+  --color-danger-border: rgb(255 90 110 / 55%);
+  --color-success-text: #2ecc71;
+  --color-overlay: rgb(5 8 16 / 72%);
+  --color-wordmark-top: #fff;
+  --color-wordmark-mid: #fbf1d0;
+  --color-wordmark-bottom: #ebcb7c;
+  --ambient-blue: rgb(47 140 255 / 16%);
+  --ambient-teal: rgb(73 214 200 / 12%);
+  --ambient-coral: rgb(255 90 110 / 8%);
+  --color-mesh: #49d6c8;
+  --shadow-popover: 0 8px 24px rgb(0 0 0 / 40%);
+  --shadow-glow: 0 0 24px rgb(47 140 255 / 35%);
+}

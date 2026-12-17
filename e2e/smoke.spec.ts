@@ -1,8 +1,53 @@
 import { expect, test } from '@playwright/test';
+import type { Page } from '@playwright/test';
 
-test('app loads without horizontal scroll', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'FOXPIPO' })).toBeVisible();
+const routes = ['/', '/auth/login', '/app', '/admin'] as const;
+const locales = ['fa', 'en'] as const;
+
+async function expectNoHorizontalScroll(page: Page) {
   const fits = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
   expect(fits).toBe(true);
+}
+
+for (const locale of locales) {
+  for (const route of routes) {
+    test(`${route} in ${locale} (dark) fits the viewport`, async ({ page }, testInfo) => {
+      await page.addInitScript((l) => window.localStorage.setItem('locale.foxpipo', l), locale);
+      await page.goto(route);
+      await expect(page.locator('h1').first()).toBeVisible();
+      await expect(page.locator('html')).toHaveAttribute('dir', locale === 'fa' ? 'rtl' : 'ltr');
+      await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+      await expectNoHorizontalScroll(page);
+      await page.screenshot({ path: testInfo.outputPath(`${locale}-dark.png`), fullPage: true });
+    });
+  }
+}
+
+for (const route of ['/', '/auth/login', '/app'] as const) {
+  test(`${route} in light theme fits the viewport`, async ({ page }, testInfo) => {
+    await page.addInitScript(() => window.localStorage.setItem('theme.foxpipo', 'light'));
+    await page.goto(route);
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    await expect(page.locator('h1').first()).toBeVisible();
+    await expectNoHorizontalScroll(page);
+    await page.screenshot({ path: testInfo.outputPath('fa-light.png'), fullPage: true });
+  });
+}
+
+test('public menu sheet opens and closes with Escape below 1024px', async ({ page }) => {
+  test.skip((page.viewportSize()?.width ?? 0) >= 1024, 'the hamburger menu exists only below 1024px');
+  await page.goto('/');
+  await page.getByRole('button', { name: 'باز کردن منو' }).click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toBeHidden();
+});
+
+test('language switch changes direction and text', async ({ page }) => {
+  await page.goto('/');
+  const width = page.viewportSize()?.width ?? 0;
+  if (width < 1024) await page.getByRole('button', { name: 'باز کردن منو' }).click();
+  await page.getByRole('button', { name: 'تغییر زبان به انگلیسی' }).first().click();
+  await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 });

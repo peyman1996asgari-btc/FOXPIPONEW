@@ -1,0 +1,37 @@
+.page {
+  display: grid;
+  gap: var(--space-5);
+  inline-size: 100%;
+  margin-inline: auto;
+}
+
+.text {
+  max-inline-size: var(--content-max-app);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.content {
+  min-inline-size: 0;
+}
+
+.aside {
+  min-inline-size: 0;
+}
+
+@media (width >= 1440px) {
+  .withAside {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    align-items: start;
+  }
+
+  .header {
+    grid-column: 1 / -1;
+  }
+}
