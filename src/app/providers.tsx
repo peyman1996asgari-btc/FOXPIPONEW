@@ -19,7 +19,9 @@ const PreferencesContext = createContext<PreferencesValue | null>(null);
 /** Theme and language preferences. M3 replaces this with the theme and locale system modules. */
 export function AppProviders({ i18n, children }: { i18n: I18n; children: ReactNode }) {
   const [theme, setThemeState] = useState<Theme>(readTheme);
-  const [locale, setLocaleState] = useState<Locale>(() => (isLocale(i18n.language) ? i18n.language : DEFAULT_LOCALE));
+  const [locale, setLocaleState] = useState<Locale>(() =>
+    isLocale(i18n.language) ? i18n.language : DEFAULT_LOCALE,
+  );
 
   const setTheme = useCallback((next: Theme) => {
     setThemeState(next);

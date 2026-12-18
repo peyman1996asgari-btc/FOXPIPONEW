@@ -1,4 +1,10 @@
+import type { ReactNode } from 'react';
 import { Route, Routes } from 'react-router';
+import { ErrorBoundary } from '@/core/errors/ErrorBoundary';
+import { ModuleRouteElement, flattenRoutes, useRegistry } from '@/core/modules';
+import type { FlatRoute, ShellId } from '@/core/modules';
+import { ErrorState } from '@/shared/ui';
+import { useTranslation } from 'react-i18next';
 import { AdminShell } from '@/shells/admin/AdminShell';
 import { AdminComingSoonPage } from '@/shells/admin/pages/AdminComingSoonPage';
 import { AdminHomePage } from '@/shells/admin/pages/AdminHomePage';
@@ -12,25 +18,74 @@ import { HomePage } from '@/shells/public/pages/HomePage';
 import { NotFoundPage } from '@/shells/public/pages/NotFoundPage';
 import { PreferenceControls } from './PreferenceControls';
 
-/** Routes of the four shells. In M2 they are built from the module registry. */
+/** Shell-level error isolation: a crash inside a shell page never removes the frame (architecture 16). */
+function ShellBoundary({ children }: { children: ReactNode }) {
+  const { t } = useTranslation('common');
+  return (
+    <ErrorBoundary
+      scope="shell"
+      fallback={(reset) => (
+        <ErrorState title={t('states.errorTitle')} retryLabel={t('actions.retry')} onRetry={reset} />
+      )}
+    >
+      {children}
+    </ErrorBoundary>
+  );
+}
+
+const routesOf = (all: FlatRoute[], shell: ShellId) => all.filter((r) => r.route.shell === shell);
+
+function moduleRoutes(all: FlatRoute[], shell: ShellId) {
+  return routesOf(all, shell).map(({ module, route, url, relativePath }) => (
+    <Route
+      key={url}
+      path={relativePath || undefined}
+      index={relativePath === ''}
+      element={<ModuleRouteElement module={module} route={route} />}
+    />
+  ));
+}
+
+/** Routes of the four shells. Module pages come from the module registry (architecture 8.2); the shell pages stay with the shells. */
 export function AppRoutes() {
+  const registry = useRegistry();
+  const all = flattenRoutes(registry);
   const controls = <PreferenceControls />;
+  const auth = routesOf(all, 'auth');
   return (
     <Routes>
       <Route element={<PublicShell controls={controls} />}>
         <Route index element={<HomePage />} />
+        {moduleRoutes(all, 'public')}
         <Route path="*" element={<NotFoundPage />} />
       </Route>
       <Route path="auth" element={<AuthShell controls={controls} />}>
-        <Route index element={<AuthPlaceholderPage />} />
+        {moduleRoutes(all, 'auth')}
+        {auth.some((r) => r.relativePath === '') ? null : <Route index element={<AuthPlaceholderPage />} />}
         <Route path="*" element={<AuthPlaceholderPage />} />
       </Route>
       <Route path="app" element={<AppShell controls={controls} />}>
-        <Route index element={<AppHomePage />} />
+        <Route
+          index
+          element={
+            <ShellBoundary>
+              <AppHomePage />
+            </ShellBoundary>
+          }
+        />
+        {moduleRoutes(all, 'app')}
         <Route path="*" element={<AppComingSoonPage />} />
       </Route>
       <Route path="admin" element={<AdminShell controls={controls} />}>
-        <Route index element={<AdminHomePage />} />
+        <Route
+          index
+          element={
+            <ShellBoundary>
+              <AdminHomePage />
+            </ShellBoundary>
+          }
+        />
+        {moduleRoutes(all, 'admin')}
         <Route path="*" element={<AdminComingSoonPage />} />
       </Route>
     </Routes>

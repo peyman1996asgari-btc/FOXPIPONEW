@@ -18,7 +18,11 @@ export function AdminHomePage() {
   const { t } = useTranslation('shell');
   const columns: DataColumn<ModuleRow>[] = [
     { key: 'module', header: t('admin.home.moduleColumn'), render: (row) => t(`admin.modules.${row.id}`) },
-    { key: 'status', header: t('admin.home.statusColumn'), render: (row) => t(`status.${row.status}`, { ns: 'common' }) },
+    {
+      key: 'status',
+      header: t('admin.home.statusColumn'),
+      render: (row) => t(`status.${row.status}`, { ns: 'common' }),
+    },
   ];
   return (
     <PageLayout title={t('admin.home.title')}>

@@ -6,11 +6,11 @@ import type { Locale } from '@/core/i18n/init';
 import shellEn from '@/shells/locales/en.json';
 import shellFa from '@/shells/locales/fa.json';
 import { AppProviders } from './providers';
-import { shellResources } from './resources';
+import { appResources } from './resources';
 import { AppRoutes } from './router';
 
 function render(path: string, locale: Locale = 'fa'): string {
-  const i18n = createI18n(locale, shellResources);
+  const i18n = createI18n(locale, appResources);
   return renderToString(
     <AppProviders i18n={i18n}>
       <MemoryRouter initialEntries={[path]}>
@@ -63,11 +63,11 @@ test('auth, app and admin shells render their placeholders', () => {
   const app = render('/app');
   expect(countH1(app)).toBe(1);
   expect(app).toContain(shellFa.app.home.title);
-  expect(app).toContain(shellFa.app.menuItems.journal);
+  expect(app).toContain(shellFa.app.menuItems.home);
 
   const admin = render('/admin');
   expect(countH1(admin)).toBe(1);
-  expect(admin).toContain(shellFa.admin.menuItems.modules);
+  expect(admin).toContain(shellFa.admin.menuItems.overview);
   expect(admin).toContain(shellFa.admin.modules.journal);
 
   for (const html of [auth, app, admin]) expect(html).not.toMatch(leakedKey);

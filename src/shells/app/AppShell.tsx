@@ -2,20 +2,13 @@ import type { ReactNode } from 'react';
 import { Outlet } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { AppFrame } from '@/shared/layout';
-import type { NavItem } from '@/shared/layout';
-import { APP_MENU } from '../mockMenu';
+import { useShellNav } from '../useShellNav';
 import { TopbarEnd } from '../TopbarEnd';
 
 /** App shell (dashboard and modules): collapsible sidebar, 72px rail on tablets, bottom navigation on phones. */
 export function AppShell({ controls }: { controls: ReactNode }) {
   const { t } = useTranslation('shell');
-  const nav: NavItem[] = APP_MENU.map((item) => ({
-    id: item.id,
-    to: item.path,
-    end: item.end,
-    icon: item.icon,
-    label: t(`app.menuItems.${item.id}`),
-  }));
+  const nav = useShellNav('app');
   return (
     <AppFrame
       variant="app"

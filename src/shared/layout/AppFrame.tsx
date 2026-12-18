@@ -13,6 +13,8 @@ export interface NavItem {
   icon: IconName;
   /** Match the exact path only (use for the home item). */
   end?: boolean;
+  /** Small status text next to the label (for example "Updating"). */
+  badge?: string;
 }
 
 export interface AppFrameLabels {
@@ -97,6 +99,7 @@ export function AppFrame({ variant, title, homeTo, nav, topbarEnd, labels, child
             <NavLink key={item.id} to={item.to} end={item.end} className={linkClass} title={item.label}>
               <Icon name={item.icon} />
               <span className={styles.sidebarLabel}>{item.label}</span>
+              {item.badge ? <span className={styles.badge}>{item.badge}</span> : null}
             </NavLink>
           ))}
         </nav>
@@ -140,6 +143,7 @@ export function AppFrame({ variant, title, homeTo, nav, topbarEnd, labels, child
             <NavLink key={item.id} to={item.to} end={item.end} className={styles.bottomItem}>
               <Icon name={item.icon} />
               <span>{item.label}</span>
+              {item.badge ? <span className={styles.dot} title={item.badge} /> : null}
             </NavLink>
           ))}
           {hasMore ? (
@@ -157,6 +161,7 @@ export function AppFrame({ variant, title, homeTo, nav, topbarEnd, labels, child
             <NavLink key={item.id} to={item.to} end={item.end} className={linkClass} onClick={closeSheet}>
               <Icon name={item.icon} />
               <span>{item.label}</span>
+              {item.badge ? <span className={styles.badge}>{item.badge}</span> : null}
             </NavLink>
           ))}
         </nav>

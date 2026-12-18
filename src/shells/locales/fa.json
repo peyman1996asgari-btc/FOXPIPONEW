@@ -125,19 +125,12 @@
     "notifications": "اعلان‌ها",
     "profile": "پروفایل",
     "menuItems": {
-      "home": "خانه",
-      "journal": "ژورنال",
-      "education": "آموزش",
-      "tools": "ابزارها",
-      "settings": "تنظیمات"
+      "home": "خانه"
     },
     "home": {
       "title": "خانه",
       "placeholder": "این بخش با فعال شدن ماژول‌ها پر می‌شود.",
-      "overview": "نمای کلی",
-      "journal": "ژورنال",
-      "alerts": "هشدارها",
-      "risk": "ریسک"
+      "overview": "نمای کلی"
     },
     "comingSoon": {
       "title": "این بخش به‌زودی فعال می‌شود",
@@ -156,10 +149,7 @@
     "notifications": "اعلان‌ها",
     "profile": "پروفایل",
     "menuItems": {
-      "overview": "نمای کلی",
-      "modules": "ماژول‌ها",
-      "users": "کاربران",
-      "audit": "گزارش تغییرات"
+      "overview": "نمای کلی"
     },
     "home": {
       "title": "نمای کلی",

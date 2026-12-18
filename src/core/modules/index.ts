@@ -1,0 +1,17 @@
+export { resolveAccess } from './access';
+export type { ModuleAccess } from './access';
+export { RegistryProvider, useRegistry } from './context';
+export { useHomeWidgets, useMenu, useModuleAccess, useSlotEntries } from './hooks';
+export { ModuleGate } from './ModuleGate';
+export { ModuleRouteElement } from './ModuleRoute';
+export { ModuleStatusPage } from './ModuleStatusPage';
+export { buildRegistry, flattenRoutes, registryResult, tryBuildRegistry, RegistryError } from './registry';
+export type { FlatRoute, ModuleRegistry, RegistryResult } from './registry';
+export { effectiveMinRole, homeWidgetsFor, menuFor, slotEntriesFor } from './selectors';
+export type { AccessContext, HomeWidgetEntry, MenuEntry } from './selectors';
+export { Slot } from './Slot';
+export { StartupError } from './StartupError';
+export { moduleStateStore, startPolling, useModuleStateRows } from './state';
+export { defineModule } from './types';
+export type * from './types';
+export { WidgetEntry } from './WidgetEntry';

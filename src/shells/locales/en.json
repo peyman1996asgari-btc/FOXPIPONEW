@@ -125,19 +125,12 @@
     "notifications": "Notifications",
     "profile": "Profile",
     "menuItems": {
-      "home": "Home",
-      "journal": "Journal",
-      "education": "Education",
-      "tools": "Tools",
-      "settings": "Settings"
+      "home": "Home"
     },
     "home": {
       "title": "Home",
       "placeholder": "This area fills up as modules are enabled.",
-      "overview": "Overview",
-      "journal": "Journal",
-      "alerts": "Alerts",
-      "risk": "Risk"
+      "overview": "Overview"
     },
     "comingSoon": {
       "title": "This area is coming soon",
@@ -156,10 +149,7 @@
     "notifications": "Notifications",
     "profile": "Profile",
     "menuItems": {
-      "overview": "Overview",
-      "modules": "Modules",
-      "users": "Users",
-      "audit": "Audit log"
+      "overview": "Overview"
     },
     "home": {
       "title": "Overview",

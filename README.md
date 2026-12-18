@@ -1,4 +1,4 @@
-# FOXPIPO 0.18 (milestone M1)
+# FOXPIPO 0.18 (milestone M2)
 
 ## اجرا روی ویندوز
 پیش‌نیاز: Node LTS و Git.
@@ -20,6 +20,12 @@ npm run dev
 - چهار پوسته: `src/shells/{public,auth,app,admin}` با منوی ساختگی (`src/shells/mockMenu.ts`)
 - صفحه اصلی عمومی: `src/shells/public/pages/HomePage.tsx`
 - نقطهٔ اتصال اینترو: `src/shells/public/IntroSlot.tsx` (فعلاً چیزی نمایش نمی‌دهد)
+
+## M2 چه چیزی دارد
+- هسته: `src/core/modules` (registry، دسترسی، وضعیت، ModuleGate و صفحهٔ وضعیت)، `src/core/events` (Event Bus)، `src/core/session` (ساختگی تا M5)، `src/core/errors`
+- مسیرها و منوها از manifestها ساخته می‌شوند؛ ماژول جدید = یک پوشه در `src/modules`
+- قانون مرز ماژول‌ها: `eslint-rules/layer-boundaries.js`
+- گزارش: `docs/M2_REPORT.md`
 
 ## معیار پذیرش M1
 `npm run check` سبز، ماتریس بخش ۸.۷ بدون اسکرول افقی، و تأیید مالک روی screenshotهای ۵ اندازه

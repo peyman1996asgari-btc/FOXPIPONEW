@@ -13,9 +13,23 @@ export interface IconButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonEle
   flip?: boolean;
 }
 
-export function IconButton({ label, icon, text, flip, className, type = 'button', ...rest }: IconButtonProps) {
+export function IconButton({
+  label,
+  icon,
+  text,
+  flip,
+  className,
+  type = 'button',
+  ...rest
+}: IconButtonProps) {
   return (
-    <button {...rest} type={type} aria-label={label} title={label} className={cx(styles.iconButton, className)}>
+    <button
+      {...rest}
+      type={type}
+      aria-label={label}
+      title={label}
+      className={cx(styles.iconButton, className)}
+    >
       {icon ? <Icon name={icon} flip={flip} /> : text}
     </button>
   );

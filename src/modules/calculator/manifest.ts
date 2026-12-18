@@ -1,5 +1,6 @@
-// Plain object until M2 adds defineModule in core/modules/types.
-export default {
+import { defineModule } from '@/core/modules/types';
+
+export default defineModule({
   contract: 1,
   id: 'calculator',
   kind: 'feature',
@@ -11,4 +12,4 @@ export default {
   emits: [],
   listens: [],
   api: { tables: [], rpc: [], functions: [] },
-} as const;
+});

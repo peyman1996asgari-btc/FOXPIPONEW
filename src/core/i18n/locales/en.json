@@ -16,11 +16,34 @@
   },
   "states": {
     "errorTitle": "Something went wrong",
-    "emptyTitle": "Nothing here yet"
+    "emptyTitle": "Nothing here yet",
+    "loading": "Loading",
+    "moduleError": "The \"{{module}}\" section hit an error. The rest of the app is fine."
   },
   "status": {
     "enabled": "Enabled",
     "disabled": "Disabled",
     "updating": "Updating"
+  },
+  "forbidden": {
+    "title": "No access",
+    "text": "Your account is not allowed to see this page."
+  },
+  "moduleStatus": {
+    "updating": {
+      "title": "Updating",
+      "text": "This section is being updated. Your data is safe and it will be back soon."
+    },
+    "disabled": {
+      "title": "Currently disabled",
+      "text": "This section is currently disabled."
+    },
+    "eta": "Estimated completion: {{time}}",
+    "recheck": "Check again",
+    "previewBanner": "Admin preview: this section is \"{{status}}\" for ordinary users."
+  },
+  "startup": {
+    "title": "The app could not start",
+    "text": "The manifest of module \"{{module}}\" is not valid."
   }
 }

@@ -15,12 +15,12 @@ import { createI18n } from '@/core/i18n/init';
 import { App } from './App';
 import { AppProviders } from './providers';
 import { applyLocale, applyTheme, readLocale, readTheme } from './preferences';
-import { shellResources } from './resources';
+import { appResources } from './resources';
 
 const locale = readLocale();
 applyTheme(readTheme());
 applyLocale(locale);
-const i18n = createI18n(locale, shellResources);
+const i18n = createI18n(locale, appResources);
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

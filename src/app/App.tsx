@@ -1,10 +1,34 @@
 import { BrowserRouter } from 'react-router';
+import { useTranslation } from 'react-i18next';
+import { ErrorBoundary } from '@/core/errors/ErrorBoundary';
+import { RegistryProvider, StartupError, registryResult } from '@/core/modules';
+import { ErrorState } from '@/shared/ui';
 import { AppRoutes } from './router';
 
-export function App() {
+function RootFallback({ reset }: { reset: () => void }) {
+  const { t } = useTranslation('common');
   return (
-    <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
-      <AppRoutes />
-    </BrowserRouter>
+    <ErrorState
+      title={t('states.errorTitle')}
+      retryLabel={t('actions.retry')}
+      onRetry={() => {
+        reset();
+        window.location.reload();
+      }}
+    />
+  );
+}
+
+export function App() {
+  // A broken module manifest stops startup with a clear message naming the module, not a white page.
+  if (!registryResult.ok) return <StartupError error={registryResult.error} />;
+  return (
+    <ErrorBoundary scope="root" fallback={(reset) => <RootFallback reset={reset} />}>
+      <RegistryProvider registry={registryResult.registry}>
+        <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
+          <AppRoutes />
+        </BrowserRouter>
+      </RegistryProvider>
+    </ErrorBoundary>
   );
 }

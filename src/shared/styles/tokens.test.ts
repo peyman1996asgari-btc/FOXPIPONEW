@@ -5,7 +5,8 @@ const read = (path: string) => readFileSync(path, 'utf8');
 
 function parseTokens(css: string): Map<string, string> {
   const map = new Map<string, string>();
-  for (const [, name, value] of css.matchAll(/(--[a-z0-9-]+):\s*([^;]+);/g)) if (!map.has(name)) map.set(name, value.trim());
+  for (const [, name, value] of css.matchAll(/(--[a-z0-9-]+):\s*([^;]+);/g))
+    if (!map.has(name)) map.set(name, value.trim());
   return map;
 }
 
@@ -45,7 +46,11 @@ test('dark and light define exactly the same theme tokens', () => {
 test('spacing, radius and motion tokens follow the design specification', () => {
   const spacing = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => get(base, `--space-${n}`));
   expect(spacing).toEqual(['4px', '8px', '12px', '16px', '24px', '32px', '48px', '64px']);
-  expect([get(base, '--radius-sm'), get(base, '--radius-md'), get(base, '--radius-lg')]).toEqual(['8px', '12px', '16px']);
+  expect([get(base, '--radius-sm'), get(base, '--radius-md'), get(base, '--radius-lg')]).toEqual([
+    '8px',
+    '12px',
+    '16px',
+  ]);
   expect([get(base, '--motion-fast'), get(base, '--motion-base'), get(base, '--motion-slow')]).toEqual([
     '120ms',
     '200ms',
@@ -76,7 +81,9 @@ for (const [name, theme] of [
   ['light', light],
 ] as const) {
   test(`${name} theme: text colors reach 4.5:1 on every surface`, () => {
-    const surfaces = ['--color-bg-canvas', '--color-bg-surface', '--color-bg-elevated'].map((t) => get(theme, t));
+    const surfaces = ['--color-bg-canvas', '--color-bg-surface', '--color-bg-elevated'].map((t) =>
+      get(theme, t),
+    );
     const texts = [
       '--color-text-primary',
       '--color-text-secondary',
@@ -95,6 +102,10 @@ for (const [name, theme] of [
 }
 
 test('text on filled buttons reaches 4.5:1', () => {
-  expect(contrast(get(base, '--color-on-action'), get(base, '--color-action-primary'))).toBeGreaterThanOrEqual(4.5);
-  expect(contrast(get(base, '--color-on-brand'), get(base, '--color-brand-coral'))).toBeGreaterThanOrEqual(4.5);
+  expect(
+    contrast(get(base, '--color-on-action'), get(base, '--color-action-primary')),
+  ).toBeGreaterThanOrEqual(4.5);
+  expect(contrast(get(base, '--color-on-brand'), get(base, '--color-brand-coral'))).toBeGreaterThanOrEqual(
+    4.5,
+  );
 });

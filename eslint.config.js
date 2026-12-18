@@ -1,8 +1,8 @@
 import js from '@eslint/js';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
+import layerBoundaries from './eslint-rules/layer-boundaries.js';
 
-// Module boundary zones are added in M2 (architecture 14.2).
 export default tseslint.config(
   { ignores: ['dist', 'playwright-report', 'test-results'] },
   js.configs.recommended,
@@ -18,5 +18,11 @@ export default tseslint.config(
         },
       ],
     },
+  },
+  {
+    // Module and layer boundaries (architecture 5 and 17.2). A deliberately wrong file must fail lint (see boundaries.test.ts).
+    files: ['src/**/*.{ts,tsx}'],
+    plugins: { foxpipo: { rules: { 'layer-boundaries': layerBoundaries } } },
+    rules: { 'foxpipo/layer-boundaries': 'error' },
   },
 );
