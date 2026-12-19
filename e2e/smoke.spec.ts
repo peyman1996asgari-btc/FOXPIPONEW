@@ -51,3 +51,33 @@ test('language switch changes direction and text', async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 });
+
+test('the chosen theme survives a reload and is already on screen at the first frame', async ({ page }) => {
+  await page.addInitScript(() => {
+    requestAnimationFrame(() => {
+      (window as unknown as { __firstFrameTheme: string }).__firstFrameTheme =
+        document.documentElement.getAttribute('data-theme') ?? '';
+    });
+  });
+  await page.goto('/');
+  const width = page.viewportSize()?.width ?? 0;
+  if (width < 1024) await page.getByRole('button', { name: 'باز کردن منو' }).click();
+  await page.getByRole('button', { name: 'تغییر به تم روشن' }).first().click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  const first = await page.evaluate(
+    () => (window as unknown as { __firstFrameTheme: string }).__firstFrameTheme,
+  );
+  expect(first).toBe('light');
+});
+
+test('the chosen language survives a reload', async ({ page }) => {
+  await page.goto('/');
+  const width = page.viewportSize()?.width ?? 0;
+  if (width < 1024) await page.getByRole('button', { name: 'باز کردن منو' }).click();
+  await page.getByRole('button', { name: 'تغییر زبان به انگلیسی' }).first().click();
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
+});

@@ -1,13 +1,13 @@
 import { useState } from 'react';
-import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
+import { Slot } from '@/core/modules';
 import { BrandLogo, ButtonLink, IconButton, Sheet } from '@/shared/ui';
 import styles from './PublicHeader.module.css';
 
 const SECTIONS = ['principles', 'features', 'preview', 'how'] as const;
 
-export function PublicHeader({ controls }: { controls: ReactNode }) {
+export function PublicHeader() {
   const { t } = useTranslation('shell');
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = () => setMenuOpen(false);
@@ -31,7 +31,9 @@ export function PublicHeader({ controls }: { controls: ReactNode }) {
         </nav>
 
         <div className={styles.end}>
-          <div className={styles.controls}>{controls}</div>
+          <div className={styles.controls}>
+            <Slot id="topbar.end" />
+          </div>
           <div className={styles.cta}>
             <ButtonLink to="/auth/login" variant="primary">
               {t('public.header.login')}
@@ -56,7 +58,9 @@ export function PublicHeader({ controls }: { controls: ReactNode }) {
             </a>
           ))}
         </nav>
-        <div className={styles.sheetControls}>{controls}</div>
+        <div className={styles.sheetControls}>
+          <Slot id="topbar.end" />
+        </div>
         <ButtonLink to="/auth/login" variant="primary" fullWidth onClick={closeMenu}>
           {t('public.header.login')}
         </ButtonLink>

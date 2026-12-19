@@ -1,4 +1,4 @@
-# FOXPIPO 0.18 (milestone M2)
+# FOXPIPO 0.18 (milestone M3)
 
 ## اجرا روی ویندوز
 پیش‌نیاز: Node LTS و Git.
@@ -20,6 +20,12 @@ npm run dev
 - چهار پوسته: `src/shells/{public,auth,app,admin}` با منوی ساختگی (`src/shells/mockMenu.ts`)
 - صفحه اصلی عمومی: `src/shells/public/pages/HomePage.tsx`
 - نقطهٔ اتصال اینترو: `src/shells/public/IntroSlot.tsx` (فعلاً چیزی نمایش نمی‌دهد)
+
+## M3 چه چیزی دارد
+- ماژول‌های سیستمی `theme` و `locale`؛ دکمه‌هایشان در جایگاه `topbar.end`
+- `public/boot.js`: تم، زبان و جهت قبل از اولین رندر
+- خاموش‌کردن تم روشن: در `index.html` بنویسید `data-themes="dark"`
+- گزارش: `docs/M3_REPORT.md`
 
 ## M2 چه چیزی دارد
 - هسته: `src/core/modules` (registry، دسترسی، وضعیت، ModuleGate و صفحهٔ وضعیت)، `src/core/events` (Event Bus)، `src/core/session` (ساختگی تا M5)، `src/core/errors`

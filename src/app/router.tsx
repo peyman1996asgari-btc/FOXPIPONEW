@@ -16,7 +16,6 @@ import { AuthPlaceholderPage } from '@/shells/auth/pages/AuthPlaceholderPage';
 import { PublicShell } from '@/shells/public/PublicShell';
 import { HomePage } from '@/shells/public/pages/HomePage';
 import { NotFoundPage } from '@/shells/public/pages/NotFoundPage';
-import { PreferenceControls } from './PreferenceControls';
 
 /** Shell-level error isolation: a crash inside a shell page never removes the frame (architecture 16). */
 function ShellBoundary({ children }: { children: ReactNode }) {
@@ -50,21 +49,20 @@ function moduleRoutes(all: FlatRoute[], shell: ShellId) {
 export function AppRoutes() {
   const registry = useRegistry();
   const all = flattenRoutes(registry);
-  const controls = <PreferenceControls />;
   const auth = routesOf(all, 'auth');
   return (
     <Routes>
-      <Route element={<PublicShell controls={controls} />}>
+      <Route element={<PublicShell />}>
         <Route index element={<HomePage />} />
         {moduleRoutes(all, 'public')}
         <Route path="*" element={<NotFoundPage />} />
       </Route>
-      <Route path="auth" element={<AuthShell controls={controls} />}>
+      <Route path="auth" element={<AuthShell />}>
         {moduleRoutes(all, 'auth')}
         {auth.some((r) => r.relativePath === '') ? null : <Route index element={<AuthPlaceholderPage />} />}
         <Route path="*" element={<AuthPlaceholderPage />} />
       </Route>
-      <Route path="app" element={<AppShell controls={controls} />}>
+      <Route path="app" element={<AppShell />}>
         <Route
           index
           element={
@@ -76,7 +74,7 @@ export function AppRoutes() {
         {moduleRoutes(all, 'app')}
         <Route path="*" element={<AppComingSoonPage />} />
       </Route>
-      <Route path="admin" element={<AdminShell controls={controls} />}>
+      <Route path="admin" element={<AdminShell />}>
         <Route
           index
           element={

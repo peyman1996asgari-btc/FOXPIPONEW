@@ -14,13 +14,14 @@ import '@/shared/styles/base.css';
 import { createI18n } from '@/core/i18n/init';
 import { App } from './App';
 import { AppProviders } from './providers';
-import { applyLocale, applyTheme, readLocale, readTheme } from './preferences';
+import { bindLocale, readStoredLocale } from '@/modules/locale/locale';
+import { initTheme } from '@/modules/theme/theme';
 import { appResources } from './resources';
 
-const locale = readLocale();
-applyTheme(readTheme());
-applyLocale(locale);
-const i18n = createI18n(locale, appResources);
+// public/boot.js already set theme, language and direction before the first paint; this makes React agree with it.
+initTheme();
+const i18n = createI18n(readStoredLocale(), appResources);
+bindLocale(i18n);
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

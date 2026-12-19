@@ -4,16 +4,6 @@
     "close": "Close",
     "backHome": "Back to home"
   },
-  "theme": {
-    "toLight": "Switch to light theme",
-    "toDark": "Switch to dark theme"
-  },
-  "language": {
-    "toEn": "Switch language to English",
-    "toFa": "Switch language to Persian",
-    "codeEn": "EN",
-    "codeFa": "فا"
-  },
   "states": {
     "errorTitle": "Something went wrong",
     "emptyTitle": "Nothing here yet",

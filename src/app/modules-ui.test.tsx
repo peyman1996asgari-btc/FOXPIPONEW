@@ -1,6 +1,3 @@
-import { Writable } from 'node:stream';
-import { renderToPipeableStream } from 'react-dom/server';
-import type { ReactElement } from 'react';
 import { MemoryRouter } from 'react-router';
 import { afterEach, describe, expect, test } from 'vitest';
 import type { Role } from '@/contracts/roles';
@@ -14,33 +11,13 @@ import { resetSessionForTests, writeSession } from '@/core/session/store';
 import { AppProviders } from './providers';
 import { appResources } from './resources';
 import { AppRoutes } from './router';
+import { renderAsync } from './testUtils';
 
 // The status page and menu labels are translated from the fixture module's own namespace.
 const resources = {
   fa: { ...appResources.fa, alpha: { name: 'آلفا', menu: 'آلفا' } },
   en: { ...appResources.en, alpha: { name: 'Alpha', menu: 'Alpha' } },
 };
-
-/** Renders and waits for lazy pages and widgets to resolve. */
-function renderAsync(node: ReactElement): Promise<string> {
-  return new Promise((resolve, reject) => {
-    let html = '';
-    const sink = new Writable({
-      write(chunk, _enc, done) {
-        html += chunk.toString();
-        done();
-      },
-      final(done) {
-        resolve(html);
-        done();
-      },
-    });
-    const stream = renderToPipeableStream(node, {
-      onAllReady: () => stream.pipe(sink),
-      onError: reject,
-    });
-  });
-}
 
 function setStatus(status: ModuleStatus, extra: { message?: { fa: string; en: string }; eta?: string } = {}) {
   moduleStateStore.set({ moduleId: 'alpha', status, message: extra.message ?? null, eta: extra.eta ?? null });

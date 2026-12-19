@@ -1,4 +1,3 @@
-import type { ReactNode } from 'react';
 import { Outlet } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { AppFrame } from '@/shared/layout';
@@ -6,7 +5,7 @@ import { useShellNav } from '../useShellNav';
 import { TopbarEnd } from '../TopbarEnd';
 
 /** App shell (dashboard and modules): collapsible sidebar, 72px rail on tablets, bottom navigation on phones. */
-export function AppShell({ controls }: { controls: ReactNode }) {
+export function AppShell() {
   const { t } = useTranslation('shell');
   const nav = useShellNav('app');
   return (
@@ -15,13 +14,7 @@ export function AppShell({ controls }: { controls: ReactNode }) {
       title={t('app.title')}
       homeTo="/app"
       nav={nav}
-      topbarEnd={
-        <TopbarEnd
-          controls={controls}
-          notificationsLabel={t('app.notifications')}
-          profileLabel={t('app.profile')}
-        />
-      }
+      topbarEnd={<TopbarEnd notificationsLabel={t('app.notifications')} profileLabel={t('app.profile')} />}
       labels={{
         skip: t('app.skip'),
         primaryNav: t('app.primaryNav'),
