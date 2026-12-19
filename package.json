@@ -16,6 +16,7 @@
     "check:manifests": "node scripts/check-manifests.mjs",
     "check:i18n": "node scripts/check-i18n.mjs",
     "gen:api-catalog": "node scripts/gen-api-catalog.mjs",
+    "types:gen": "node scripts/gen-db-types.mjs",
     "check:api-catalog": "node scripts/gen-api-catalog.mjs --check",
     "test": "vitest run",
     "test:e2e": "playwright test",

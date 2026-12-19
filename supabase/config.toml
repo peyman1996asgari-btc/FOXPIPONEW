@@ -1,0 +1,5 @@
+# Local Supabase (used by CI and by `supabase start`). The real projects are dev-foxpipo and prod-foxpipo in the cloud.
+project_id = "foxpipo"
+
+[db]
+major_version = 17

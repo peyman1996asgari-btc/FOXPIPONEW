@@ -66,6 +66,35 @@ for (const id of ids) {
   if (apiListOf(src, 'tables').length > 0 && !existsSync(`${dir}/db/SCHEMA.md`))
     errors.push(`${id}: missing db/SCHEMA.md`);
 }
+// Migrations (rule R6 and decision D17): every table has RLS enabled in the same file, and every feature module registers a closed row.
+const migrationDir = 'supabase/migrations';
+const migrations = existsSync(migrationDir)
+  ? readdirSync(migrationDir).filter((f) => f.endsWith('.sql'))
+  : [];
+const versions = migrations.map((f) => f.slice(0, 14));
+if (new Set(versions).size !== versions.length) errors.push('migrations: two files share the same timestamp');
+for (const file of migrations) {
+  const sql = readFileSync(`${migrationDir}/${file}`, 'utf8');
+  for (const [, table] of sql.matchAll(/create\s+table\s+public\.(\w+)/gi))
+    if (
+      !new RegExp(`alter\\s+table\\s+public\\.${table}\\s+enable\\s+row\\s+level\\s+security`, 'i').test(sql)
+    )
+      errors.push(`${file}: table ${table} has no "enable row level security"`);
+}
+for (const id of ids) {
+  const manifest = existsSync(`${root}/${id}/manifest.ts`)
+    ? readFileSync(`${root}/${id}/manifest.ts`, 'utf8')
+    : '';
+  if (!/\bkind:\s*['"]feature['"]/.test(manifest)) continue;
+  const registered = migrations.some((f) => {
+    const sql = readFileSync(`${migrationDir}/${f}`, 'utf8');
+    return new RegExp(
+      `insert\\s+into\\s+public\\.module_state[^;]*['"]${id}['"]\\s*,\\s*['"]disabled['"]`,
+      'i',
+    ).test(sql);
+  });
+  if (!registered) errors.push(`${id}: no migration registers it as disabled in module_state (decision D17)`);
+}
 if (errors.length) {
   console.error(errors.join('\n'));
   process.exit(1);

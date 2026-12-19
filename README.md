@@ -1,4 +1,4 @@
-# FOXPIPO 0.18 (milestone M3)
+# FOXPIPO 0.18 (milestone M4)
 
 ## اجرا روی ویندوز
 پیش‌نیاز: Node LTS و Git.
@@ -20,6 +20,11 @@ npm run dev
 - چهار پوسته: `src/shells/{public,auth,app,admin}` با منوی ساختگی (`src/shells/mockMenu.ts`)
 - صفحه اصلی عمومی: `src/shells/public/pages/HomePage.tsx`
 - نقطهٔ اتصال اینترو: `src/shells/public/IntroSlot.tsx` (فعلاً چیزی نمایش نمی‌دهد)
+
+## M4 چه چیزی دارد
+- دیتابیس: `supabase/migrations` (جدول‌ها و RLS) و `supabase/tests` (pgTAP)
+- راهنمای اجرا روی Supabase: `supabase/README.md`
+- گزارش: `docs/M4_REPORT.md`
 
 ## M3 چه چیزی دارد
 - ماژول‌های سیستمی `theme` و `locale`؛ دکمه‌هایشان در جایگاه `topbar.end`
