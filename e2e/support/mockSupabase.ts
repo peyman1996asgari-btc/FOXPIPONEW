@@ -25,6 +25,12 @@ export class MockBackend {
   /** "METHOD /path" of every request the browser sent, in order. */
   calls: string[] = [];
   private seq = 0;
+  private forced = new Map<string, ({ status: number; body: unknown } | 'abort')[]>();
+
+  /** The next request to this endpoint ("POST /auth/v1/signup") gets this answer instead of the normal one. 'abort' means no connection. */
+  failNext(endpoint: string, answer: { status: number; body: unknown } | 'abort'): void {
+    this.forced.set(endpoint, [...(this.forced.get(endpoint) ?? []), answer]);
+  }
 
   addUser(user: MockUser): StoredUser {
     const stored = {
@@ -107,6 +113,10 @@ export class MockBackend {
         return {};
       }
     })();
+
+    const queued = this.forced.get(`${request.method()} ${url.pathname}`)?.shift();
+    if (queued === 'abort') return route.abort('failed');
+    if (queued) return json(queued.status, queued.body);
 
     switch (`${request.method()} ${url.pathname}`) {
       case 'POST /auth/v1/signup': {

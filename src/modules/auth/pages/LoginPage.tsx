@@ -1,6 +1,7 @@
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router';
 import { useSession } from '@/core/session/store';
 import { Button, TextField } from '@/shared/ui';
+import { PasswordField } from '../components/PasswordField';
 import { useAuthForm } from '../components/useAuthForm';
 import styles from '../components/auth.module.css';
 import { applySession } from '../auth.session';
@@ -33,8 +34,8 @@ export default function LoginPage() {
               await applySession(s);
               navigate(next, { replace: true });
             },
-            // One message for every wrong answer: nobody learns whether an email has an account.
-            (error) => form.commonMessage(error) ?? t('login.failed'),
+            // A wrong email and a wrong password give the same message: nobody learns whether an email has an account.
+            { context: 'signIn', override: { INVALID_CREDENTIALS: t('login.failed') } },
           );
         }}
       >
@@ -53,12 +54,10 @@ export default function LoginPage() {
           onChange={(e) => form.set('email')(e.target.value)}
           error={form.fieldError('email')}
         />
-        <TextField
+        <PasswordField
           label={t('fields.password')}
-          type="password"
           name="password"
           autoComplete="current-password"
-          dir="ltr"
           value={form.values.password}
           onChange={(e) => form.set('password')(e.target.value)}
           error={form.fieldError('password')}

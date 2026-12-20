@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
-import { toAppError } from '@/core/api/errors';
 import { Button, TextField } from '@/shared/ui';
 import { useAuthForm } from '../components/useAuthForm';
 import styles from '../components/auth.module.css';
@@ -31,16 +30,11 @@ export default function ForgotPasswordPage() {
               e.preventDefault();
               void form.submit(
                 async (v) => {
-                  try {
-                    await requestPasswordReset(v.email.trim(), appUrl('/auth/reset-password'));
-                  } catch (error) {
-                    const app = toAppError(error);
-                    if (app.code === 'NETWORK' || app.code === 'RATE_LIMITED' || app.code === 'UNKNOWN')
-                      throw app;
-                  }
+                  // An unknown email gets the same answer from the server, so every real error here can be shown.
+                  await requestPasswordReset(v.email.trim(), appUrl('/auth/reset-password'));
                   setDone(true);
                 },
-                (error) => form.commonMessage(error),
+                { context: 'resetPasswordForEmail' },
               );
             }}
           >

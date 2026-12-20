@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router';
-import { toAppError } from '@/core/api/errors';
+import { classifyAuthError, logAuthFailure } from '../auth.errors';
 import { Button } from '@/shared/ui';
 import { useTranslation } from 'react-i18next';
 import styles from '../components/auth.module.css';
@@ -34,10 +34,10 @@ export default function VerifyEmailPage() {
       setSent(true);
       setLeft(RESEND_SECONDS);
     } catch (e) {
-      const code = toAppError(e).code;
-      setError(
-        t(`errors.${code === 'RATE_LIMITED' || code === 'NETWORK' ? code : 'UNKNOWN'}`, { ns: 'common' }),
-      );
+      const failure = classifyAuthError(e);
+      logAuthFailure('resend', e, failure);
+      const text = t(`errors.${failure.reason}`);
+      setError(failure.ref ? `${text} ${t('errors.ref', { ref: failure.ref })}` : text);
     } finally {
       setBusy(false);
     }

@@ -1,6 +1,10 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
+import { readFileSync } from 'node:fs';
 import { mockSupabase } from './support/mockSupabase';
+
+// index.html decides which themes exist: data-themes="dark" (dark only) or "dark,light".
+const LIGHT_ENABLED = /<html[^>]*data-themes="dark,light"/.test(readFileSync('index.html', 'utf8'));
 
 const routes = ['/', '/auth/login', '/app', '/admin'] as const;
 const locales = ['fa', 'en'] as const;
@@ -35,15 +39,26 @@ for (const locale of locales) {
 }
 
 for (const route of ['/', '/auth/login', '/app'] as const) {
-  test(`${route} in light theme fits the viewport`, async ({ page }, testInfo) => {
-    await prepare(page, route);
-    await page.addInitScript(() => window.localStorage.setItem('theme.foxpipo', 'light'));
-    await page.goto(route);
-    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-    await expect(page.locator('h1').first()).toBeVisible();
-    await expectNoHorizontalScroll(page);
-    await page.screenshot({ path: testInfo.outputPath('fa-light.png'), fullPage: true });
-  });
+  if (LIGHT_ENABLED) {
+    test(`${route} in light theme fits the viewport`, async ({ page }, testInfo) => {
+      await prepare(page, route);
+      await page.addInitScript(() => window.localStorage.setItem('theme.foxpipo', 'light'));
+      await page.goto(route);
+      await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+      await expect(page.locator('h1').first()).toBeVisible();
+      await expectNoHorizontalScroll(page);
+      await page.screenshot({ path: testInfo.outputPath('fa-light.png'), fullPage: true });
+    });
+  } else {
+    test(`${route} stays dark even if the light theme was saved earlier`, async ({ page }) => {
+      await prepare(page, route);
+      await page.addInitScript(() => window.localStorage.setItem('theme.foxpipo', 'light'));
+      await page.goto(route);
+      await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+      await expect(page.locator('h1').first()).toBeVisible();
+      await expectNoHorizontalScroll(page);
+    });
+  }
 }
 
 test('public menu sheet opens and closes with Escape below 1024px', async ({ page }) => {
@@ -64,25 +79,46 @@ test('language switch changes direction and text', async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 });
 
-test('the chosen theme survives a reload and is already on screen at the first frame', async ({ page }) => {
-  await page.addInitScript(() => {
-    requestAnimationFrame(() => {
-      (window as unknown as { __firstFrameTheme: string }).__firstFrameTheme =
-        document.documentElement.getAttribute('data-theme') ?? '';
+if (LIGHT_ENABLED) {
+  test('the chosen theme survives a reload and is already on screen at the first frame', async ({ page }) => {
+    await page.addInitScript(() => {
+      requestAnimationFrame(() => {
+        (window as unknown as { __firstFrameTheme: string }).__firstFrameTheme =
+          document.documentElement.getAttribute('data-theme') ?? '';
+      });
     });
+    await page.goto('/');
+    const width = page.viewportSize()?.width ?? 0;
+    if (width < 1024) await page.getByRole('button', { name: 'باز کردن منو' }).click();
+    await page.getByRole('button', { name: 'تغییر به تم روشن' }).first().click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    await page.reload();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    const first = await page.evaluate(
+      () => (window as unknown as { __firstFrameTheme: string }).__firstFrameTheme,
+    );
+    expect(first).toBe('light');
   });
-  await page.goto('/');
-  const width = page.viewportSize()?.width ?? 0;
-  if (width < 1024) await page.getByRole('button', { name: 'باز کردن منو' }).click();
-  await page.getByRole('button', { name: 'تغییر به تم روشن' }).first().click();
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-  await page.reload();
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-  const first = await page.evaluate(
-    () => (window as unknown as { __firstFrameTheme: string }).__firstFrameTheme,
-  );
-  expect(first).toBe('light');
-});
+} else {
+  test('with only the dark theme there is no theme button, and a saved light is ignored at the first frame', async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      window.localStorage.setItem('theme.foxpipo', 'light');
+      requestAnimationFrame(() => {
+        (window as unknown as { __firstFrameTheme: string }).__firstFrameTheme =
+          document.documentElement.getAttribute('data-theme') ?? '';
+      });
+    });
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await expect(page.getByRole('button', { name: 'تغییر به تم روشن' })).toHaveCount(0);
+    const first = await page.evaluate(
+      () => (window as unknown as { __firstFrameTheme: string }).__firstFrameTheme,
+    );
+    expect(first).toBe('dark');
+  });
+}
 
 test('the chosen language survives a reload', async ({ page }) => {
   await page.goto('/');

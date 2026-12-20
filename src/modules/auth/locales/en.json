@@ -46,7 +46,38 @@
   "reset": {
     "title": "New password",
     "text": "Enter your new password.",
-    "submit": "Save password",
-    "failed": "The password was not changed. Request a new recovery link."
+    "submit": "Save password"
+  },
+  "password": {
+    "show": "Show password",
+    "hide": "Hide password"
+  },
+  "strength": {
+    "label": "Password strength",
+    "weak": "Weak",
+    "medium": "Medium",
+    "strong": "Strong"
+  },
+  "weak": {
+    "length": "The password is not long enough.",
+    "characters": "The password must mix lowercase letters, uppercase letters, digits and symbols.",
+    "pwned": "This password appears in known data leaks; choose another one."
+  },
+  "errors": {
+    "NOT_CONFIGURED": "The sign-in service is not connected to this site yet. The site owner must finish the Supabase settings.",
+    "INVALID_CREDENTIALS": "The email or password is not correct.",
+    "EMAIL_NOT_CONFIRMED": "Your email is not confirmed yet. Open the confirmation link in your email.",
+    "ACCOUNT_EXISTS": "An account with this email already exists.",
+    "WEAK_PASSWORD": "The password does not meet the server's security policy.",
+    "SAME_PASSWORD": "The new password must be different from the old one.",
+    "EMAIL_INVALID": "The email was not accepted. Enter a valid, real email.",
+    "RATE_LIMITED": "Too many attempts or emails sent. Wait a few minutes and try again.",
+    "NETWORK": "Could not reach the server. Check your internet and try again.",
+    "CAPTCHA_FAILED": "The \"I am not a robot\" check failed. Try again.",
+    "SIGNUP_DISABLED": "Sign-up is currently turned off.",
+    "SESSION_EXPIRED": "The link or session has expired. Request a new one.",
+    "SERVER": "The server did not answer for now (for example the email could not be sent). Try again shortly.",
+    "UNKNOWN": "An unknown error occurred.",
+    "ref": "Reference: {{ref}}"
   }
 }

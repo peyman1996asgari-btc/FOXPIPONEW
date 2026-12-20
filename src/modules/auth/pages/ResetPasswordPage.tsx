@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { Navigate, useNavigate } from 'react-router';
-import { Button, TextField } from '@/shared/ui';
+import { Button } from '@/shared/ui';
+import { PasswordField } from '../components/PasswordField';
+import { PasswordStrength } from '../components/PasswordStrength';
 import { useAuthForm } from '../components/useAuthForm';
 import styles from '../components/auth.module.css';
 import { clearRecovery, useRecoveryActive } from '../auth.session';
@@ -34,7 +36,7 @@ export default function ResetPasswordPage() {
               clearRecovery();
               navigate('/app', { replace: true });
             },
-            (error) => form.commonMessage(error) ?? t('reset.failed'),
+            { context: 'updatePassword' },
           );
         }}
       >
@@ -43,23 +45,20 @@ export default function ResetPasswordPage() {
             {form.formError}
           </p>
         ) : null}
-        <TextField
+        <PasswordField
           label={t('fields.newPassword')}
-          type="password"
           name="password"
           autoComplete="new-password"
-          dir="ltr"
           hint={t('register.passwordHint')}
           value={form.values.password}
           onChange={(e) => form.set('password')(e.target.value)}
           error={form.fieldError('password')}
         />
-        <TextField
+        <PasswordStrength password={form.values.password} />
+        <PasswordField
           label={t('fields.confirm')}
-          type="password"
           name="confirm"
           autoComplete="new-password"
-          dir="ltr"
           value={form.values.confirm}
           onChange={(e) => form.set('confirm')(e.target.value)}
           error={form.fieldError('confirm')}

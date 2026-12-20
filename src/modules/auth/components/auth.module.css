@@ -44,3 +44,60 @@
   border-radius: var(--radius-md);
   background: var(--color-bg-elevated);
 }
+
+.eye {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--target-size);
+  block-size: var(--target-size);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.eye:hover {
+  color: var(--color-text-primary);
+}
+
+.eye:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-action-primary);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.strength {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.strengthBars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-1);
+}
+
+.bar,
+.barOn {
+  block-size: var(--space-1);
+  border-radius: var(--radius-pill);
+  background: var(--color-border-subtle);
+}
+
+.strength[data-level='weak'] .barOn {
+  background: var(--color-danger-text);
+}
+
+.strength[data-level='medium'] .barOn {
+  background: var(--color-gold-text);
+}
+
+.strength[data-level='strong'] .barOn {
+  background: var(--color-success-text);
+}
+
+.strengthText {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-caption);
+}

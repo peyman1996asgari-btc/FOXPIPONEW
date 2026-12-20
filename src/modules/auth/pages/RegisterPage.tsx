@@ -1,9 +1,11 @@
 import { Link, Navigate, useNavigate } from 'react-router';
-import { toAppError } from '@/core/api/errors';
 import { useSession } from '@/core/session/store';
 import { Button, TextField } from '@/shared/ui';
+import { PasswordField } from '../components/PasswordField';
+import { PasswordStrength } from '../components/PasswordStrength';
 import { useAuthForm } from '../components/useAuthForm';
 import styles from '../components/auth.module.css';
+import { classifyAuthError } from '../auth.errors';
 import { signUp } from '../data/auth.repository';
 import { registerSchema } from '../data/auth.schemas';
 import { appUrl } from '../lib/urls';
@@ -33,15 +35,13 @@ export default function RegisterPage() {
               try {
                 await signUp(email, v.password, appUrl('/auth/login'));
               } catch (error) {
-                // Only problems the person can act on stop here. A refusal such as "already registered" looks exactly like success,
-                // so the form never reveals whether an email has an account.
-                const app = toAppError(error);
-                if (app.code === 'NETWORK' || app.code === 'RATE_LIMITED' || app.code === 'UNKNOWN')
-                  throw app;
+                // Only "this email already has an account" looks like success (the page after sign-up is the same for everyone,
+                // so nobody learns which emails exist). Every other problem is shown with its real reason.
+                if (classifyAuthError(error).reason !== 'ACCOUNT_EXISTS') throw error;
               }
               goToVerify(email);
             },
-            (error) => form.commonMessage(error),
+            { context: 'signUp' },
           );
         }}
       >
@@ -60,23 +60,20 @@ export default function RegisterPage() {
           onChange={(e) => form.set('email')(e.target.value)}
           error={form.fieldError('email')}
         />
-        <TextField
+        <PasswordField
           label={t('fields.password')}
-          type="password"
           name="password"
           autoComplete="new-password"
-          dir="ltr"
           hint={t('register.passwordHint')}
           value={form.values.password}
           onChange={(e) => form.set('password')(e.target.value)}
           error={form.fieldError('password')}
         />
-        <TextField
+        <PasswordStrength password={form.values.password} />
+        <PasswordField
           label={t('fields.confirm')}
-          type="password"
           name="confirm"
           autoComplete="new-password"
-          dir="ltr"
           value={form.values.confirm}
           onChange={(e) => form.set('confirm')(e.target.value)}
           error={form.fieldError('confirm')}

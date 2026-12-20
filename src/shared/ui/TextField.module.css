@@ -8,6 +8,22 @@
   font-weight: 600;
 }
 
+.control {
+  position: relative;
+}
+
+.adornment {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: var(--space-1);
+  display: flex;
+  align-items: center;
+}
+
+.withAdornment {
+  padding-inline-end: calc(var(--target-size) + var(--space-1));
+}
+
 .input {
   inline-size: 100%;
   min-block-size: var(--target-size);

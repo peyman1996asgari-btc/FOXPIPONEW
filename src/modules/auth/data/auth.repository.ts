@@ -6,7 +6,7 @@ import type { Role } from '@/contracts/roles';
 // The only file of this module that talks to Supabase (architecture 10.2).
 function client() {
   const supabase = getSupabase();
-  if (!supabase) throw new AppError('UNKNOWN', 'Supabase is not configured');
+  if (!supabase) throw new AppError('UNKNOWN', 'NOT_CONFIGURED');
   return supabase;
 }
 

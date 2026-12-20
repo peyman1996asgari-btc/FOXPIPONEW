@@ -93,3 +93,16 @@ describe('auth pages', () => {
     expect(await render('/auth/login')).not.toContain(authFa.signOut);
   });
 });
+
+describe('password fields', () => {
+  test('every password field has its own show button, hidden by default', async () => {
+    writeSession(as.anonymous);
+    const login = await render('/auth/login');
+    expect(login.match(/aria-pressed="false"/g)?.length).toBe(1);
+    expect(login).toContain(authFa.password.show);
+    expect(login).toContain('type="password"');
+    const register = await render('/auth/register');
+    expect(register.match(/aria-pressed="false"/g)?.length).toBe(2);
+    expect(register).toContain('type="password"');
+  });
+});

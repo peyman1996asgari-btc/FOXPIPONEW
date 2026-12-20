@@ -81,7 +81,7 @@ describe('index.html', () => {
     expect(indexHtml.indexOf('boot.js')).toBeLessThan(indexHtml.indexOf('/src/app/main.tsx'));
   });
 
-  test('carries the dark, Persian defaults and the list of allowed themes', () => {
-    expect(indexHtml).toMatch(/<html lang="fa" dir="rtl" data-theme="dark" data-themes="dark,light">/);
+  test('carries the dark, Persian defaults; only the dark theme is allowed for now', () => {
+    expect(indexHtml).toMatch(/<html lang="fa" dir="rtl" data-theme="dark" data-themes="dark">/);
   });
 });
