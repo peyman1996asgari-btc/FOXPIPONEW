@@ -20,8 +20,9 @@
     "check:api-catalog": "node scripts/gen-api-catalog.mjs --check",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "check:e2e": "playwright test --list",
     "format": "prettier --write .",
-    "check": "npm run typecheck && npm run lint && npm run check:manifests && npm run check:i18n && npm run check:api-catalog && npm run test && npm run build"
+    "check": "npm run typecheck && npm run lint && npm run check:manifests && npm run check:i18n && npm run check:api-catalog && npm run check:e2e && npm run test && npm run build"
   },
   "dependencies": {
     "@fontsource/exo-2": "^5.3.1",

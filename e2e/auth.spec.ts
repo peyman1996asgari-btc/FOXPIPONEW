@@ -13,8 +13,9 @@ const USER = { email: 'user@example.test', password: PASSWORD };
 const ADMIN = { email: 'admin@example.test', password: PASSWORD, roles: ['admin' as const] };
 
 // The sign-in flows run once, on a desktop and on a phone size; layout of the pages is covered by smoke.spec.ts on all sizes.
-test.beforeEach((_args, testInfo) => {
-  test.skip(!['1440x900', '390x844'].includes(testInfo.project.name), 'flow tests run on two sizes');
+test.beforeEach(({ viewport }) => {
+  // 1440 wide = project 1440x900, 390 wide = project 390x844.
+  test.skip(![1440, 390].includes(viewport?.width ?? 0), 'flow tests run on two sizes');
 });
 
 async function fillLogin(page: Page, email: string, password: string) {
