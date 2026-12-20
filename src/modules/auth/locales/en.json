@@ -1,0 +1,52 @@
+{
+  "name": "Sign in and sign up",
+  "signOut": "Sign out",
+  "fields": {
+    "email": "Email",
+    "password": "Password",
+    "confirm": "Repeat password",
+    "newPassword": "New password"
+  },
+  "validation": {
+    "required": "Please fill in this field.",
+    "emailInvalid": "The email is not valid.",
+    "passwordShort": "The password must be at least 10 characters.",
+    "passwordLong": "The password must be at most 72 characters.",
+    "passwordMismatch": "The two passwords are not the same."
+  },
+  "login": {
+    "title": "Sign in",
+    "submit": "Sign in",
+    "failed": "The email or password is not correct.",
+    "forgot": "Forgot your password?",
+    "noAccount": "No account? Sign up"
+  },
+  "register": {
+    "title": "Sign up",
+    "text": "Create an account with your email and a password. We will send you a confirmation email.",
+    "submit": "Sign up",
+    "haveAccount": "Have an account? Sign in",
+    "passwordHint": "10 to 72 characters. No special mix is required."
+  },
+  "verify": {
+    "title": "Check your email",
+    "text": "If the sign-up went through, a confirmation link is on its way to your email. Open it to continue.",
+    "resend": "Send again",
+    "resendIn": "Send again ({{seconds}})",
+    "sent": "The email was sent again.",
+    "backToLogin": "Back to sign in"
+  },
+  "forgot": {
+    "title": "Forgot password",
+    "text": "Enter your email and we will send a link to change your password.",
+    "submit": "Send link",
+    "sent": "If this email is registered, a link has been sent.",
+    "back": "Back to sign in"
+  },
+  "reset": {
+    "title": "New password",
+    "text": "Enter your new password.",
+    "submit": "Save password",
+    "failed": "The password was not changed. Request a new recovery link."
+  }
+}

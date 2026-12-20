@@ -35,5 +35,16 @@
   "startup": {
     "title": "The app could not start",
     "text": "The manifest of module \"{{module}}\" is not valid."
+  },
+  "errors": {
+    "AUTH_REQUIRED": "You need to sign in to continue.",
+    "FORBIDDEN": "You are not allowed to do this.",
+    "VALIDATION_FAILED": "The information entered is not valid.",
+    "NOT_FOUND": "Nothing was found.",
+    "MODULE_DISABLED": "This section is currently disabled.",
+    "MODULE_UPDATING": "This section is being updated.",
+    "RATE_LIMITED": "Too many requests. Try again in a moment.",
+    "NETWORK": "Could not reach the network. Try again.",
+    "UNKNOWN": "Something went wrong. Try again."
   }
 }

@@ -1,7 +1,7 @@
 import { BrowserRouter } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { ErrorBoundary } from '@/core/errors/ErrorBoundary';
-import { RegistryProvider, StartupError, registryResult } from '@/core/modules';
+import { ModuleActivator, RegistryProvider, StartupError, registryResult } from '@/core/modules';
 import { ErrorState } from '@/shared/ui';
 import { AppRoutes } from './router';
 
@@ -26,6 +26,7 @@ export function App() {
     <ErrorBoundary scope="root" fallback={(reset) => <RootFallback reset={reset} />}>
       <RegistryProvider registry={registryResult.registry}>
         <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
+          <ModuleActivator />
           <AppRoutes />
         </BrowserRouter>
       </RegistryProvider>

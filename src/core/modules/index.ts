@@ -2,6 +2,7 @@ export { resolveAccess } from './access';
 export type { ModuleAccess } from './access';
 export { RegistryProvider, useRegistry } from './context';
 export { useHomeWidgets, useMenu, useModuleAccess, useSlotEntries } from './hooks';
+export { ModuleActivator } from './activation';
 export { ModuleGate } from './ModuleGate';
 export { ModuleRouteElement } from './ModuleRoute';
 export { ModuleStatusPage } from './ModuleStatusPage';

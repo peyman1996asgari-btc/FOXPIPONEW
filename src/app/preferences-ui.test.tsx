@@ -1,5 +1,6 @@
 import { MemoryRouter } from 'react-router';
 import { expect, test } from 'vitest';
+import { writeSession } from '@/core/session/store';
 import { createI18n } from '@/core/i18n/init';
 import { AppProviders } from './providers';
 import { appResources } from './resources';
@@ -7,6 +8,11 @@ import { AppRoutes } from './router';
 import { renderAsync } from './testUtils';
 
 async function render(path: string, locale: 'fa' | 'en') {
+  // /auth pages need a signed-out person, /admin needs an admin; the others work for an ordinary person.
+  if (path.startsWith('/auth')) writeSession({ status: 'anonymous' });
+  else if (path.startsWith('/admin'))
+    writeSession({ status: 'authenticated', user: { id: 'a', email: 'a@example.test' }, roles: ['admin'] });
+  else writeSession({ status: 'authenticated', user: { id: 'u', email: 'u@example.test' }, roles: [] });
   return renderAsync(
     <AppProviders i18n={createI18n(locale, appResources)}>
       <MemoryRouter initialEntries={[path]}>

@@ -1,4 +1,4 @@
-# FOXPIPO 0.18 (milestone M4)
+# FOXPIPO 0.18 (milestone M5)
 
 ## اجرا روی ویندوز
 پیش‌نیاز: Node LTS و Git.
@@ -20,6 +20,12 @@ npm run dev
 - چهار پوسته: `src/shells/{public,auth,app,admin}` با منوی ساختگی (`src/shells/mockMenu.ts`)
 - صفحه اصلی عمومی: `src/shells/public/pages/HomePage.tsx`
 - نقطهٔ اتصال اینترو: `src/shells/public/IntroSlot.tsx` (فعلاً چیزی نمایش نمی‌دهد)
+
+## M5 چه چیزی دارد
+- ماژول `auth`: ورود، ثبت‌نام، تأیید ایمیل، فراموشی و بازیابی رمز، خروج
+- session واقعی و نگهبان‌های `/app` و `/admin`
+- تنظیم Supabase و متغیرهای سایت: `supabase/README.md`
+- گزارش: `docs/M5_REPORT.md`
 
 ## M4 چه چیزی دارد
 - دیتابیس: `supabase/migrations` (جدول‌ها و RLS) و `supabase/tests` (pgTAP)

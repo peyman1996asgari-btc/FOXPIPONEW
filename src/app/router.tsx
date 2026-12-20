@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
-import { Route, Routes } from 'react-router';
+import { Navigate, Route, Routes } from 'react-router';
 import { ErrorBoundary } from '@/core/errors/ErrorBoundary';
+import { RequireRole } from '@/core/session/guards';
 import { ModuleRouteElement, flattenRoutes, useRegistry } from '@/core/modules';
 import type { FlatRoute, ShellId } from '@/core/modules';
 import { ErrorState } from '@/shared/ui';
@@ -12,7 +13,6 @@ import { AppShell } from '@/shells/app/AppShell';
 import { AppComingSoonPage } from '@/shells/app/pages/AppComingSoonPage';
 import { AppHomePage } from '@/shells/app/pages/AppHomePage';
 import { AuthShell } from '@/shells/auth/AuthShell';
-import { AuthPlaceholderPage } from '@/shells/auth/pages/AuthPlaceholderPage';
 import { PublicShell } from '@/shells/public/PublicShell';
 import { HomePage } from '@/shells/public/pages/HomePage';
 import { NotFoundPage } from '@/shells/public/pages/NotFoundPage';
@@ -49,7 +49,6 @@ function moduleRoutes(all: FlatRoute[], shell: ShellId) {
 export function AppRoutes() {
   const registry = useRegistry();
   const all = flattenRoutes(registry);
-  const auth = routesOf(all, 'auth');
   return (
     <Routes>
       <Route element={<PublicShell />}>
@@ -59,10 +58,17 @@ export function AppRoutes() {
       </Route>
       <Route path="auth" element={<AuthShell />}>
         {moduleRoutes(all, 'auth')}
-        {auth.some((r) => r.relativePath === '') ? null : <Route index element={<AuthPlaceholderPage />} />}
-        <Route path="*" element={<AuthPlaceholderPage />} />
+        <Route index element={<Navigate to="login" replace />} />
+        <Route path="*" element={<Navigate to="/auth/login" replace />} />
       </Route>
-      <Route path="app" element={<AppShell />}>
+      <Route
+        path="app"
+        element={
+          <RequireRole role="user">
+            <AppShell />
+          </RequireRole>
+        }
+      >
         <Route
           index
           element={
@@ -74,7 +80,14 @@ export function AppRoutes() {
         {moduleRoutes(all, 'app')}
         <Route path="*" element={<AppComingSoonPage />} />
       </Route>
-      <Route path="admin" element={<AdminShell />}>
+      <Route
+        path="admin"
+        element={
+          <RequireRole role="admin">
+            <AdminShell />
+          </RequireRole>
+        }
+      >
         <Route
           index
           element={

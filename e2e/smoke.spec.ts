@@ -1,8 +1,18 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
+import { mockSupabase } from './support/mockSupabase';
 
 const routes = ['/', '/auth/login', '/app', '/admin'] as const;
 const locales = ['fa', 'en'] as const;
+
+const USER = { email: 'user@example.test', password: 'long-enough-password' };
+const ADMIN = { email: 'admin@example.test', password: 'long-enough-password', roles: ['admin' as const] };
+
+/** /app needs a signed-in person and /admin an admin; the other pages are public. */
+async function prepare(page: Page, route: string) {
+  const who = route.startsWith('/admin') ? ADMIN : route.startsWith('/app') ? USER : null;
+  await mockSupabase(page, [USER, ADMIN], who?.email);
+}
 
 async function expectNoHorizontalScroll(page: Page) {
   const fits = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
@@ -12,6 +22,7 @@ async function expectNoHorizontalScroll(page: Page) {
 for (const locale of locales) {
   for (const route of routes) {
     test(`${route} in ${locale} (dark) fits the viewport`, async ({ page }, testInfo) => {
+      await prepare(page, route);
       await page.addInitScript((l) => window.localStorage.setItem('locale.foxpipo', l), locale);
       await page.goto(route);
       await expect(page.locator('h1').first()).toBeVisible();
@@ -25,6 +36,7 @@ for (const locale of locales) {
 
 for (const route of ['/', '/auth/login', '/app'] as const) {
   test(`${route} in light theme fits the viewport`, async ({ page }, testInfo) => {
+    await prepare(page, route);
     await page.addInitScript(() => window.localStorage.setItem('theme.foxpipo', 'light'));
     await page.goto(route);
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');

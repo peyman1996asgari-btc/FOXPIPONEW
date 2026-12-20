@@ -8,5 +8,7 @@ export { EmptyState } from './EmptyState';
 export { ErrorState } from './ErrorState';
 export { IconButton } from './IconButton';
 export { Skeleton } from './Skeleton';
+export { TextField } from './TextField';
+export type { TextFieldProps } from './TextField';
 export { WidgetCard } from './WidgetCard';
 export { cx } from './cx';

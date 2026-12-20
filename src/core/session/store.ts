@@ -7,14 +7,15 @@ export type SessionState =
   | { status: 'anonymous' }
   | { status: 'authenticated'; user: { id: string; email: string }; roles: Role[] };
 
-/** M2 stand-in: a signed-in ordinary user. M5 replaces the initial value with the real Supabase session. */
+/** Used only by tests (resetSessionForTests). */
 const MOCK_USER: SessionState = {
   status: 'authenticated',
   user: { id: 'mock-user', email: 'mock@foxpipo.local' },
   roles: [],
 };
 
-let state: SessionState = MOCK_USER;
+// The app starts "loading" until the auth module reports the real Supabase session.
+let state: SessionState = { status: 'loading' };
 const listeners = new Set<() => void>();
 
 export const getSession = (): SessionState => state;

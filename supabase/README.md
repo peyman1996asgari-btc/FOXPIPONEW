@@ -26,3 +26,23 @@ select id, 'owner' from auth.users where email = 'EMAIL_SHOMA';
 
 ## تولید type
 `npx supabase login` (یک بار)، سپس `npm run types:gen -- <شناسهٔ پروژه dev>`. فایل `src/core/api/database.types.ts` را می‌سازد.
+
+## تنظیمات Supabase برای ورود (M5)
+در پروژهٔ `dev-foxpipo` (و بعداً `prod-foxpipo`):
+1. **Authentication ← Sign In / Providers ← Email**: گزینهٔ **Confirm email** روشن باشد.
+2. **Authentication ← Sign In / Providers**: حداقل طول رمز (**Minimum password length**) را روی **۱۰** بگذارید (برنامه هم همین را چک می‌کند).
+3. **Authentication ← URL Configuration**:
+   - **Site URL**: آدرس سایت، مثلاً `https://USERNAME.github.io/REPOSITORY/`
+   - **Redirect URLs** (دو خط): `http://localhost:5173/**` و `https://USERNAME.github.io/REPOSITORY/**`
+4. **Project Settings ← API**: مقدار **Project URL** و کلید **anon public** را کپی کنید.
+
+### گذاشتن آدرس و کلید برای سایت منتشرشده
+در GitHub: **Settings ← Secrets and variables ← Actions ← Variables ← New repository variable**، دو متغیر بسازید:
+`VITE_SUPABASE_URL` (مقدار Project URL) و `VITE_SUPABASE_ANON_KEY` (مقدار anon public). فایل `.github/workflows/pages.yml` را با نسخهٔ تازه عوض کنید تا هنگام ساخت سایت این دو را بخواند.
+
+### روی کامپیوتر
+فایل `.env` (کنار `package.json`، بدون commit) با همین دو خط:
+```
+VITE_SUPABASE_URL=...
+VITE_SUPABASE_ANON_KEY=...
+```
