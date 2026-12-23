@@ -74,6 +74,6 @@ insert into res values ('anon_sees', pg_temp.seen('select * from storage.objects
 reset role;
 select is((select v from res where k = 'up_own'), 'ok', 'a person can upload a correctly named file into their own folder');
 select is((select v from res where k = 'up_other') || '/' || (select v from res where k = 'up_svg') || '/' || (select v from res where k = 'up_name') || '/' || (select v from res where k = 'up_other_bucket'), '42501/42501/42501/42501', 'another folder, an SVG, a free-form name and another bucket are all refused');
-select is((select v from res where k = 'see_own') || '/' || (select v from res where k = 'b_sees') || '/' || (select v from res where k = 'b_deletes') || '/' || (select v from res where k = 'anon_sees'), '1/0/0/0', 'only the owner sees or deletes their file; B and anon see nothing');
+select is((select v from res where k = 'see_own') || '/' || (select v from res where k = 'b_sees') || '/' || (select count(*)::text from storage.objects where bucket_id = 'avatars') || '/' || (select v from res where k = 'anon_sees'), '1/0/1/0', 'only the owner sees their file; B and anon see nothing, and B''s delete attempt (refused by Storage or matching 0 rows) leaves the file in place');
 select * from finish();
 rollback;
