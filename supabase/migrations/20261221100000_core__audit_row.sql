@@ -2,7 +2,7 @@
 -- Writes who/what/old/new into audit_log. The trigger function is not callable by clients.
 -- Usage: create trigger ... after insert or update or delete on <table> for each row execute function public.audit_row('<id column>');
 
-create function public.audit_row() returns trigger
+create or replace function public.audit_row() returns trigger
 language plpgsql security definer set search_path = '' as $$
 begin
   insert into public.audit_log (actor, action, entity, entity_id, old_row, new_row)

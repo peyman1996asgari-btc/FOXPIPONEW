@@ -121,7 +121,8 @@
     "expand": "Expand sidebar",
     "title": "Workspace",
     "menuItems": {
-      "home": "Home"
+      "home": "Home",
+      "admin": "Admin panel"
     },
     "home": {
       "title": "Home",
@@ -149,7 +150,8 @@
     "expand": "Expand sidebar",
     "title": "Admin panel",
     "menuItems": {
-      "overview": "Overview"
+      "overview": "Overview",
+      "backToApp": "Back to app"
     },
     "home": {
       "title": "Overview",
