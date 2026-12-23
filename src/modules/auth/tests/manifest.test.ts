@@ -11,6 +11,6 @@ test('manifest id matches folder; auth is a system module that owns the auth rou
     'auth:forgot-password',
     'auth:reset-password',
   ]);
-  expect(manifest.api.tables).toEqual(['user_roles']);
+  expect(manifest.api.tables).toEqual(['user_roles', 'admin_team_restrictions']);
   expect(manifest.activate).toBeTypeOf('function');
 });

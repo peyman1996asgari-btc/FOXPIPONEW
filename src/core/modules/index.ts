@@ -12,7 +12,9 @@ export { effectiveMinRole, homeWidgetsFor, menuFor, slotEntriesFor } from './sel
 export type { AccessContext, HomeWidgetEntry, MenuEntry } from './selectors';
 export { Slot } from './Slot';
 export { StartupError } from './StartupError';
-export { moduleStateStore, startPolling, useModuleStateRows } from './state';
+export { moduleStateStore, startPolling, useModuleStatePhase, useModuleStateRows } from './state';
+export { ModuleStateSync } from './ModuleStateSync';
+export { createModuleStateLoader, parseModuleStateRows } from './stateLoader';
 export { defineModule } from './types';
 export type * from './types';
 export { WidgetEntry } from './WidgetEntry';

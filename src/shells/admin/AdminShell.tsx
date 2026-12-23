@@ -14,9 +14,7 @@ export function AdminShell() {
       title={t('admin.title')}
       homeTo="/admin"
       nav={nav}
-      topbarEnd={
-        <TopbarEnd notificationsLabel={t('admin.notifications')} profileLabel={t('admin.profile')} />
-      }
+      topbarEnd={<TopbarEnd />}
       labels={{
         skip: t('admin.skip'),
         primaryNav: t('admin.primaryNav'),

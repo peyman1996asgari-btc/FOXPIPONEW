@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { Button, TextField } from '@/shared/ui';
+import { CaptchaField } from '../components/CaptchaField';
+import { useCaptcha } from '../components/useCaptcha';
 import { useAuthForm } from '../components/useAuthForm';
 import styles from '../components/auth.module.css';
 import { requestPasswordReset } from '../data/auth.repository';
@@ -11,6 +13,7 @@ export default function ForgotPasswordPage() {
   const form = useAuthForm({ email: '' }, forgotSchema);
   const { t } = form;
   const [done, setDone] = useState(false);
+  const captcha = useCaptcha();
 
   return (
     <div className={styles.page}>
@@ -31,7 +34,9 @@ export default function ForgotPasswordPage() {
               void form.submit(
                 async (v) => {
                   // An unknown email gets the same answer from the server, so every real error here can be shown.
-                  await requestPasswordReset(v.email.trim(), appUrl('/auth/reset-password'));
+                  await captcha.run((token) =>
+                    requestPasswordReset(v.email.trim(), appUrl('/auth/reset-password'), token),
+                  );
                   setDone(true);
                 },
                 { context: 'resetPasswordForEmail' },
@@ -53,6 +58,7 @@ export default function ForgotPasswordPage() {
               onChange={(e) => form.set('email')(e.target.value)}
               error={form.fieldError('email')}
             />
+            <CaptchaField captcha={captcha} />
             <Button type="submit" size="lg" fullWidth loading={form.busy}>
               {t('forgot.submit')}
             </Button>

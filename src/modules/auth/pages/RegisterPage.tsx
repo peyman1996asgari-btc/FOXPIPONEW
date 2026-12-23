@@ -1,6 +1,9 @@
 import { Link, Navigate, useNavigate } from 'react-router';
 import { useSession } from '@/core/session/store';
 import { Button, TextField } from '@/shared/ui';
+import { CaptchaField } from '../components/CaptchaField';
+import { GoogleButton } from '../components/GoogleButton';
+import { useCaptcha } from '../components/useCaptcha';
 import { PasswordField } from '../components/PasswordField';
 import { PasswordStrength } from '../components/PasswordStrength';
 import { useAuthForm } from '../components/useAuthForm';
@@ -15,6 +18,7 @@ export default function RegisterPage() {
   const { t } = form;
   const navigate = useNavigate();
   const session = useSession();
+  const captcha = useCaptcha();
 
   if (session.status === 'authenticated') return <Navigate to="/app" replace />;
 
@@ -24,6 +28,7 @@ export default function RegisterPage() {
     <div className={styles.page}>
       <h1 className={styles.title}>{t('register.title')}</h1>
       <p className={styles.text}>{t('register.text')}</p>
+      <GoogleButton />
       <form
         className={styles.form}
         noValidate
@@ -33,7 +38,7 @@ export default function RegisterPage() {
             async (v) => {
               const email = v.email.trim();
               try {
-                await signUp(email, v.password, appUrl('/auth/login'));
+                await captcha.run((token) => signUp(email, v.password, appUrl('/auth/login'), token));
               } catch (error) {
                 // Only "this email already has an account" looks like success (the page after sign-up is the same for everyone,
                 // so nobody learns which emails exist). Every other problem is shown with its real reason.
@@ -78,6 +83,7 @@ export default function RegisterPage() {
           onChange={(e) => form.set('confirm')(e.target.value)}
           error={form.fieldError('confirm')}
         />
+        <CaptchaField captcha={captcha} />
         <Button type="submit" size="lg" fullWidth loading={form.busy}>
           {t('register.submit')}
         </Button>

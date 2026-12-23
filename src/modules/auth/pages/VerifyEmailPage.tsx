@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router';
 import { classifyAuthError, logAuthFailure } from '../auth.errors';
 import { Button } from '@/shared/ui';
+import { CaptchaField } from '../components/CaptchaField';
+import { useCaptcha } from '../components/useCaptcha';
 import { useTranslation } from 'react-i18next';
 import styles from '../components/auth.module.css';
 import { resendSignupEmail } from '../data/auth.repository';
@@ -18,6 +20,7 @@ export default function VerifyEmailPage() {
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const captcha = useCaptcha();
 
   useEffect(() => {
     if (left <= 0) return;
@@ -30,7 +33,7 @@ export default function VerifyEmailPage() {
     setBusy(true);
     setError(null);
     try {
-      await resendSignupEmail(email, appUrl('/auth/login'));
+      await captcha.run((token) => resendSignupEmail(email, appUrl('/auth/login'), token));
       setSent(true);
       setLeft(RESEND_SECONDS);
     } catch (e) {
@@ -57,6 +60,7 @@ export default function VerifyEmailPage() {
           {error}
         </p>
       ) : null}
+      {email ? <CaptchaField captcha={captcha} /> : null}
       {email ? (
         <Button
           variant="secondary"

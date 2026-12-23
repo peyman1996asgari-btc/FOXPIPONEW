@@ -24,3 +24,30 @@ export function getSupabase(): SupabaseClient | null {
 export function setSupabaseForTests(next: SupabaseClient | null | undefined): void {
   client = next;
 }
+
+export interface AuthProviders {
+  google: boolean;
+}
+
+let providers: Promise<AuthProviders> | null = null;
+
+/** Which sign-in providers the Supabase project has switched on (public endpoint /auth/v1/settings, the same one the official client uses). A failure means "none", and is retried next time. */
+export function fetchAuthProviders(): Promise<AuthProviders> {
+  if (!isSupabaseConfigured()) return Promise.resolve({ google: false });
+  providers ??= (async () => {
+    const res = await fetch(`${url()!.replace(/\/$/, '')}/auth/v1/settings`, {
+      headers: { apikey: anonKey()! },
+    });
+    if (!res.ok) throw new Error(`settings ${res.status}`);
+    const body = (await res.json()) as { external?: { google?: unknown } };
+    return { google: body.external?.google === true };
+  })().catch(() => {
+    providers = null;
+    return { google: false };
+  });
+  return providers;
+}
+
+export const resetAuthProvidersForTests = (): void => {
+  providers = null;
+};

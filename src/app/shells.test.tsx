@@ -5,6 +5,7 @@ import { writeSession } from '@/core/session/store';
 import { createI18n } from '@/core/i18n/init';
 import type { Locale } from '@/core/i18n/init';
 import shellEn from '@/shells/locales/en.json';
+import journalFa from '@/modules/journal/locales/fa.json';
 import shellFa from '@/shells/locales/fa.json';
 import { AppProviders } from './providers';
 import { appResources } from './resources';
@@ -80,7 +81,8 @@ test('auth, app and admin shells render their frames', async () => {
   const admin = render('/admin');
   expect(countH1(admin)).toBe(1);
   expect(admin).toContain(shellFa.admin.menuItems.overview);
-  expect(admin).toContain(shellFa.admin.modules.journal);
+  expect(admin).toContain(journalFa.name);
+  expect(admin).toContain(shellFa.admin.home.shortcutsTitle);
 
   for (const html of [auth, app, admin]) expect(html).not.toMatch(leakedKey);
 });

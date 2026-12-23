@@ -22,6 +22,23 @@ const jwt = (sub: string) =>
 
 export class MockBackend {
   users = new Map<string, StoredUser>();
+  /** What GET /rest/v1/module_state answers. The real table is readable by everyone; the tests change it to act as an admin. */
+  moduleStates: { module_id: string; status: string; message: unknown; eta: string | null; updated_at?: string }[] = [];
+  /** The `select` and filters of every module_state request, to check that only public columns are asked for. */
+  moduleStateQueries: string[] = [];
+  /** Rows of the M6 tables, keyed the way the real database would hold them. */
+  profiles = new Map<string, Record<string, unknown>>();
+  alerts: Record<string, unknown>[] = [];
+  announcements: Record<string, unknown>[] = [];
+  announcementReads: { user_id: string; announcement_id: string }[] = [];
+  restricted = new Set<string>();
+  moduleStateUpdates: Record<string, unknown>[] = [];
+  analyticsSummary: unknown = null;
+  googleEnabled = false;
+  avatarObjects = new Map<string, number>();
+  /** Set to make the next password change ask for a recent sign-in. */
+  requireReauth = false;
+  nonce = '123456';
   /** "METHOD /path" of every request the browser sent, in order. */
   calls: string[] = [];
   private seq = 0;
@@ -89,6 +106,164 @@ export class MockBackend {
     return [...this.users.values()].find((u) => u.id === sub);
   }
 
+
+  private actor(request: { headers: () => Record<string, string> }): StoredUser | undefined {
+    return this.userFromAuthHeader(request.headers()['authorization']);
+  }
+
+  private isAdmin(u: StoredUser | undefined): boolean {
+    if (!u) return false;
+    if (u.roles?.includes('owner')) return true;
+    return Boolean(u.roles?.includes('admin')) && !this.restricted.has(u.id);
+  }
+
+  /** The M6 tables and functions. Returns false for an endpoint it does not know. Mirrors the real RLS rules the SQL tests prove. */
+  private async handleM6(
+    route: Route,
+    request: ReturnType<Route['request']>,
+    url: URL,
+    body: Record<string, unknown>,
+    json: (status: number, body: unknown) => Promise<void>,
+    cors: Record<string, string>,
+  ): Promise<boolean> {
+    const key = `${request.method()} ${url.pathname}`;
+    const me = this.actor(request);
+    const eq = (name: string) => url.searchParams.get(name)?.replace('eq.', '');
+    const wantsRows = /return=representation/.test(request.headers()['prefer'] ?? '');
+    const forbidden = () => json(403, { code: '42501', message: 'permission denied' });
+    const ok = (rows: unknown[]) => (wantsRows ? json(200, rows) : route.fulfill({ status: 204, headers: cors }));
+    const profileOf = (id: string) => {
+      let row = this.profiles.get(id);
+      if (!row)
+        this.profiles.set(
+          id,
+          (row = { id, display_name: null, first_name: null, last_name: null, avatar_type: null, avatar_preset: null, avatar_path: null, preferences: {} }),
+        );
+      return row;
+    };
+
+    switch (key) {
+      case 'GET /auth/v1/settings':
+        return void (await json(200, { external: { google: this.googleEnabled, email: true } })), true;
+      case 'GET /auth/v1/reauthenticate':
+      case 'POST /auth/v1/reauthenticate':
+        return void (await json(200, {})), true;
+      case 'GET /rest/v1/profiles': {
+        if (!me) return void (await json(200, [])), true;
+        return void (await json(200, [profileOf(me.id)])), true;
+      }
+      case 'PATCH /rest/v1/profiles': {
+        if (!me || eq('id') !== me.id) return void (await ok([])), true;
+        const row = profileOf(me.id);
+        Object.assign(row, body);
+        return void (await ok([row])), true;
+      }
+      case 'POST /rest/v1/rpc/set_preference': {
+        if (!me) return void (await forbidden()), true;
+        const row = profileOf(me.id);
+        row.preferences = { ...(row.preferences as object), [String(body.pref_key)]: body.pref_value };
+        return void (await json(200, null)), true;
+      }
+      case 'GET /rest/v1/system_alerts':
+        return void (await json(200, this.alerts.filter((a) => a.user_id === me?.id))), true;
+      case 'POST /rest/v1/system_alerts': {
+        if (!me) return void (await forbidden()), true;
+        const dedupe = body.dedupe_key as string | null;
+        if (!dedupe || !this.alerts.some((a) => a.user_id === me.id && a.dedupe_key === dedupe))
+          this.alerts.push({ id: `a${this.alerts.length + 1}`, user_id: me.id, created_at: new Date().toISOString(), read_at: null, params: {}, ...body });
+        return void (await route.fulfill({ status: 201, headers: cors })), true;
+      }
+      case 'PATCH /rest/v1/system_alerts': {
+        const ids = (url.searchParams.get('id') ?? '').replace(/^in\.\(|\)$/g, '').split(',');
+        for (const a of this.alerts) if (a.user_id === me?.id && ids.includes(String(a.id))) a.read_at = body.read_at;
+        return void (await route.fulfill({ status: 204, headers: cors })), true;
+      }
+      case 'GET /rest/v1/alerts_announcements': {
+        const now = Date.now();
+        const live = (a: Record<string, unknown>) =>
+          !a.archived_at && Date.parse(String(a.starts_at)) <= now && (!a.expires_at || Date.parse(String(a.expires_at)) > now);
+        return void (await json(200, this.announcements.filter((a) => this.isAdmin(me) || live(a)))), true;
+      }
+      case 'POST /rest/v1/alerts_announcements': {
+        if (!this.isAdmin(me)) return void (await forbidden()), true;
+        this.announcements.push({
+          id: `n${this.announcements.length + 1}`,
+          starts_at: new Date(Date.now() - 1000).toISOString(),
+          expires_at: null,
+          archived_at: null,
+          created_at: new Date().toISOString(),
+          ...body,
+        });
+        return void (await route.fulfill({ status: 201, headers: cors })), true;
+      }
+      case 'PATCH /rest/v1/alerts_announcements': {
+        if (!this.isAdmin(me)) return void (await ok([])), true;
+        const row = this.announcements.find((a) => a.id === eq('id'));
+        if (!row) return void (await ok([])), true;
+        Object.assign(row, body);
+        return void (await ok([row])), true;
+      }
+      case 'GET /rest/v1/alerts_announcement_reads':
+        return void (await json(200, this.announcementReads.filter((r) => r.user_id === me?.id))), true;
+      case 'POST /rest/v1/alerts_announcement_reads': {
+        if (!me) return void (await forbidden()), true;
+        const rows = (Array.isArray(body) ? body : [body]) as { announcement_id: string }[];
+        for (const r of rows)
+          if (!this.announcementReads.some((x) => x.user_id === me.id && x.announcement_id === r.announcement_id))
+            this.announcementReads.push({ user_id: me.id, announcement_id: r.announcement_id });
+        return void (await route.fulfill({ status: 201, headers: cors })), true;
+      }
+      case 'PATCH /rest/v1/module_state': {
+        this.moduleStateUpdates.push(body);
+        if (!this.isAdmin(me)) return void (await ok([])), true;
+        const row = this.moduleStates.find((m) => m.module_id === eq('module_id')) as Record<string, unknown> | undefined;
+        if (!row) return void (await ok([])), true;
+        Object.assign(row, body, { updated_at: new Date().toISOString() });
+        return void (await ok([row])), true;
+      }
+      case 'GET /rest/v1/admin_team_restrictions':
+        return void (await json(200, this.restricted.has(eq('user_id') ?? '') ? [{ user_id: eq('user_id') }] : [])), true;
+      case 'POST /rest/v1/rpc/admin_team_list': {
+        if (!me?.roles?.includes('owner')) return void (await forbidden()), true;
+        const admins = [...this.users.values()].filter((u) => u.roles?.includes('admin') && !u.roles.includes('owner'));
+        return void (await json(200, admins.map((u) => ({ user_id: u.id, display_name: null, email_hint: `${u.email[0]}***@example.test`, restricted: this.restricted.has(u.id), restricted_at: null, reason: null })))), true;
+      }
+      case 'POST /rest/v1/rpc/admin_team_set_restricted': {
+        if (!me?.roles?.includes('owner')) return void (await forbidden()), true;
+        const target = String(body.target);
+        if (body.should_restrict) this.restricted.add(target);
+        else this.restricted.delete(target);
+        return void (await json(200, null)), true;
+      }
+      case 'POST /rest/v1/rpc/analytics_track_view':
+      case 'POST /rest/v1/rpc/analytics_note_session':
+        return void (await json(200, null)), true;
+      case 'POST /rest/v1/rpc/analytics_summary': {
+        if (!this.isAdmin(me)) return void (await forbidden()), true;
+        return void (await json(200, this.analyticsSummary)), true;
+      }
+      default:
+    }
+    // Storage: private avatars bucket.
+    const objectMatch = url.pathname.match(/^\/storage\/v1\/object\/(sign\/)?avatars\/(.+)$/);
+    if (objectMatch) {
+      const path = decodeURIComponent(objectMatch[2]!);
+      if (request.method() === 'POST' && !objectMatch[1]) {
+        this.avatarObjects.set(path, request.postDataBuffer()?.length ?? 0);
+        return void (await json(200, { Key: `avatars/${path}`, Id: 'x' })), true;
+      }
+      if (request.method() === 'POST' && objectMatch[1])
+        return void (await json(200, { signedURL: `/object/sign/avatars/${path}?token=t` })), true;
+      if (request.method() === 'GET')
+        return void (await route.fulfill({ status: 200, headers: { ...cors, 'content-type': 'image/png' }, body: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/q842iQAAAABJRU5ErkJggg==', 'base64') })), true;
+    }
+    if (request.method() === 'DELETE' && url.pathname === '/storage/v1/object/avatars') {
+      for (const p of (body.prefixes as string[]) ?? []) this.avatarObjects.delete(p);
+      return void (await json(200, [])), true;
+    }
+    return false;
+  }
+
   async handle(route: Route): Promise<void> {
     const request = route.request();
     const url = new URL(request.url());
@@ -149,12 +324,25 @@ export class MockBackend {
       case 'PUT /auth/v1/user': {
         const u = this.userFromAuthHeader(request.headers()['authorization']);
         if (!u) return json(401, { code: 401, error_code: 'bad_jwt', msg: 'invalid JWT' });
+        if (body.password && this.requireReauth) {
+          if (!(body as Record<string, unknown>).nonce)
+            return json(400, { code: 400, error_code: 'reauthentication_needed', msg: 'Reauthentication needed' });
+          if ((body as Record<string, unknown>).nonce !== this.nonce)
+            return json(400, { code: 400, error_code: 'reauthentication_not_valid', msg: 'bad nonce' });
+          this.requireReauth = false;
+        }
         if (body.password) u.password = body.password;
         return json(200, this.userJson(u));
       }
       case 'POST /auth/v1/recover':
       case 'POST /auth/v1/resend':
         return json(200, {});
+      case 'GET /rest/v1/module_state':
+        this.moduleStateQueries.push(url.search);
+        return json(
+          200,
+          this.moduleStates.map((m) => ({ updated_at: '2026-12-20T10:00:00Z', ...m })),
+        );
       case 'GET /rest/v1/user_roles': {
         const id = url.searchParams.get('user_id')?.replace('eq.', '');
         const u = [...this.users.values()].find((x) => x.id === id);
@@ -163,8 +351,11 @@ export class MockBackend {
           (u?.roles ?? []).map((role) => ({ role })),
         );
       }
-      default:
+      default: {
+        const handled = await this.handleM6(route, request, url, body, json, cors);
+        if (handled) return;
         return json(404, { message: `unmocked ${request.method()} ${url.pathname}` });
+      }
     }
   }
 }

@@ -1,0 +1,32 @@
+.list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: var(--target-size);
+  color: var(--color-action-text);
+  font-weight: 600;
+}
+
+.link:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-action-primary);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.stack {
+  display: grid;
+  gap: var(--space-5);
+}

@@ -120,15 +120,19 @@
     "collapse": "Collapse sidebar",
     "expand": "Expand sidebar",
     "title": "Workspace",
-    "notifications": "Notifications",
-    "profile": "Profile",
     "menuItems": {
       "home": "Home"
     },
     "home": {
       "title": "Home",
-      "placeholder": "This area fills up as modules are enabled.",
-      "overview": "Overview"
+      "welcome": "Welcome",
+      "welcomeName": "Welcome, {{name}}",
+      "sectionsTitle": "Sections",
+      "sectionsEmptyTitle": "No sections are open yet",
+      "sectionsEmptyText": "Learning and trading tools will appear here as they are switched on, one by one, after full testing.",
+      "quickTitle": "Quick access",
+      "quickEmpty": "Your sections will appear here.",
+      "openNow": "Open"
     },
     "comingSoon": {
       "title": "This area is coming soon",
@@ -144,23 +148,25 @@
     "collapse": "Collapse sidebar",
     "expand": "Expand sidebar",
     "title": "Admin panel",
-    "notifications": "Notifications",
-    "profile": "Profile",
     "menuItems": {
       "overview": "Overview"
     },
     "home": {
       "title": "Overview",
-      "modulesTitle": "Sample modules",
-      "caption": "Sample module list",
+      "modulesTitle": "Feature modules",
+      "caption": "Status of the feature modules",
       "moduleColumn": "Module",
       "statusColumn": "Status",
-      "emptyTitle": "No modules registered",
-      "errorTitle": "Could not load the list"
-    },
-    "modules": {
-      "journal": "Journal",
-      "sessions": "Sessions"
+      "emptyTitle": "No feature modules registered",
+      "emptyText": "Feature modules appear here once they are added to the app.",
+      "errorTitle": "Could not load the module status",
+      "notRegistered": "Not registered",
+      "summaryTitle": "At a glance",
+      "enabled": "Enabled",
+      "updating": "Updating",
+      "disabled": "Disabled",
+      "shortcutsTitle": "Management",
+      "announcements": "Announcements"
     },
     "comingSoon": {
       "title": "This area is coming soon",

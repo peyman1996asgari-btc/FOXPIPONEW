@@ -20,6 +20,8 @@ export function fakeSupabase() {
     signUpError: null as unknown,
     roles: [] as string[],
     rolesError: null as unknown,
+    restricted: false,
+    restrictionError: null as unknown,
     session: sessionOf('u1'),
   };
   const record =
@@ -54,6 +56,10 @@ export function fakeSupabase() {
       select: () => ({
         eq: async (column: string, value: string) => {
           record('from.select.eq')(table, column, value);
+          if (table === 'admin_team_restrictions')
+            return state.restrictionError
+              ? { data: null, error: state.restrictionError }
+              : { data: state.restricted ? [{ user_id: value }] : [], error: null };
           return state.rolesError
             ? { data: null, error: state.rolesError }
             : { data: state.roles.map((role) => ({ role })), error: null };

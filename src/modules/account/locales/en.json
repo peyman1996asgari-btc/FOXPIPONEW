@@ -1,0 +1,98 @@
+{
+  "name": "Account",
+  "menu": "Account",
+  "title": "Account",
+  "save": "Save",
+  "retry": "Try again",
+  "loadFailed": "Your profile could not be loaded.",
+  "openAccount": "Open my account",
+  "validation": {
+    "tooLong": "At most 60 characters.",
+    "invalidChars": "This text contains characters that are not allowed.",
+    "passwordShort": "The password must be at least 10 characters.",
+    "passwordLong": "The password must be at most 72 characters.",
+    "passwordMismatch": "The two passwords are not the same."
+  },
+  "profile": {
+    "title": "Profile",
+    "displayName": "Display name",
+    "displayNameHint": "Shown in the app. Optional.",
+    "firstName": "First name (optional)",
+    "lastName": "Last name (optional)",
+    "saved": "Saved.",
+    "failed": "Could not save. Nothing was changed."
+  },
+  "avatar": {
+    "title": "Avatar",
+    "random": "Random avatar",
+    "upload": "Upload a picture",
+    "remove": "Remove avatar",
+    "presets": "Ready-made avatars",
+    "uploadHint": "PNG, JPEG or WebP, up to 5 MB. The picture is cropped to a square and re-saved at 512 px; location data is removed. It is private to you.",
+    "names": {
+      "rings": "Rings, {{tone}}",
+      "diamond": "Diamond, {{tone}}",
+      "stripes": "Stripes, {{tone}}",
+      "dots": "Dots, {{tone}}",
+      "wave": "Waves, {{tone}}",
+      "peak": "Peaks, {{tone}}"
+    },
+    "tones": {
+      "blue": "blue",
+      "teal": "teal",
+      "coral": "coral",
+      "gold": "gold"
+    },
+    "result": {
+      "saved": "Avatar updated.",
+      "failed": "The avatar was not changed. Try again.",
+      "EMPTY": "The file is empty.",
+      "TOO_BIG": "The file is larger than 5 MB.",
+      "NOT_AN_IMAGE": "Only PNG, JPEG or WebP pictures are accepted.",
+      "UNREADABLE": "This picture could not be read. Choose another one."
+    }
+  },
+  "email": {
+    "title": "Email",
+    "verified": "Verified",
+    "unverified": "Not verified",
+    "providers": "Sign-in methods: {{list}}",
+    "provider": {
+      "email": "Email and password",
+      "google": "Google"
+    },
+    "changeNote": "Changing the email address is not available yet.",
+    "failed": "The account details could not be loaded."
+  },
+  "password": {
+    "title": "Change password",
+    "new": "New password",
+    "confirm": "Repeat the new password",
+    "hint": "10 to 72 characters.",
+    "show": "Show password",
+    "hide": "Hide password",
+    "code": "Code from your email",
+    "codeHint": "For your safety we sent a one-time code to your email. Enter it and press the button again.",
+    "submit": "Change password",
+    "result": {
+      "saved": "Your password was changed.",
+      "weak": "This password does not meet the security policy.",
+      "same": "The new password must be different from the old one.",
+      "rate": "Too many attempts. Wait a few minutes and try again.",
+      "network": "Could not reach the server. Try again.",
+      "failed": "The password was not changed. Try again.",
+      "codeSent": "We sent a one-time code to your email. Enter it below and press the button again.",
+      "codeWrong": "The code is not correct or has expired. Check your email and try again."
+    }
+  },
+  "widget": {
+    "title": "Your account",
+    "noName": "No name yet",
+    "open": "Open account"
+  },
+  "greeting": {
+    "plain": "Welcome",
+    "named": "Welcome, {{name}}",
+    "text": "Your workspace. Sections appear as they are switched on."
+  }
+}

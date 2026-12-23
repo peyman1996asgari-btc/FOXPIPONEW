@@ -80,4 +80,22 @@ describe('auth repository', () => {
     fake.state.rolesError = { code: '42501' };
     expect(await loadRoles('u1')).toEqual([]);
   });
+
+  test('a restricted admin loses the admin role; an owner never does; a failed check keeps the roles', async () => {
+    const fake = fakeSupabase();
+    setSupabaseForTests(fake.client);
+    fake.state.roles = ['admin'];
+    fake.state.restricted = true;
+    expect(await loadRoles('u1')).toEqual([]);
+    fake.state.restricted = false;
+    expect(await loadRoles('u1')).toEqual(['admin']);
+    fake.state.restrictionError = { code: 'PGRST205' };
+    expect(await loadRoles('u1')).toEqual(['admin']);
+    fake.state.restrictionError = null;
+    fake.state.roles = ['owner'];
+    fake.state.restricted = true;
+    fake.calls.length = 0;
+    expect(await loadRoles('u1')).toEqual(['owner']);
+    expect(fake.calls.map((c) => c.args[0])).toEqual(['user_roles']);
+  });
 });

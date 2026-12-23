@@ -1,3 +1,5 @@
+export { Badge } from './Badge';
+export type { BadgeTone } from './Badge';
 export { BrandLogo } from './BrandLogo';
 export { BrandMark } from './BrandMark';
 export { Button, ButtonLink, buttonClassName } from './Button';
@@ -7,7 +9,10 @@ export { Dialog, Sheet } from './Dialog';
 export { EmptyState } from './EmptyState';
 export { ErrorState } from './ErrorState';
 export { IconButton } from './IconButton';
+export { Select } from './Select';
+export type { SelectOption } from './Select';
 export { Skeleton } from './Skeleton';
+export { Switch } from './Switch';
 export { TextField } from './TextField';
 export type { TextFieldProps } from './TextField';
 export { WidgetCard } from './WidgetCard';

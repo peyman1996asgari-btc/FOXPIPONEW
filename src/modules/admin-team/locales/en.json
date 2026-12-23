@@ -1,0 +1,26 @@
+{
+  "name": "Admin team",
+  "menu": "Admin team",
+  "title": "Admin team",
+  "intro": "Only the Owner sees this page. A restricted admin keeps the account but loses every admin power (modules, announcements, statistics). Lifting the restriction gives them back. Every change is recorded in the audit log.",
+  "loadFailed": "The list of admins could not be loaded.",
+  "emptyTitle": "No admins",
+  "emptyText": "There are no admin accounts besides the Owner. Admins are added in the Supabase SQL Editor.",
+  "noName": "No display name",
+  "active": "Active",
+  "restricted": "Restricted",
+  "since": "Since",
+  "reason": "Reason",
+  "restrict": "Restrict",
+  "lift": "Lift restriction",
+  "restrictTitle": "Restrict this admin?",
+  "restrictText": "They will immediately lose admin access on the server. They keep their normal account.",
+  "liftTitle": "Lift the restriction?",
+  "liftText": "They will get their admin access back.",
+  "reasonLabel": "Reason (optional)",
+  "reasonHint": "Up to 200 characters. Only you and the audit log see it.",
+  "result": {
+    "done": "Done. The change is active on the server.",
+    "failed": "The change was not applied. Nothing was changed."
+  }
+}

@@ -15,3 +15,7 @@ policy:
 - هیچ policy نوشتن نیست و برای کلاینت دسترسی `insert/update/delete` هم برداشته شده است. نقش را فقط SQL Editor یا service role می‌دهد.
 
 استفاده در کد: `data/auth.repository.ts` (`loadRoles`). نقش‌ها فقط برای نمایش درست منو و صفحه‌هاست؛ مرز امنیتی واقعی RLS است.
+
+## `public.admin_team_restrictions` (فقط خواندن، M6)
+
+برای پنهان‌کردن منوی Admin محدودشده. policy: هر کاربر فقط ردیف خودش را می‌بیند (Owner همه را). نوشتن فقط با RPC Owner (ماژول admin-team).

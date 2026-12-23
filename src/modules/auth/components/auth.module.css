@@ -101,3 +101,14 @@
   color: var(--color-text-secondary);
   font-size: var(--font-size-caption);
 }
+
+.oauth {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.divider {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-caption);
+  text-align: center;
+}

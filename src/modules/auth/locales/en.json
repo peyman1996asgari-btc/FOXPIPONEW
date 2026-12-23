@@ -79,5 +79,13 @@
     "SERVER": "The server did not answer for now (for example the email could not be sent). Try again shortly.",
     "UNKNOWN": "An unknown error occurred.",
     "ref": "Reference: {{ref}}"
+  },
+  "oauth": {
+    "google": "Continue with Google",
+    "or": "or use your email",
+    "failed": "Google sign-in did not finish. Try again, or use your email and password."
+  },
+  "captcha": {
+    "loadFailed": "The \"I am not a robot\" check could not load. Check your connection or any content blocker and reload the page."
   }
 }

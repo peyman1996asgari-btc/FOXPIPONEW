@@ -5,9 +5,15 @@ import type { ModuleStateRow } from './types';
 type Rows = ReadonlyMap<string, ModuleStateRow>;
 type Loader = () => Promise<ModuleStateRow[]>;
 
-/** In M2 the module states live in memory. M4 and M6 plug a Supabase loader in through setLoader; nothing else changes. */
+/** Where the first load stands. idle: no loader (Supabase not configured). loading: first load running. ready: loaded at least once. failed: the first load failed and nothing is cached. */
+export type StatePhase = 'idle' | 'loading' | 'ready' | 'failed';
+
+/** The module states live in memory; ModuleStateSync plugs the Supabase loader in through setLoader (architecture 9.4). */
 let rows: Rows = new Map();
 let loader: Loader | null = null;
+let phase: StatePhase = 'idle';
+let loadedAt = 0;
+let inflight: Promise<void> | null = null;
 const listeners = new Set<() => void>();
 
 const publish = (next: Rows): void => {
@@ -34,15 +40,38 @@ export const moduleStateStore = {
   },
   setLoader(next: Loader | null): void {
     loader = next;
+    inflight = null;
+    loadedAt = 0;
+    phase = next ? 'loading' : 'idle';
+    listeners.forEach((l) => l());
   },
-  /** Reloads the rows. On failure the last known rows stay (architecture 9.4). Without a loader there is nothing to reload. */
-  async refresh(): Promise<void> {
-    if (!loader) return;
-    try {
-      this.replaceAll(await loader());
-    } catch (error) {
-      reportError(error, { code: 'MODULE_STATE_REFRESH' });
-    }
+  phase: (): StatePhase => phase,
+  /** Reloads the rows. On failure the last known rows stay (architecture 9.4). Several calls at once share one request. Without a loader there is nothing to reload. */
+  refresh(): Promise<void> {
+    const run = loader;
+    if (!run) return Promise.resolve();
+    inflight ??= (async () => {
+      try {
+        const list = await run();
+        if (loader !== run) return;
+        loadedAt = Date.now();
+        phase = 'ready';
+        this.replaceAll(list);
+      } catch (error) {
+        reportError(error, { code: 'MODULE_STATE_REFRESH' });
+        if (loader === run && phase === 'loading') {
+          phase = 'failed';
+          listeners.forEach((l) => l());
+        }
+      } finally {
+        if (loader === run) inflight = null;
+      }
+    })();
+    return inflight;
+  },
+  /** Reloads only when the last successful load is older than `maxAgeMs` (architecture 9.4: staleTime 60 seconds). */
+  refreshIfStale(maxAgeMs: number): Promise<void> {
+    return Date.now() - loadedAt >= maxAgeMs ? this.refresh() : Promise.resolve();
   },
   subscribe(listener: () => void): () => void {
     listeners.add(listener);
@@ -51,6 +80,9 @@ export const moduleStateStore = {
     };
   },
 };
+
+export const useModuleStatePhase = (): StatePhase =>
+  useSyncExternalStore(moduleStateStore.subscribe, moduleStateStore.phase, moduleStateStore.phase);
 
 export const useModuleStateRows = (): Rows =>
   useSyncExternalStore(moduleStateStore.subscribe, moduleStateStore.snapshot, moduleStateStore.snapshot);

@@ -1,6 +1,9 @@
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router';
 import { useSession } from '@/core/session/store';
 import { Button, TextField } from '@/shared/ui';
+import { CaptchaField } from '../components/CaptchaField';
+import { GoogleButton } from '../components/GoogleButton';
+import { useCaptcha } from '../components/useCaptcha';
 import { PasswordField } from '../components/PasswordField';
 import { useAuthForm } from '../components/useAuthForm';
 import styles from '../components/auth.module.css';
@@ -16,12 +19,14 @@ export default function LoginPage() {
   const [params] = useSearchParams();
   const next = safeNext(params.get('next'));
   const session = useSession();
+  const captcha = useCaptcha();
 
   if (session.status === 'authenticated') return <Navigate to={next} replace />;
 
   return (
     <div className={styles.page}>
       <h1 className={styles.title}>{t('login.title')}</h1>
+      <GoogleButton />
       <form
         className={styles.form}
         noValidate
@@ -29,7 +34,7 @@ export default function LoginPage() {
           e.preventDefault();
           void form.submit(
             async (v) => {
-              const s = await signIn(v.email.trim(), v.password);
+              const s = await captcha.run((token) => signIn(v.email.trim(), v.password, token));
               // The session is applied before leaving, so the guard of the next page already sees the signed-in person.
               await applySession(s);
               navigate(next, { replace: true });
@@ -62,6 +67,7 @@ export default function LoginPage() {
           onChange={(e) => form.set('password')(e.target.value)}
           error={form.fieldError('password')}
         />
+        <CaptchaField captcha={captcha} />
         <Button type="submit" size="lg" fullWidth loading={form.busy}>
           {t('login.submit')}
         </Button>

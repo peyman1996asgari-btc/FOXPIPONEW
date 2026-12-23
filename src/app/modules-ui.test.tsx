@@ -1,5 +1,6 @@
 import { MemoryRouter } from 'react-router';
-import { afterEach, describe, expect, test } from 'vitest';
+import { afterEach, describe, expect, test, vi } from 'vitest';
+import commonFa from '@/core/i18n/locales/fa.json';
 import type { Role } from '@/contracts/roles';
 import { createI18n } from '@/core/i18n/init';
 import { moduleStateStore } from '@/core/modules';
@@ -31,6 +32,8 @@ function asRoles(roles: Role[]) {
   });
 }
 
+const commonFaDisabledTitle = commonFa.moduleStatus.disabled.title;
+
 const registry: ModuleRegistry = registryOf(fixtureModule('alpha'));
 
 function render(path: string, locale: 'fa' | 'en' = 'fa'): Promise<string> {
@@ -48,7 +51,26 @@ function render(path: string, locale: 'fa' | 'en' = 'fa'): Promise<string> {
 
 afterEach(() => {
   moduleStateStore.clear();
+  moduleStateStore.setLoader(null);
   resetSessionForTests();
+});
+
+describe('before the first load of module_state', () => {
+  test('a feature module shows a skeleton, not a wrong "disabled" page', async () => {
+    moduleStateStore.setLoader(() => new Promise(() => undefined));
+    const html = await render('/app/alpha');
+    expect(html).not.toContain('fixture-page');
+    expect(html).not.toContain(commonFaDisabledTitle);
+  });
+
+  test('after a failed first load the manifest default applies (fail closed)', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    moduleStateStore.setLoader(() => Promise.reject(new Error('offline')));
+    await moduleStateStore.refresh();
+    const html = await render('/app/alpha');
+    expect(html).not.toContain('fixture-page');
+    expect(html).toContain(commonFaDisabledTitle);
+  });
 });
 
 describe('route behaviour per status (table 9.1)', () => {

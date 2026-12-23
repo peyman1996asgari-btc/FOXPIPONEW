@@ -52,3 +52,69 @@ test('polling runs every 60 seconds and stops on cleanup', () => {
   expect(run).toHaveBeenCalledTimes(3);
   expect(STATUS_POLL_MS).toBe(60_000);
 });
+
+const list = (status: 'enabled' | 'disabled' | 'updating') => [row(status)];
+
+test('phase: idle without a loader, loading, then ready after the first load', async () => {
+  expect(moduleStateStore.phase()).toBe('idle');
+  moduleStateStore.setLoader(() => Promise.resolve(list('enabled')));
+  expect(moduleStateStore.phase()).toBe('loading');
+  await moduleStateStore.refresh();
+  expect(moduleStateStore.phase()).toBe('ready');
+});
+
+test('phase is failed when the first load fails, and recovers on the next success', async () => {
+  vi.spyOn(console, 'error').mockImplementation(() => undefined);
+  let fail = true;
+  moduleStateStore.setLoader(() =>
+    fail ? Promise.reject(new Error('offline')) : Promise.resolve(list('enabled')),
+  );
+  await moduleStateStore.refresh();
+  expect(moduleStateStore.phase()).toBe('failed');
+  fail = false;
+  await moduleStateStore.refresh();
+  expect(moduleStateStore.phase()).toBe('ready');
+});
+
+test('a failure after a successful load keeps phase ready and the old rows', async () => {
+  vi.spyOn(console, 'error').mockImplementation(() => undefined);
+  let fail = false;
+  moduleStateStore.setLoader(() =>
+    fail ? Promise.reject(new Error('offline')) : Promise.resolve(list('updating')),
+  );
+  await moduleStateStore.refresh();
+  fail = true;
+  await moduleStateStore.refresh();
+  expect(moduleStateStore.phase()).toBe('ready');
+  expect(moduleStateStore.get('alpha')?.status).toBe('updating');
+});
+
+test('refreshes that overlap share one request', async () => {
+  const loader = vi.fn(() => Promise.resolve(list('enabled')));
+  moduleStateStore.setLoader(loader);
+  await Promise.all([moduleStateStore.refresh(), moduleStateStore.refresh(), moduleStateStore.refresh()]);
+  expect(loader).toHaveBeenCalledTimes(1);
+});
+
+test('refreshIfStale loads only when the last load is older than the limit', async () => {
+  vi.useFakeTimers();
+  const loader = vi.fn(() => Promise.resolve(list('enabled')));
+  moduleStateStore.setLoader(loader);
+  await moduleStateStore.refreshIfStale(STATUS_POLL_MS); // never loaded: loads
+  await moduleStateStore.refreshIfStale(STATUS_POLL_MS); // fresh: skips
+  expect(loader).toHaveBeenCalledTimes(1);
+  vi.advanceTimersByTime(STATUS_POLL_MS);
+  await moduleStateStore.refreshIfStale(STATUS_POLL_MS); // 60 s old: loads
+  expect(loader).toHaveBeenCalledTimes(2);
+});
+
+test('changing the loader forgets an unfinished load of the old one', async () => {
+  let release: (rows: ReturnType<typeof list>) => void = () => undefined;
+  moduleStateStore.setLoader(() => new Promise((resolve) => (release = resolve)));
+  const pending = moduleStateStore.refresh();
+  moduleStateStore.setLoader(null);
+  release(list('enabled'));
+  await pending;
+  expect(moduleStateStore.get('alpha')).toBeUndefined();
+  expect(moduleStateStore.phase()).toBe('idle');
+});

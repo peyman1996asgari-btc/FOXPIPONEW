@@ -54,7 +54,7 @@ for (const id of ids) {
   const checks = [
     ['emits', listOf(src, 'emits'), usedIn(code, /\bbus\.emit\(\s*['"]([^'"]+)['"]/g)],
     ['listens', listOf(src, 'listens'), usedIn(code, /\bbus\.on\(\s*['"]([^'"]+)['"]/g)],
-    ['api.tables', apiListOf(src, 'tables'), usedIn(code, /\.from\(\s*['"]([^'"]+)['"]/g)],
+    ['api.tables', apiListOf(src, 'tables'), usedIn(code, /(?<!\.storage)\.from\(\s*['"]([^'"]+)['"]/g)],
     ['api.rpc', apiListOf(src, 'rpc'), usedIn(code, /\.rpc\(\s*['"]([^'"]+)['"]/g)],
     ['api.functions', apiListOf(src, 'functions'), usedIn(code, /\.invoke\(\s*['"]([^'"]+)['"]/g)],
   ];

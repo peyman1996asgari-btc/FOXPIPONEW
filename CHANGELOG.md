@@ -1,6 +1,16 @@
 # Changelog
 
 ## 0.18.0
+- M6: five new system modules and a real dashboard.
+  - `alerts`: bell with unread count, `/app/alerts` (personal alerts + public announcements), `alerts.list` widget, announcement manager at `/admin/alerts`, alert sound (WebAudio, off by default, only after a user gesture, preview, saved in `profiles.preferences`).
+  - `admin-modules`: `/admin/admin-modules` (status, bilingual message up to 280 characters, ETA, confirm dialog, audited, never shows "saved" without the server's answer).
+  - `admin-team`: Owner-only page to restrict or restore Admins; a restricted Admin loses admin powers on the server (`has_role`) and in the menus.
+  - `account`: profile (display name, optional first/last name), avatar (random preset, hand-picked preset, checked and re-encoded upload to a private bucket), email and verification status, password change with the one-time-code flow, dashboard greeting and summary widget.
+  - `analytics`: privacy-safe site statistics (no IP, no email) for Admin/Owner, with empty states.
+  - Auth: "Continue with Google" (shown only when the project enables it), Cloudflare Turnstile bot check (validated on the server by Supabase; needs owner setup).
+  - Core: slots `app.root` and `account.sections`; shared Switch, Select, Badge; the disabled bell and avatar placeholders and the sample admin rows are gone.
+  - Database: eight additive migrations (`20261221100000` to `20261221100700`) as SQL files to review and run by hand, plus five new pgTAP files (147 checks in total).
+- M6.0: module_state is now read from Supabase (ModuleStateSync: at start, every 60 s while visible, and when the tab is shown again if older than 60 s). Feature modules wait for the first load instead of flashing "disabled"; a failed load keeps the last rows, or the manifest default.
 - M5 fix: precise auth error reasons (no silent success), reference ids, console diagnostics, show/hide password, password strength hint, dark theme only (data-themes="dark").
 - M5: auth module (login, register, verify-email, forgot/reset password, sign out), real session from Supabase, role guards for /app and /admin, safe `next`, core/api (supabase client, AppError), ModuleActivator, TextField, e2e with a fake Supabase.
 - M4: core bootstrap migration (profiles, user_roles, module_state, audit_log, system_alerts) with RLS, closed module registration migrations, six pgTAP test files, db-tests CI job, types:gen script.

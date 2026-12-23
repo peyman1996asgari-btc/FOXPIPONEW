@@ -120,15 +120,19 @@
     "collapse": "جمع کردن نوار کناری",
     "expand": "باز کردن نوار کناری",
     "title": "محیط کاربری",
-    "notifications": "اعلان‌ها",
-    "profile": "پروفایل",
     "menuItems": {
       "home": "خانه"
     },
     "home": {
       "title": "خانه",
-      "placeholder": "این بخش با فعال شدن ماژول‌ها پر می‌شود.",
-      "overview": "نمای کلی"
+      "welcome": "خوش آمدید",
+      "welcomeName": "خوش آمدید، {{name}}",
+      "sectionsTitle": "بخش‌ها",
+      "sectionsEmptyTitle": "هنوز بخشی باز نشده",
+      "sectionsEmptyText": "ابزارهای آموزش و معامله‌گری یکی‌یکی و پس از آزمون کامل اینجا ظاهر می‌شوند.",
+      "quickTitle": "دسترسی سریع",
+      "quickEmpty": "بخش‌های شما اینجا نشان داده می‌شوند.",
+      "openNow": "باز کردن"
     },
     "comingSoon": {
       "title": "این بخش به‌زودی فعال می‌شود",
@@ -144,23 +148,25 @@
     "collapse": "جمع کردن نوار کناری",
     "expand": "باز کردن نوار کناری",
     "title": "پنل مدیریت",
-    "notifications": "اعلان‌ها",
-    "profile": "پروفایل",
     "menuItems": {
       "overview": "نمای کلی"
     },
     "home": {
       "title": "نمای کلی",
-      "modulesTitle": "ماژول‌های نمونه",
-      "caption": "فهرست نمونه‌ی ماژول‌ها",
+      "modulesTitle": "ماژول‌های قابلیتی",
+      "caption": "وضعیت ماژول‌های قابلیتی",
       "moduleColumn": "ماژول",
       "statusColumn": "وضعیت",
-      "emptyTitle": "ماژولی ثبت نشده است",
-      "errorTitle": "دریافت فهرست انجام نشد"
-    },
-    "modules": {
-      "journal": "ژورنال",
-      "sessions": "سشن‌ها"
+      "emptyTitle": "ماژول قابلیتی‌ای ثبت نشده",
+      "emptyText": "ماژول‌های قابلیتی بعد از افزوده‌شدن به برنامه اینجا دیده می‌شوند.",
+      "errorTitle": "وضعیت ماژول‌ها بارگذاری نشد",
+      "notRegistered": "ثبت‌نشده",
+      "summaryTitle": "در یک نگاه",
+      "enabled": "روشن",
+      "updating": "در حال به‌روزرسانی",
+      "disabled": "خاموش",
+      "shortcutsTitle": "مدیریت",
+      "announcements": "اطلاعیه‌ها"
     },
     "comingSoon": {
       "title": "این بخش به‌زودی فعال می‌شود",

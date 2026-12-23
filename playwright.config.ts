@@ -26,14 +26,34 @@ export default defineConfig({
         }
       : {},
   },
-  webServer: {
-    command: 'npm run build && npm run preview -- --port 4173 --strictPort',
-    url: 'http://localhost:4173',
-    // The test build talks to a fake Supabase address; the browser requests are answered inside the tests (e2e/support/mockSupabase.ts).
-    env: { VITE_SUPABASE_URL: 'http://127.0.0.1:54321', VITE_SUPABASE_ANON_KEY: 'e2e-anon-key' },
-  },
-  projects: sizes.map(([width, height]) => ({
-    name: `${width}x${height}`,
-    use: { viewport: { width, height } },
-  })),
+  webServer: [
+    {
+      command: 'npm run build && npm run preview -- --port 4173 --strictPort',
+      url: 'http://localhost:4173',
+      // The test build talks to a fake Supabase address; the browser requests are answered inside the tests (e2e/support/mockSupabase.ts).
+      env: { VITE_SUPABASE_URL: 'http://127.0.0.1:54321', VITE_SUPABASE_ANON_KEY: 'e2e-anon-key' },
+    },
+    {
+      // A second build with the bot check switched on (a fake public site key). Only e2e/captcha.spec.ts uses it.
+      command: 'npx vite build --outDir dist-captcha && npx vite preview --outDir dist-captcha --port 4174 --strictPort --bypass-lock',
+      url: 'http://localhost:4174',
+      env: {
+        VITE_SUPABASE_URL: 'http://127.0.0.1:54321',
+        VITE_SUPABASE_ANON_KEY: 'e2e-anon-key',
+        VITE_TURNSTILE_SITE_KEY: 'e2e-site-key',
+      },
+    },
+  ],
+  projects: [
+    ...sizes.map(([width, height]) => ({
+      name: `${width}x${height}`,
+      testIgnore: /captcha\.spec\.ts/,
+      use: { viewport: { width, height } },
+    })),
+    {
+      name: 'captcha',
+      testMatch: /captcha\.spec\.ts/,
+      use: { viewport: { width: 1440, height: 900 }, baseURL: 'http://localhost:4174' },
+    },
+  ],
 });

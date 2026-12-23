@@ -14,7 +14,7 @@ export function AppShell() {
       title={t('app.title')}
       homeTo="/app"
       nav={nav}
-      topbarEnd={<TopbarEnd notificationsLabel={t('app.notifications')} profileLabel={t('app.profile')} />}
+      topbarEnd={<TopbarEnd />}
       labels={{
         skip: t('app.skip'),
         primaryNav: t('app.primaryNav'),

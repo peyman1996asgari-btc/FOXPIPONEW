@@ -1,0 +1,49 @@
+{
+  "name": "Statistics",
+  "menu": "Statistics",
+  "title": "Site statistics",
+  "refresh": "Refresh",
+  "range": "Period",
+  "rangeDays": "Last {{count}} days",
+  "bucket": "Group by",
+  "buckets": { "day": "Day", "week": "Week", "month": "Month" },
+  "loadFailed": "The statistics could not be loaded. You may not have permission.",
+  "emptyTitle": "No statistics yet",
+  "emptyText": "Nothing has been counted in this period. Visits are counted from the moment this version is live; the numbers fill in by themselves.",
+  "generatedAt": "Calculated at {{time}}",
+  "cards": {
+    "pageViews": "Page views",
+    "uniqueVisitors": "Unique visitors",
+    "registeredUsers": "Registered users",
+    "newSignups": "New sign-ups",
+    "confirmedSignups": "Confirmed sign-ups",
+    "activeUsers": "Active users",
+    "signIns": "Sign-ins"
+  },
+  "cardHints": {
+    "pageViews": "Public and app pages, admin pages excluded",
+    "uniqueVisitors": "Different browsers in the period",
+    "registeredUsers": "All accounts now",
+    "newSignups": "Accounts created in the period",
+    "confirmedSignups": "Emails confirmed in the period",
+    "activeUsers": "Signed-in people seen on at least one day",
+    "signIns": "Sign-ins recorded while the app was open"
+  },
+  "charts": {
+    "views": "Page views over time",
+    "signups": "New sign-ups over time",
+    "signIns": "Sign-ins over time",
+    "summary": "Total {{total}}. The exact values are in the table below the chart."
+  },
+  "top": { "title": "Most visited pages", "path": "Page", "views": "Views", "visitors": "Visitors", "empty": "No page views in this period." },
+  "notes": {
+    "title": "How to read these numbers",
+    "privacy": "Only counts are stored. No IP address, no email address and no list of who visited what is kept.",
+    "visitors": "A visitor is a random number kept in the browser. The same person on two browsers counts twice.",
+    "dnt": "Browsers that send \"Do Not Track\" or \"Global Privacy Control\" are not counted.",
+    "activeDays": "Active users are people who opened the app signed in; a person is counted once per day.",
+    "signIns": "Sign-ins are taken from the last sign-in time when the app is open, so a sign-in followed by no visit is not counted.",
+    "failedLogins": "Failed sign-in attempts are not available: the hosted authentication service does not expose them to the database.",
+    "utc": "Days are UTC days; the first week or month of a period can be partial."
+  }
+}

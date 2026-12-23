@@ -1,0 +1,36 @@
+{
+  "name": "Module management",
+  "menu": "Modules",
+  "title": "Modules",
+  "intro": "Turn feature modules on, off or \"updating\". Ordinary users see the change within about a minute. Admins can always open every module.",
+  "loadFailed": "The module list could not be loaded.",
+  "emptyTitle": "No feature modules",
+  "emptyText": "No feature module is registered in the app yet.",
+  "notRegistered": "Not registered",
+  "notRegisteredHelp": "This module has no row in module_state. Run its registration migration first; it cannot be changed from here.",
+  "eta": "Estimated end",
+  "updatedAt": "Last change",
+  "change": "Change status",
+  "saved": "Saved: \"{{module}}\". Ordinary users will see it within about a minute.",
+  "systemTitle": "System modules",
+  "systemText": "These are always on and cannot be turned off.",
+  "edit": {
+    "title": "Change \"{{module}}\"",
+    "status": "Status",
+    "messageFa": "Message for users (Persian, up to 280)",
+    "messageEn": "Message for users (English, up to 280)",
+    "eta": "Estimated end",
+    "etaHint": "Optional. Shown on the \"updating\" page.",
+    "invalid": "This value is not valid.",
+    "plain": "Plain text only.",
+    "save": "Save",
+    "failed": "The change was not saved. You may not have permission, or the connection failed. Nothing was changed."
+  },
+  "confirm": {
+    "disabled": "\"{{module}}\" will be switched off. Ordinary users will no longer be able to open it.",
+    "updating": "\"{{module}}\" will show the \"updating\" page to ordinary users.",
+    "audit": "This change is recorded in the audit log with your account.",
+    "yes": "Yes, apply the change",
+    "back": "Go back"
+  }
+}

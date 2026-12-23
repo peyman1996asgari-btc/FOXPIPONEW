@@ -5,7 +5,7 @@ export default defineModule({
   contract: 1,
   id: 'auth',
   kind: 'system',
-  version: '0.1.0',
+  version: '0.2.0',
   nameKey: 'auth:name',
   defaultStatus: 'enabled',
   minRole: null,
@@ -20,5 +20,5 @@ export default defineModule({
   emits: [],
   listens: [],
   activate: startAuthSync,
-  api: { tables: ['user_roles'], rpc: [], functions: [] },
+  api: { tables: ['user_roles', 'admin_team_restrictions'], rpc: [], functions: [] },
 });
