@@ -7,7 +7,7 @@
 | `migrations/20261219120000_core__bootstrap.sql` | جدول‌های profiles، user_roles، module_state، audit_log، system_alerts + قواعد RLS + توابع `has_role` و `module_is_enabled` |
 | `migrations/*__register.sql` | ثبت هر ماژول feature با وضعیت `disabled` (تصمیم D17) |
 | `migrations/20261221*.sql` | هشت migration افزایشیِ M6 (جدول‌های محدودسازی ادمین، اطلاعیه، آمار، آواتار و …). ترتیب و روش اجرا در بخش «اجرای migrationهای M6» پایین |
-| `tests/*.test.sql` | تست‌های pgTAP (۱۱ فایل، ۱۴۷ بررسی) |
+| `tests/*.test.sql` | تست‌های pgTAP (۱۲ فایل، ۱۶۷ بررسی) |
 | `config.toml` | تنظیم Supabase محلی برای CI |
 
 ## اجرا روی پروژهٔ dev-foxpipo (یک بار، بدون نصب برنامه)
@@ -88,6 +88,13 @@ insert into public.user_roles (user_id, role)
 select id, 'admin' from auth.users where email = 'EMAIL_ADMIN';
 ```
 Owner می‌تواند Admin را از صفحهٔ `/admin/admin-team` محدود کند؛ نیازی به SQL نیست.
+
+## اجرای migration ماژول journal (M7، یک بار)
+بعد از فایل‌های M6، محتوای `migrations/20261223100000_journal__init.sql` را در **SQL Editor** اجرا کنید. فقط جدول `journal_entries` و قواعد دسترسی آن را اضافه می‌کند. بررسی:
+```sql
+select tablename, rowsecurity from pg_tables where schemaname = 'public' and tablename = 'journal_entries';  -- true
+```
+فایل‌های قدیمی را دوباره اجرا نکنید.
 
 ## تنظیمات Supabase برای M6 (نیازمند تنظیم مالک)
 

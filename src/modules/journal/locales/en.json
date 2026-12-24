@@ -1,1 +1,49 @@
-{ "name": "Journal" }
+{
+  "name": "Journal",
+  "menu": "Journal",
+  "new": "New entry",
+  "edit": "Edit entry",
+  "back": "Back to the list",
+  "fields": {
+    "title": "Title",
+    "body": "Text",
+    "created": "Created",
+    "updated": "Last edited"
+  },
+  "list": {
+    "caption": "Journal entries",
+    "emptyTitle": "No entries yet",
+    "emptyText": "Record your first decision or lesson.",
+    "loadFailed": "Your entries could not be loaded",
+    "more": "Show more"
+  },
+  "form": {
+    "save": "Save",
+    "delete": "Delete",
+    "loadFailed": "This entry could not be loaded",
+    "missingTitle": "Entry not found",
+    "missingText": "It may have been deleted."
+  },
+  "confirm": {
+    "title": "Delete entry",
+    "text": "This entry will be deleted for good.",
+    "yes": "Delete",
+    "cancel": "Cancel"
+  },
+  "validation": {
+    "titleRequired": "Write a title.",
+    "titleTooLong": "A title has at most 200 characters.",
+    "bodyTooLong": "The text has at most 20000 characters."
+  },
+  "notice": {
+    "saved": "Entry saved.",
+    "deleted": "Entry deleted."
+  },
+  "widget": {
+    "title": "Latest entries",
+    "openAll": "All entries"
+  },
+  "alerts": {
+    "created": "A new journal entry was saved."
+  }
+}

@@ -27,13 +27,18 @@ interface ErrorLike {
   name?: unknown;
   code?: unknown;
   status?: unknown;
+  message?: unknown;
 }
+
+/** Database requests do not throw when the connection fails: they return a plain object with an empty code and the fetch error as text. */
+const isOfflineResult = (e: ErrorLike): boolean =>
+  !e.code && typeof e.message === 'string' && /^(TypeError|FetchError|AbortError):/.test(e.message);
 
 /** Maps whatever Supabase or fetch threw to an AppError. A database 42501 (row level security) is FORBIDDEN, a network failure is NETWORK. */
 export function toAppError(error: unknown): AppError {
   if (error instanceof AppError) return error;
   const e = (typeof error === 'object' && error !== null ? error : {}) as ErrorLike;
-  if (error instanceof TypeError || e.name === 'AuthRetryableFetchError')
+  if (error instanceof TypeError || e.name === 'AuthRetryableFetchError' || isOfflineResult(e))
     return new AppError('NETWORK', error);
   if (e.status === 429 || e.code === 'over_email_send_rate_limit' || e.code === 'over_request_rate_limit')
     return new AppError('RATE_LIMITED', error);

@@ -26,3 +26,5 @@
 | analytics | function | analytics_track_view | 20261221100700_analytics__page_views.sql |
 | analytics | function | analytics_note_session | 20261221100700_analytics__page_views.sql |
 | analytics | function | analytics_summary | 20261221100700_analytics__page_views.sql |
+| journal | table | journal_entries | 20261223100000_journal__init.sql |
+| journal | function | journal_entries_stamp | 20261223100000_journal__init.sql |

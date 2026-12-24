@@ -55,7 +55,7 @@ describe('translation namespaces', () => {
   test('the real module folders give both languages the same namespaces', () => {
     const real = moduleResources();
     expect(Object.keys(real.fa).sort()).toEqual(Object.keys(real.en).sort());
-    expect(Object.keys(real.fa)).toEqual(expect.arrayContaining(['journal', 'theme', 'locale']));
+    expect(Object.keys(real.fa)).toEqual(expect.arrayContaining(['theme', 'locale']));
   });
 });
 

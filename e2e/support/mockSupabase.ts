@@ -33,6 +33,8 @@ export class MockBackend {
   announcementReads: { user_id: string; announcement_id: string }[] = [];
   restricted = new Set<string>();
   moduleStateUpdates: Record<string, unknown>[] = [];
+  /** journal_entries rows, including user_id. */
+  journal: Record<string, unknown>[] = [];
   analyticsSummary: unknown = null;
   googleEnabled = false;
   avatarObjects = new Map<string, number>();
@@ -117,6 +119,10 @@ export class MockBackend {
     return Boolean(u.roles?.includes('admin')) && !this.restricted.has(u.id);
   }
 
+  private journalWritable(u: StoredUser): boolean {
+    return this.isAdmin(u) || this.moduleStates.some((m) => m.module_id === 'journal' && m.status === 'enabled');
+  }
+
   /** The M6 tables and functions. Returns false for an endpoint it does not know. Mirrors the real RLS rules the SQL tests prove. */
   private async handleM6(
     route: Route,
@@ -163,6 +169,35 @@ export class MockBackend {
         const row = profileOf(me.id);
         row.preferences = { ...(row.preferences as object), [String(body.pref_key)]: body.pref_value };
         return void (await json(200, null)), true;
+      }
+      // journal_entries, like its RLS: own rows only; writing needs an open module or an admin.
+      case 'GET /rest/v1/journal_entries': {
+        const id = eq('id');
+        const own = this.journal
+          .filter((e) => e.user_id === me?.id && (!id || e.id === id))
+          .sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
+        const from = Number(url.searchParams.get('offset') ?? 0);
+        return void (await json(200, own.slice(from, from + Number(url.searchParams.get('limit') ?? 1000)))), true;
+      }
+      case 'POST /rest/v1/journal_entries': {
+        if (!me || !this.journalWritable(me)) return void (await forbidden()), true;
+        const now = new Date().toISOString();
+        const id = `30000000-0000-4000-8000-${String(this.journal.length + 1).padStart(12, '0')}`;
+        const row = { body: '', ...body, id, user_id: me.id, created_at: now, updated_at: now };
+        this.journal.push(row);
+        return void (await ok([row])), true;
+      }
+      case 'PATCH /rest/v1/journal_entries': {
+        const row = this.journal.find((e) => e.id === eq('id') && e.user_id === me?.id);
+        if (!row) return void (await ok([])), true;
+        if (!this.journalWritable(me!)) return void (await forbidden()), true;
+        Object.assign(row, body, { updated_at: new Date().toISOString() });
+        return void (await ok([row])), true;
+      }
+      case 'DELETE /rest/v1/journal_entries': {
+        const i = this.journal.findIndex((e) => e.id === eq('id') && e.user_id === me?.id);
+        if (i < 0 || !this.journalWritable(me!)) return void (await ok([])), true;
+        return void (await ok(this.journal.splice(i, 1))), true;
       }
       case 'GET /rest/v1/system_alerts':
         return void (await json(200, this.alerts.filter((a) => a.user_id === me?.id))), true;

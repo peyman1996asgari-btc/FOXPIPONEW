@@ -22,6 +22,19 @@ export type Database = {
         Update: never;
         Relationships: [];
       };
+      journal_entries: {
+        Row: {
+          id: string;
+          user_id: string;
+          title: string;
+          body: string;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: { title: string; body?: string };
+        Update: { title?: string; body?: string };
+        Relationships: [];
+      };
       module_state: {
         Row: {
           module_id: string;

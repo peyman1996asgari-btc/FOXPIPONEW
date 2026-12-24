@@ -1,6 +1,10 @@
 # Changelog
 
 ## 0.18.0
+- M7: journal module (reference module for new features).
+  - `/app/journal` (list), `/app/journal/new`, `/app/journal/:id` (edit, delete with confirm), `journal.latest` widget, events `journal.entry.created` and `alert.requested`.
+  - Database: `20261223100000_journal__init.sql` (`journal_entries` with RLS; run by hand) and `supabase/tests/journal.test.sql`.
+  - Core fix: a lost connection during a database call is now reported as NETWORK instead of UNKNOWN.
 - M6: five new system modules and a real dashboard.
   - `alerts`: bell with unread count, `/app/alerts` (personal alerts + public announcements), `alerts.list` widget, announcement manager at `/admin/alerts`, alert sound (WebAudio, off by default, only after a user gesture, preview, saved in `profiles.preferences`).
   - `admin-modules`: `/admin/admin-modules` (status, bilingual message up to 280 characters, ETA, confirm dialog, audited, never shows "saved" without the server's answer).
