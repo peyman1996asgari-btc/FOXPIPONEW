@@ -29,7 +29,7 @@ test('a throwing handler is reported and the others still run', () => {
 });
 
 test('the runtime event list matches the contract', () => {
-  expect(EVENT_TYPES.sort()).toEqual(['alert.requested', 'journal.entry.created', 'session.changed']);
+  expect(EVENT_TYPES.sort()).toEqual(['alert.requested', 'journal.entry.created', 'session.changed', 'trade.closed']);
   expect(isEventType('session.changed')).toBe(true);
   expect(isEventType('nope')).toBe(false);
 });

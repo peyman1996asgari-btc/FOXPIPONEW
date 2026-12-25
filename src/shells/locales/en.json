@@ -5,7 +5,7 @@
       "label": "Page sections",
       "principles": "Principles",
       "features": "Features",
-      "preview": "Preview",
+      "preview": "Market day",
       "how": "How it helps"
     },
     "header": {
@@ -44,31 +44,46 @@
       }
     },
     "features": {
-      "title": "What is coming",
-      "subtitle": "These capabilities are switched on one by one, after full testing.",
-      "soon": "Coming soon",
+      "title": "The FOXPIPO tools",
+      "subtitle": "Six tools for measured decisions; each opens in your account after full testing.",
       "items": {
+        "calculator": {
+          "title": "Trade lab",
+          "text": "Work out size, stop and reward-to-risk before you enter."
+        },
         "journal": {
           "title": "Trading journal",
-          "text": "Record decisions, reasons and outcomes in one organized, private place."
+          "text": "Record trades and see win rate, profit factor and your result curve."
         },
-        "education": {
-          "title": "Education",
-          "text": "Clear, step-by-step learning content for traders."
+        "paper": {
+          "title": "Paper trading",
+          "text": "Practise at market prices without real money."
         },
-        "risk": {
-          "title": "Risk support",
-          "text": "Gentle reminders to follow the risk rules you set for yourself."
+        "sessions": {
+          "title": "Market clock",
+          "text": "Open sessions, overlaps and the New York open."
+        },
+        "prices": {
+          "title": "Prices",
+          "text": "Gold, Bitcoin, Ethereum and the euro, with how fresh each price is."
+        },
+        "articles": {
+          "title": "Articles",
+          "text": "Notes on how markets behave and how to manage risk."
         }
       }
     },
     "preview": {
-      "title": "A look at the workspace",
-      "text": "A calm, readable, data-first workspace with the same quality on mobile and desktop.",
-      "caption": "Sample layout; data appears once the modules are enabled.",
-      "widgetJournal": "Journal",
-      "widgetAlerts": "Alerts",
-      "widgetRisk": "Risk"
+      "title": "One market day",
+      "text": "Five sessions in twenty-four hours; where the bands overlap the market is usually busier.",
+      "caption": "Tehran time, winter hours. The live clock is on the dashboard.",
+      "sessions": {
+        "sydney": "Sydney",
+        "tokyo": "Tokyo",
+        "frankfurt": "Frankfurt",
+        "london": "London",
+        "newyork": "New York"
+      }
     },
     "how": {
       "title": "How it helps",
@@ -128,11 +143,8 @@
       "title": "Home",
       "welcome": "Welcome",
       "welcomeName": "Welcome, {{name}}",
-      "sectionsTitle": "Sections",
-      "sectionsEmptyTitle": "No sections are open yet",
-      "sectionsEmptyText": "Learning and trading tools will appear here as they are switched on, one by one, after full testing.",
       "quickTitle": "Quick access",
-      "quickEmpty": "Your sections will appear here.",
+      "quickEmpty": "No sections are open yet. Tools appear here one by one, after full testing.",
       "openNow": "Open"
     },
     "comingSoon": {

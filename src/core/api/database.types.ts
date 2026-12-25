@@ -22,6 +22,85 @@ export type Database = {
         Update: never;
         Relationships: [];
       };
+      articles: {
+        Row: {
+          id: string;
+          slug: string;
+          title_fa: string;
+          summary_fa: string;
+          body_fa: string;
+          title_en: string;
+          summary_en: string;
+          body_en: string;
+          published: boolean;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          slug?: string;
+          title_fa?: string;
+          summary_fa?: string;
+          body_fa?: string;
+          title_en?: string;
+          summary_en?: string;
+          body_en?: string;
+          published?: boolean;
+        };
+        Update: {
+          slug?: string;
+          title_fa?: string;
+          summary_fa?: string;
+          body_fa?: string;
+          title_en?: string;
+          summary_en?: string;
+          body_en?: string;
+          published?: boolean;
+        };
+        Relationships: [];
+      };
+      paper_trades: {
+        Row: {
+          id: string;
+          user_id: string;
+          symbol: string;
+          direction: 'buy' | 'sell';
+          volume: number;
+          entry_price: number;
+          stop_loss: number | null;
+          take_profit: number | null;
+          status: 'open' | 'closed';
+          exit_price: number | null;
+          pnl: number | null;
+          close_reason: string | null;
+          opened_at: string;
+          closed_at: string | null;
+        };
+        Insert: {
+          symbol?: string;
+          direction?: 'buy' | 'sell';
+          volume?: number;
+          entry_price?: number;
+          stop_loss?: number | null;
+          take_profit?: number | null;
+          status?: 'open' | 'closed';
+          exit_price?: number | null;
+          pnl?: number | null;
+          close_reason?: string | null;
+        };
+        Update: {
+          symbol?: string;
+          direction?: 'buy' | 'sell';
+          volume?: number;
+          entry_price?: number;
+          stop_loss?: number | null;
+          take_profit?: number | null;
+          status?: 'open' | 'closed';
+          exit_price?: number | null;
+          pnl?: number | null;
+          close_reason?: string | null;
+        };
+        Relationships: [];
+      };
       journal_entries: {
         Row: {
           id: string;
@@ -30,9 +109,54 @@ export type Database = {
           body: string;
           created_at: string;
           updated_at: string;
+          symbol: string | null;
+          direction: 'buy' | 'sell' | null;
+          volume: number | null;
+          entry_price: number | null;
+          exit_price: number | null;
+          stop_loss: number | null;
+          take_profit: number | null;
+          pnl: number | null;
+          commission: number | null;
+          swap: number | null;
+          traded_at: string | null;
+          followed_plan: boolean | null;
+          emotion: 'calm' | 'confident' | 'fear' | 'greed' | 'revenge' | 'tired' | null;
         };
-        Insert: { title: string; body?: string };
-        Update: { title?: string; body?: string };
+        Insert: {
+          title: string;
+          body?: string;
+          symbol?: string | null;
+          direction?: 'buy' | 'sell' | null;
+          volume?: number | null;
+          entry_price?: number | null;
+          exit_price?: number | null;
+          stop_loss?: number | null;
+          take_profit?: number | null;
+          pnl?: number | null;
+          commission?: number | null;
+          swap?: number | null;
+          traded_at?: string | null;
+          followed_plan?: boolean | null;
+          emotion?: 'calm' | 'confident' | 'fear' | 'greed' | 'revenge' | 'tired' | null;
+        };
+        Update: {
+          title?: string;
+          body?: string;
+          symbol?: string | null;
+          direction?: 'buy' | 'sell' | null;
+          volume?: number | null;
+          entry_price?: number | null;
+          exit_price?: number | null;
+          stop_loss?: number | null;
+          take_profit?: number | null;
+          pnl?: number | null;
+          commission?: number | null;
+          swap?: number | null;
+          traded_at?: string | null;
+          followed_plan?: boolean | null;
+          emotion?: 'calm' | 'confident' | 'fear' | 'greed' | 'revenge' | 'tired' | null;
+        };
         Relationships: [];
       };
       module_state: {

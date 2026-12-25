@@ -8,7 +8,9 @@
     "title": "Title",
     "body": "Text",
     "created": "Created",
-    "updated": "Last edited"
+    "updated": "Last edited",
+    "result": "Result",
+    "date": "Date"
   },
   "list": {
     "caption": "Journal entries",
@@ -33,7 +35,9 @@
   "validation": {
     "titleRequired": "Write a title.",
     "titleTooLong": "A title has at most 200 characters.",
-    "bodyTooLong": "The text has at most 20000 characters."
+    "bodyTooLong": "The text has at most 20000 characters.",
+    "value": "Enter a valid number.",
+    "trade": "Check the trade details."
   },
   "notice": {
     "saved": "Entry saved.",
@@ -45,5 +49,62 @@
   },
   "alerts": {
     "created": "A new journal entry was saved."
+  },
+  "trade": {
+    "section": "Trade details (optional)",
+    "symbol": "Symbol",
+    "direction": "Direction",
+    "volume": "Volume (lots)",
+    "entry_price": "Entry price",
+    "exit_price": "Exit price",
+    "stop_loss": "Stop loss",
+    "take_profit": "Take profit",
+    "pnl": "Net profit or loss (USD)",
+    "commission": "Commission",
+    "swap": "Swap",
+    "traded_at": "Trade time",
+    "followed_plan": "Followed the plan?",
+    "emotion": "State of mind",
+    "computed": "Computed if left empty:"
+  },
+  "options": {
+    "buy": "Buy",
+    "sell": "Sell",
+    "yes": "Yes",
+    "no": "No",
+    "calm": "Calm",
+    "confident": "Confident",
+    "fear": "Fear",
+    "greed": "Greed",
+    "revenge": "Revenge",
+    "tired": "Tired"
+  },
+  "stats": {
+    "title": "Performance",
+    "net": "Net result",
+    "trades": "Trades",
+    "winRate": "Win rate",
+    "profitFactor": "Profit factor",
+    "drawdown": "Largest drawdown",
+    "onPlan": "Kept to plan",
+    "today": "Today",
+    "chart": "Chart of the running result",
+    "dailyLimit": "My daily loss limit (USD)",
+    "limitReached": "You have reached today's loss limit. Do not open a new trade."
+  },
+  "filter": {
+    "kind": "Show",
+    "all": "All",
+    "trades": "Trades",
+    "notes": "Notes"
+  },
+  "transfer": {
+    "title": "Export and import",
+    "export": "Download CSV",
+    "import": "Import the 0.17 journal",
+    "hint": "The old journal as a JSON file, at most 500 records. Importing twice duplicates them.",
+    "invalid": "This journal file cannot be read.",
+    "done": "{{n}} records imported.",
+    "partial": "Only {{n}} of {{total}} records were imported."
   }
 }

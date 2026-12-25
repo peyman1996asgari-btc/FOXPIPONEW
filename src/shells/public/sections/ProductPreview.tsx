@@ -1,37 +1,48 @@
 import { useTranslation } from 'react-i18next';
-import { Skeleton, WidgetCard } from '@/shared/ui';
 import { Section } from './Section';
 import styles from './ProductPreview.module.css';
 
-const WIDGETS = ['widgetJournal', 'widgetAlerts', 'widgetRisk'] as const;
-const RAIL_ITEMS = [0, 1, 2, 3];
+/** Session hours in Tehran time during the northern winter; a start after the end wraps past midnight. */
+const DAY = [
+  { id: 'sydney', from: 0.5, to: 9.5 },
+  { id: 'tokyo', from: 3.5, to: 12.5 },
+  { id: 'frankfurt', from: 10.5, to: 19.5 },
+  { id: 'london', from: 11.5, to: 20.5 },
+  { id: 'newyork', from: 16.5, to: 1.5 },
+] as const;
 
-/** Layout preview made of placeholders only: no numbers, charts or claims are invented. */
+const bars = (from: number, to: number) =>
+  from < to
+    ? [[from, to]]
+    : [
+        [from, 24],
+        [0, to],
+      ];
+
+/** One market day as a picture of the real session hours; nothing live and nothing invented. */
 export function ProductPreview() {
   const { t } = useTranslation('shell');
   return (
     <Section id="preview" title={t('public.preview.title')} subtitle={t('public.preview.text')}>
-      <div className={styles.frame} aria-hidden="true">
-        <div className={styles.rail}>
-          {RAIL_ITEMS.map((item) => (
-            <Skeleton key={item} width="24px" height="24px" className={styles.dot} />
-          ))}
-        </div>
-        <div className={styles.body}>
-          <Skeleton width="40%" height="1.5em" />
-          <div className={styles.widgets}>
-            {WIDGETS.map((key) => (
-              <WidgetCard key={key} title={t(`public.preview.${key}`)}>
-                <div className={styles.lines}>
-                  <Skeleton width="90%" />
-                  <Skeleton width="70%" />
-                  <Skeleton width="55%" />
-                </div>
-              </WidgetCard>
-            ))}
-          </div>
-        </div>
-      </div>
+      <ul className={styles.day}>
+        {DAY.map((s) => (
+          <li key={s.id} className={`${styles.row} ${styles[s.id]}`}>
+            <span className={styles.name}>{t(`public.preview.sessions.${s.id}`)}</span>
+            <span className={styles.track} dir="ltr" aria-hidden="true">
+              {bars(s.from, s.to).map(([a, b]) => (
+                <span
+                  key={a}
+                  className={styles.bar}
+                  style={{
+                    insetInlineStart: `${(a! / 24) * 100}%`,
+                    inlineSize: `${((b! - a!) / 24) * 100}%`,
+                  }}
+                />
+              ))}
+            </span>
+          </li>
+        ))}
+      </ul>
       <p className={styles.caption}>{t('public.preview.caption')}</p>
     </Section>
   );

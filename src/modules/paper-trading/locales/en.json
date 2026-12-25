@@ -1,1 +1,39 @@
-{ "name": "Paper trading" }
+{
+  "name": "Paper trading",
+  "menu": "Practice",
+  "simulation": "Practice with market prices. No real money and no order reaches a broker; spread and slippage are not counted.",
+  "newTrade": "New trade",
+  "openTitle": "Open trades",
+  "historyTitle": "History",
+  "noOpen": "You have no open trade.",
+  "loadFailed": "Your trades could not be loaded",
+  "autoNote": "Stops and targets work only while the site is open and a live price arrives.",
+  "symbol": "Symbol",
+  "direction": "Direction",
+  "buy": "Buy",
+  "sell": "Sell",
+  "volume": "Volume (lots)",
+  "entry": "Entry",
+  "price": "Current price",
+  "stop": "Stop loss",
+  "target": "Take profit",
+  "stopOptional": "Stop loss (optional)",
+  "targetOptional": "Take profit (optional)",
+  "openTrade": "Open trade",
+  "close": "Close at current price",
+  "noPrice": "No fresh price is available.",
+  "net": "Net result",
+  "count": "Trades",
+  "winRate": "Win rate",
+  "reason": {
+    "manual": "manual",
+    "stop_loss": "stop loss",
+    "take_profit": "take profit"
+  },
+  "errors": {
+    "volume": "Volume must be above 0 and at most 1000.",
+    "number": "Enter a valid number.",
+    "stop": "A stop goes below the price for a buy and above it for a sell.",
+    "target": "A target goes above the price for a buy and below it for a sell."
+  }
+}

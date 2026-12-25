@@ -27,4 +27,12 @@
   --color-mesh: #067478;
   --shadow-popover: 0 8px 24px rgb(23 36 58 / 16%);
   --shadow-glow: 0 0 24px rgb(47 140 255 / 22%);
+  --color-mod-lab: #1a63c9;
+  --color-mod-journal: #137a4f;
+  --color-mod-paper: #9a5200;
+  --color-mod-sessions: #c02f42;
+  --color-mod-prices: #876510;
+  --color-mod-articles: #067478;
+  --color-mod-education: #7a5c00;
+  --color-mod-other: #44557a;
 }

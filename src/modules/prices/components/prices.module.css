@@ -1,0 +1,103 @@
+.board {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+}
+
+.card {
+  --hue: var(--color-mod-prices);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-inline-size: 0;
+  padding: var(--space-4);
+  border-block-start: 3px solid var(--hue);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-elevated);
+}
+
+.XAUUSD {
+  --hue: var(--color-brand-gold);
+}
+
+.BTCUSD {
+  --hue: var(--color-mod-paper);
+}
+
+.ETHUSD {
+  --hue: var(--color-mod-lab);
+}
+
+.EURUSD {
+  --hue: var(--color-mod-journal);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.symbol {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-family: var(--font-family-latin);
+  font-size: var(--font-size-caption);
+}
+
+.status {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-caption);
+}
+
+.live {
+  color: var(--color-success-text);
+}
+
+.stale,
+.error {
+  color: var(--color-danger-text);
+}
+
+.price {
+  margin: 0;
+  font-family: var(--font-family-latin);
+  font-size: var(--font-size-h2);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: start;
+}
+
+.change {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-caption);
+}
+
+.change.up bdi {
+  color: var(--color-success-text);
+}
+
+.change.down bdi {
+  color: var(--color-danger-text);
+}
+
+.meta {
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-caption);
+}
+
+.note {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-caption);
+}
+
+.widgetLink {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--target-size);
+}

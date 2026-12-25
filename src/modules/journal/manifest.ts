@@ -1,10 +1,11 @@
 import { defineModule } from '@/core/modules/types';
+import { startRecording } from './data/record';
 
 export default defineModule({
   contract: 1,
   id: 'journal',
   kind: 'feature',
-  version: '0.2.0',
+  version: '0.3.0',
   nameKey: 'journal:name',
   defaultStatus: 'disabled',
   minRole: 'user',
@@ -16,6 +17,7 @@ export default defineModule({
   menu: { labelKey: 'journal:menu', icon: 'book', order: 20, shell: 'app' },
   widgets: [{ id: 'journal.latest', size: 'md', order: 20, load: () => import('./widgets/LatestEntries') }],
   emits: ['journal.entry.created', 'alert.requested'],
-  listens: [],
+  listens: ['trade.closed'],
+  activate: startRecording,
   api: { tables: ['journal_entries'], rpc: [], functions: [] },
 });

@@ -7,7 +7,7 @@
 | `migrations/20261219120000_core__bootstrap.sql` | جدول‌های profiles، user_roles، module_state، audit_log، system_alerts + قواعد RLS + توابع `has_role` و `module_is_enabled` |
 | `migrations/*__register.sql` | ثبت هر ماژول feature با وضعیت `disabled` (تصمیم D17) |
 | `migrations/20261221*.sql` | هشت migration افزایشیِ M6 (جدول‌های محدودسازی ادمین، اطلاعیه، آمار، آواتار و …). ترتیب و روش اجرا در بخش «اجرای migrationهای M6» پایین |
-| `tests/*.test.sql` | تست‌های pgTAP (۱۲ فایل، ۱۶۷ بررسی) |
+| `tests/*.test.sql` | تست‌های pgTAP (همهٔ جدول‌ها و قواعد دسترسی) |
 | `config.toml` | تنظیم Supabase محلی برای CI |
 
 ## اجرا روی پروژهٔ dev-foxpipo (یک بار، بدون نصب برنامه)
@@ -116,3 +116,24 @@ select tablename, rowsecurity from pg_tables where schemaname = 'public' and tab
 4. **Leaked password protection** (مورد اخطار Security Advisor): Authentication ← Sign In / Providers ← Email ← **Prevent use of leaked passwords**. این گزینه به پلن Pro نیاز دارد؛ اگر پلن شما ندارد، آن اخطار باقی می‌ماند.
 5. **Rate limits**: Authentication ← Rate Limits را بازبینی کنید (ارسال ایمیل و تلاش ورود).
 6. **Storage**: بعد از migration شمارهٔ ۶ در Storage ← Buckets سطل `avatars` باید **Private** باشد.
+
+## M8: فایل‌های تازه (فقط همین‌ها، هر کدام یک بار، به همین ترتیب)
+
+**پیش از بارگذاری ZIP نسخهٔ M8 اجرا کنید.** ژورنال روشن است و نسخهٔ تازه ستون‌های جدید را می‌خواند؛ بدون فایل ۱ صفحهٔ ژورنال خطا می‌دهد. همهٔ فایل‌ها فقط اضافه می‌کنند و نسخهٔ فعلی سایت با آن‌ها هم کار می‌کند.
+
+| # | فایل در `migrations/` | چه می‌کند |
+| --- | --- | --- |
+| 1 | `20261224100000_journal__trades.sql` | ستون‌های معامله در `journal_entries` (داده‌های قبلی دست نمی‌خورد) |
+| 2 | `20261224101000_prices__register.sql` | ثبت ماژول قیمت‌ها (بسته) |
+| 3 | `20261224102000_paper-trading__init.sql` | جدول `paper_trades` با RLS |
+| 4 | `20261224103000_articles__init.sql` | جدول `articles` با RLS، مقالهٔ اول و ثبت ماژول (بسته) |
+| 5 | `20261224104000_banners__register.sql` | ثبت ماژول بنرها (بسته) |
+
+بعد از انتشار، ماژول‌ها را در `/admin/admin-modules` روشن کنید، یا `scripts/enable_modules.sql` را اجرا کنید.
+`supabase db push` نزنید.
+
+بررسی:
+```sql
+select tablename, rowsecurity from pg_tables where schemaname = 'public'
+  and tablename in ('journal_entries', 'paper_trades', 'articles');  -- سه ردیف، همه true
+```

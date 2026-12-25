@@ -1,0 +1,213 @@
+.panel {
+  --tone: var(--color-action-primary);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-inline-size: 0;
+  padding: var(--space-5);
+  border: var(--border-width) solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-surface);
+}
+
+.tone-lab {
+  --tone: var(--color-mod-lab);
+}
+
+.tone-journal {
+  --tone: var(--color-mod-journal);
+}
+
+.tone-paper {
+  --tone: var(--color-mod-paper);
+}
+
+.tone-sessions {
+  --tone: var(--color-mod-sessions);
+}
+
+.tone-prices {
+  --tone: var(--color-mod-prices);
+}
+
+.tone-articles {
+  --tone: var(--color-mod-articles);
+}
+
+.tone-education {
+  --tone: var(--color-mod-education);
+}
+
+.tone-other {
+  --tone: var(--color-mod-other);
+}
+
+.panelHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.panelTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-h3);
+}
+
+.panelTitle::before {
+  content: '';
+  inline-size: var(--space-1);
+  block-size: 1em;
+  border-radius: var(--radius-pill);
+  background: var(--tone);
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--border-width);
+  margin: 0;
+  overflow: hidden;
+  border: var(--border-width) solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--color-border-subtle);
+}
+
+.stat {
+  flex: 1 1 128px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-bg-surface);
+}
+
+.stat dt {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-caption);
+}
+
+.stat dd {
+  margin: 0;
+  font-family: var(--font-family-latin);
+  font-size: var(--font-size-h2);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.good {
+  color: var(--color-success-text);
+}
+
+.bad {
+  color: var(--color-danger-text);
+}
+
+.gold {
+  color: var(--color-gold-text);
+}
+
+.segmented {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+
+.segmented legend,
+.area label {
+  padding: 0;
+  margin-block-end: var(--space-2);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-caption);
+}
+
+.segments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-canvas);
+  border: var(--border-width) solid var(--color-border-subtle);
+}
+
+.segment {
+  position: relative;
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-block-size: var(--target-size);
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.segment input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.segment:has(input:checked) {
+  background: var(--color-bg-elevated);
+  font-weight: 700;
+  box-shadow: inset 0 -2px 0 var(--color-action-primary);
+}
+
+.segment:has(input:focus-visible) {
+  outline: var(--focus-ring-width) solid var(--color-action-primary);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.notice {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  border: var(--border-width) solid var(--color-border-subtle);
+  background: var(--color-bg-elevated);
+}
+
+.info {
+  border-color: var(--color-border-accent);
+}
+
+.warning {
+  border-color: var(--color-brand-gold);
+}
+
+.danger {
+  border-color: var(--color-danger-border);
+  background: var(--color-danger-surface);
+}
+
+.success {
+  border-color: var(--color-success);
+}
+
+.area {
+  display: flex;
+  flex-direction: column;
+}
+
+.area textarea {
+  min-block-size: 128px;
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-width) solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  font: inherit;
+  resize: vertical;
+}
+
+.area p {
+  color: var(--color-danger-text);
+  font-size: var(--font-size-caption);
+}

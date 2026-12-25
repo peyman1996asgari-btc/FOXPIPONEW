@@ -5,7 +5,6 @@ import { writeSession } from '@/core/session/store';
 import { createI18n } from '@/core/i18n/init';
 import type { Locale } from '@/core/i18n/init';
 import shellEn from '@/shells/locales/en.json';
-import sessionsFa from '@/modules/sessions/locales/fa.json';
 import shellFa from '@/shells/locales/fa.json';
 import { AppProviders } from './providers';
 import { appResources } from './resources';
@@ -81,14 +80,14 @@ test('auth, app and admin shells render their frames', async () => {
   const admin = render('/admin');
   expect(countH1(admin)).toBe(1);
   expect(admin).toContain(shellFa.admin.menuItems.overview);
-  expect(admin).toContain(sessionsFa.name);
+  expect(admin).toContain('href="/admin/analytics"');
   expect(admin).toContain(shellFa.admin.home.shortcutsTitle);
 
   for (const html of [auth, app, admin]) expect(html).not.toMatch(leakedKey);
 });
 
 test('module routes that do not exist yet show the coming-soon state', () => {
-  expect(render('/app/sessions')).toContain(shellFa.app.comingSoon.text);
+  expect(render('/app/education')).toContain(shellFa.app.comingSoon.text);
   writeSession({ status: 'authenticated', user: { id: 'u1', email: 'a@example.test' }, roles: ['admin'] });
   expect(render('/admin/users')).toContain(shellFa.admin.comingSoon.text);
 });

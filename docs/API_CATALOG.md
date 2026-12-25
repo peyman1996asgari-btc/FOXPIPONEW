@@ -28,3 +28,7 @@
 | analytics | function | analytics_summary | 20261221100700_analytics__page_views.sql |
 | journal | table | journal_entries | 20261223100000_journal__init.sql |
 | journal | function | journal_entries_stamp | 20261223100000_journal__init.sql |
+| paper-trading | table | paper_trades | 20261224102000_paper-trading__init.sql |
+| paper-trading | function | paper_trades_guard | 20261224102000_paper-trading__init.sql |
+| articles | table | articles | 20261224103000_articles__init.sql |
+| articles | function | articles_stamp | 20261224103000_articles__init.sql |

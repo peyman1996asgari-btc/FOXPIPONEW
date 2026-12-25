@@ -1,0 +1,17 @@
+{
+  "name": "Market prices",
+  "menu": "Prices",
+  "more": "Price details",
+  "refresh": "Refresh",
+  "updated": "Price time:",
+  "noChange": "Today's change not known yet",
+  "note": "Gold comes from xaus.com, crypto from Coinbase (fallback: Binance) and the euro from Frankfurter's daily reference rate. The change is measured from the first price this device saw today. Prices are for information and differ from your broker's.",
+  "status": {
+    "waiting": "Loading",
+    "live": "Live",
+    "delayed": "Daily reference",
+    "stale": "Old",
+    "error": "Not received"
+  },
+  "names": { "XAUUSD": "Gold ounce", "BTCUSD": "Bitcoin", "ETHUSD": "Ethereum", "EURUSD": "Euro to dollar" }
+}

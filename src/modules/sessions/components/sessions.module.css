@@ -1,0 +1,237 @@
+.page,
+.clock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-inline-size: 0;
+}
+
+.clock {
+  gap: var(--space-4);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.time {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin: 0;
+  font-family: var(--font-family-latin);
+  font-size: var(--font-size-display, 40px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.time small {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-caption);
+  font-weight: 400;
+}
+
+.status {
+  margin: 0;
+  font-size: var(--font-size-h3);
+  font-weight: 700;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-7);
+  margin: 0;
+}
+
+.facts dt {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-caption);
+}
+
+.facts dd {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-family: var(--font-family-latin);
+  font-size: var(--font-size-h2);
+  font-variant-numeric: tabular-nums;
+}
+
+.facts dd span {
+  font-family: var(--font-family-base, inherit);
+  font-size: var(--font-size-body);
+}
+
+.meter {
+  inline-size: 72px;
+}
+
+.timeline {
+  --label: 76px;
+
+  margin: 0;
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  --hue: var(--color-mod-sessions);
+
+  display: grid;
+  grid-template-columns: var(--label) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.sydney {
+  --hue: var(--color-mod-lab);
+}
+
+.tokyo {
+  --hue: var(--color-mod-paper);
+}
+
+.frankfurt {
+  --hue: var(--color-mod-prices);
+}
+
+.london {
+  --hue: var(--color-mod-journal);
+}
+
+.newyork {
+  --hue: var(--color-mod-sessions);
+}
+
+.rowName {
+  overflow: hidden;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-caption);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.live .rowName {
+  color: var(--color-text-primary);
+  font-weight: 700;
+}
+
+.track {
+  position: relative;
+  block-size: 14px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-canvas);
+}
+
+.bar {
+  position: absolute;
+  inset-block: 0;
+  border-radius: var(--radius-pill);
+  background: var(--hue);
+  opacity: 0.4;
+}
+
+.live .bar {
+  opacity: 1;
+}
+
+.nowLine {
+  position: absolute;
+  inset-block: 0;
+  inline-size: 2px;
+  background: var(--color-text-primary);
+}
+
+.axis {
+  display: flex;
+  justify-content: space-between;
+  margin-block-start: var(--space-2);
+  margin-inline-start: calc(var(--label) + var(--space-2));
+  color: var(--color-text-secondary);
+  font-family: var(--font-family-latin);
+  font-size: var(--font-size-caption);
+  font-variant-numeric: tabular-nums;
+}
+
+.srOnly {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.cards {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cards h3 {
+  margin: 0;
+  font-size: var(--font-size-body);
+}
+
+.cards p {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-secondary);
+}
+
+.settings {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  align-items: end;
+}
+
+.checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.checks legend {
+  margin-block-end: var(--space-2);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-caption);
+}
+
+.checks label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: var(--target-size);
+}
+
+.muted {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-caption);
+}
+
+.widgetLink {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--target-size);
+}

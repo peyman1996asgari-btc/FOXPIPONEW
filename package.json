@@ -16,18 +16,21 @@
     "check:manifests": "node scripts/check-manifests.mjs",
     "check:i18n": "node scripts/check-i18n.mjs",
     "gen:api-catalog": "node scripts/gen-api-catalog.mjs",
+    "gen:module-map": "node scripts/gen-module-map.mjs",
+    "check:module-map": "node scripts/gen-module-map.mjs --check",
     "types:gen": "node scripts/gen-db-types.mjs",
     "check:api-catalog": "node scripts/gen-api-catalog.mjs --check",
     "test": "vitest run",
     "test:e2e": "playwright test",
     "check:e2e": "playwright test --list",
     "format": "prettier --write .",
-    "check": "npm run typecheck && npm run lint && npm run check:manifests && npm run check:i18n && npm run check:api-catalog && npm run check:e2e && npm run test && npm run build"
+    "check": "npm run typecheck && npm run lint && npm run check:manifests && npm run check:i18n && npm run check:api-catalog && npm run check:module-map && npm run check:e2e && npm run test && npm run build"
   },
   "dependencies": {
     "@fontsource/exo-2": "^5.3.1",
     "@fontsource/vazirmatn": "^5.3.1",
     "@supabase/supabase-js": "^2.120.1",
+    "decimal.js": "^10.6.0",
     "i18next": "^27.2.13",
     "lucide-react": "^1.94.0",
     "react": "^19.3.1",

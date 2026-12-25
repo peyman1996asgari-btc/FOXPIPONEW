@@ -1,0 +1,22 @@
+# Module map (generated from the manifests)
+
+Modules never import each other. They meet only through the shell, `core`, `shared` and the events of
+`src/contracts/events.ts`.
+
+| Module | Kind | Version | Pages | Widgets | Tables | Sends | Receives |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| articles | feature | 0.1.0 | /app/articles, /app/articles/:slug, /admin/articles | articles.latest | articles | - | - |
+| banners | feature | 0.1.0 | - | - | - | - | - |
+| calculator | feature | 0.2.0 | /app/calculator | calculator.quick | - | - | - |
+| journal | feature | 0.3.0 | /app/journal, /app/journal/new, /app/journal/:id | journal.latest | journal_entries | journal.entry.created, alert.requested | trade.closed |
+| paper-trading | feature | 0.2.0 | /app/paper-trading | paper-trading.open | paper_trades | trade.closed | session.changed |
+| prices | feature | 0.1.0 | /app/prices | prices.board | - | - | - |
+| sessions | feature | 0.2.0 | /app/sessions | sessions.clock | - | alert.requested | - |
+| account | system | 0.1.0 | /app/account | account.summary | profiles | - | session.changed |
+| admin-modules | system | 0.1.0 | /admin/admin-modules | - | module_state | - | - |
+| admin-team | system | 0.1.0 | /admin/admin-team | - | - | - | - |
+| alerts | system | 0.1.0 | /app/alerts, /admin/alerts | alerts.list | system_alerts, alerts_announcements, alerts_announcement_reads, profiles | - | alert.requested, session.changed |
+| analytics | system | 0.1.0 | /admin/analytics | - | - | - | - |
+| auth | system | 0.2.0 | /auth/login, /auth/register, /auth/verify-email, /auth/forgot-password, /auth/reset-password | - | user_roles, admin_team_restrictions | - | - |
+| locale | system | 0.1.0 | - | - | - | - | - |
+| theme | system | 0.1.0 | - | - | - | - | - |

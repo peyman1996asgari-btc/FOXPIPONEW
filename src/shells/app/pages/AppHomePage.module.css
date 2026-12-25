@@ -1,33 +1,105 @@
+.launcher {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.heading {
+  margin: 0;
+  font-size: var(--font-size-h3);
+}
+
 .note {
+  margin: 0;
   color: var(--color-text-secondary);
 }
 
-.list {
+.tiles {
   display: grid;
-  gap: var(--space-2);
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: var(--space-3);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.row {
+/* Each section keeps one hue everywhere, as the coloured cubes did. */
+.tile {
+  --hue: var(--color-mod-other);
+
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  min-block-size: var(--target-size);
+}
+
+.tile[data-module='calculator'] {
+  --hue: var(--color-mod-lab);
+}
+
+.tile[data-module='journal'] {
+  --hue: var(--color-mod-journal);
+}
+
+.tile[data-module='paper-trading'] {
+  --hue: var(--color-mod-paper);
+}
+
+.tile[data-module='sessions'] {
+  --hue: var(--color-mod-sessions);
+}
+
+.tile[data-module='prices'] {
+  --hue: var(--color-mod-prices);
+}
+
+.tile[data-module='articles'] {
+  --hue: var(--color-mod-articles);
 }
 
 .link {
-  display: inline-flex;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
   align-items: center;
   gap: var(--space-2);
-  min-block-size: var(--target-size);
-  color: var(--color-action-text);
-  font-weight: 600;
+  padding: var(--space-4) var(--space-2);
+  border: var(--border-width) solid var(--color-border-subtle);
+  border-block-end: 3px solid var(--hue);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  inline-size: 48px;
+  block-size: 48px;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--hue) 18%, transparent);
+  color: var(--hue);
+}
+
+.badge {
+  color: var(--color-text-secondary);
+  font-weight: 400;
 }
 
 .link:focus-visible {
   outline: var(--focus-ring-width) solid var(--color-action-primary);
   outline-offset: var(--focus-ring-offset);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .link:hover {
+    background: var(--color-bg-elevated);
+  }
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-inline-size: 0;
 }

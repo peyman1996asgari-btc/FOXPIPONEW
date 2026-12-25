@@ -8,6 +8,8 @@ import { reportError } from '@/core/errors/report';
 import { PageLayout } from '@/shared/layout';
 import { Button, ButtonLink, Dialog, EmptyState, ErrorState, Skeleton, TextField } from '@/shared/ui';
 import styles from '../components/journal.module.css';
+import { TradeFields, fromForm, toForm } from '../components/TradeFields';
+import type { TradeForm } from '../components/TradeFields';
 import { announceCreated } from '../data/announce';
 import { createEntry, deleteEntry, getEntry, updateEntry } from '../data/journal.repository';
 import { BODY_MAX, TITLE_MAX, entryInputSchema } from '../data/journal.schemas';
@@ -79,6 +81,8 @@ function EntryForm({ entry }: { entry: Entry | null }) {
   const bodyId = useId();
   const [title, setTitle] = useState(entry?.title ?? '');
   const [body, setBody] = useState(entry?.body ?? '');
+  const [form, setForm] = useState(() => toForm(entry));
+  const [invalid, setInvalid] = useState<(keyof TradeForm)[]>([]);
   const [errors, setErrors] = useState<{ title?: string; body?: string }>({});
   const [failure, setFailure] = useState<ErrorCode | null>(null);
   const [busy, setBusy] = useState<'save' | 'delete' | null>(null);
@@ -94,7 +98,15 @@ function EntryForm({ entry }: { entry: Entry | null }) {
     event.preventDefault();
     if (busy) return;
     setFailure(null);
-    const parsed = entryInputSchema.safeParse({ title, body });
+    const details = fromForm(form);
+    setInvalid('invalid' in details ? details.invalid : []);
+    if ('invalid' in details) return;
+    // A trade without a title is named after what was traded.
+    const { symbol, direction } = details.trade;
+    const parsed = entryInputSchema.safeParse({
+      title: title.trim() || [symbol, direction && t(`options.${direction}`)].filter(Boolean).join(' '),
+      body,
+    });
     if (!parsed.success) {
       const next: { title?: string; body?: string } = {};
       for (const issue of parsed.error.issues)
@@ -105,8 +117,9 @@ function EntryForm({ entry }: { entry: Entry | null }) {
     setErrors({});
     setBusy('save');
     try {
-      if (entry) await updateEntry(entry.id, parsed.data);
-      else announceCreated((await createEntry(parsed.data)).id);
+      const input = { ...parsed.data, trade: details.trade };
+      if (entry) await updateEntry(entry.id, input);
+      else announceCreated((await createEntry(input)).id);
       // Only after the server confirmed. The text stays in the form on any failure.
       navigate('/app/journal', { state: { notice: 'saved' } });
     } catch (error) {
@@ -138,6 +151,14 @@ function EntryForm({ entry }: { entry: Entry | null }) {
         dir="auto"
         required
       />
+      <details className={styles.trade} open={Boolean(entry?.symbol)}>
+        <summary>{t('trade.section')}</summary>
+        <TradeFields
+          form={form}
+          invalid={invalid}
+          onChange={(patch) => setForm((f) => ({ ...f, ...patch }))}
+        />
+      </details>
       <div className={styles.field}>
         <label className={styles.label} htmlFor={bodyId}>
           {t('fields.body')}
@@ -157,6 +178,11 @@ function EntryForm({ entry }: { entry: Entry | null }) {
           </p>
         ) : null}
       </div>
+      {invalid.length ? (
+        <p role="alert" className={styles.error}>
+          {t('validation.trade')}
+        </p>
+      ) : null}
       {failure ? (
         <p role="alert" className={styles.error}>
           {common(`errors.${failure}`)}

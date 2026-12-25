@@ -73,3 +73,27 @@
     gap: var(--space-5);
   }
 }
+
+.lab .icon {
+  color: var(--color-mod-lab);
+}
+
+.journal .icon {
+  color: var(--color-mod-journal);
+}
+
+.paper .icon {
+  color: var(--color-mod-paper);
+}
+
+.sessions .icon {
+  color: var(--color-mod-sessions);
+}
+
+.prices .icon {
+  color: var(--color-mod-prices);
+}
+
+.articles .icon {
+  color: var(--color-mod-articles);
+}

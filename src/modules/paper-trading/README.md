@@ -1,17 +1,7 @@
-# paper-trading 0.1.0
+# paper-trading 0.2.0
 
-## کار ماژول
+Simulated trading at market prices: several open positions, floating result, stop and target that close while the app
+is open and the price is live, history. Page `/app/paper-trading`, widget `paper-trading.open`.
 
-معاملات فرضی. فعلاً فقط اسکلت است؛ منطق و صفحه هنوز منتقل نشده.
-
-## صفحه‌ها، جدول‌ها، رویدادها
-
-ندارد.
-
-## تست
-
-`npm run check`
-
-## تاریخچه
-
-- 0.1.0: نسخهٔ اول روی M0.
+Emits `trade.closed` (the journal writes it down when it is open). Table `paper_trades`: see `db/SCHEMA.md`.
+No real orders are sent; spread and slippage are not modelled.

@@ -6,3 +6,4 @@ dist-captcha
 !.env.example
 test-results
 playwright-report
+*.tsbuildinfo

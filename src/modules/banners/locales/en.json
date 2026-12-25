@@ -1,0 +1,23 @@
+{
+  "label": "FOXPIPO banners",
+  "show": "Show banner {{n}}",
+  "name": "Dashboard banners",
+  "protect": {
+    "topic": "Risk management",
+    "title": "Protect your capital before you think about profit.",
+    "text": "Before every trade, calculate your position size, stop loss, and risk.",
+    "button": "Calculate risk"
+  },
+  "plan": {
+    "topic": "Education & discipline",
+    "title": "Professional trading starts with measured decisions.",
+    "text": "Use position size, stop distance, and risk-to-reward to make a more informed plan.",
+    "button": "Trading tools"
+  },
+  "review": {
+    "topic": "Growth & progress",
+    "title": "Every trade is experience. Every lesson moves you forward.",
+    "text": "Track your performance, review mistakes, and learn from a consistent trading journal.",
+    "button": "Open trade journal"
+  }
+}

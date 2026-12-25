@@ -1,1 +1,141 @@
-{ "name": "Sessions" }
+{
+  "name": "Market clock",
+  "menu": "Sessions",
+  "title": "Trading session clock",
+  "subtitle": "See which market is open now and how long until the next event.",
+  "open": "Open",
+  "closed": "Closed",
+  "opensIn": "Opens in",
+  "closesIn": "Closes in",
+  "weekend": "The market is closed",
+  "openNow": "Open markets",
+  "overlap": "Overlap",
+  "liquidity": "Liquidity",
+  "timeline": "Today, 24-hour timeline",
+  "now": "Now",
+  "hours": "Hours",
+  "behavior": "Typical behaviour",
+  "settings": "Settings",
+  "timezone": "Time zone",
+  "focus": "Market focus",
+  "focusAll": "All",
+  "focusGold": "Gold",
+  "focusCrypto": "Crypto",
+  "alerts": "Session open and close alerts",
+  "alertsHint": "15 and 5 minutes before, while the site is open.",
+  "rules": "Personal trading rule",
+  "rulesOn": "Check my rule",
+  "allowed": "Allowed sessions",
+  "first": "Skip the first minutes",
+  "last": "Skip the last minutes",
+  "rule_ok": "By your rule, you may trade now.",
+  "rule_closed": "The market is closed.",
+  "rule_session": "The open session is not one you allow.",
+  "rule_early": "The session has only just opened; wait.",
+  "rule_late": "The session is ending; do not open a new trade.",
+  "learn": "About the sessions",
+  "estimate": "estimate",
+  "more": "See all",
+  "names": {
+    "sydney": "Sydney",
+    "tokyo": "Tokyo",
+    "frankfurt": "Frankfurt",
+    "london": "London",
+    "newyork": "New York"
+  },
+  "behaviorText": {
+    "sydney": {
+      "all": "The market day begins; liquidity is low and moves are usually calm.",
+      "gold": "Gold usually stays in a narrow range; quick opportunities are limited.",
+      "crypto": "Crypto trades 24/7; volume is low and moves often depend on weekend gaps or Asian news."
+    },
+    "tokyo": {
+      "all": "Asian session; mostly range and consolidation.",
+      "gold": "The Asian range forms; its high and low become references for London.",
+      "crypto": "Asian volume rises; moves are often smoother than in the very quiet hours."
+    },
+    "frankfurt": {
+      "all": "European activity starts; volume and volatility rise.",
+      "gold": "Possible break of the Asian range and liquidity sweeps above/below it.",
+      "crypto": "Crypto volume usually rises as Europe opens."
+    },
+    "london": {
+      "all": "The largest forex centre; high liquidity.",
+      "gold": "Gold's biggest daily moves often form in this session; breaks or fakeouts of the Asian range.",
+      "crypto": "Crypto volume in European hours is usually higher than during the Asian night."
+    },
+    "newyork": {
+      "all": "US market; major US news creates volatility.",
+      "gold": "Trend continuation or reversal after London; US economic data can cause sharp moves.",
+      "crypto": "The US stock open and its news can lift crypto volume and volatility."
+    }
+  },
+  "overlapText": {
+    "ldnny": {
+      "all": "The most volatile and most liquid part of the day.",
+      "gold": "Usually the strongest gold moves; watch the minutes around US news.",
+      "crypto": "Volume and volatility are usually high."
+    },
+    "other": {
+      "all": "Several sessions overlap; liquidity is higher than with a single session.",
+      "gold": "Gold liquidity and volatility usually rise.",
+      "crypto": "Volume usually increases."
+    }
+  },
+  "liqLevels": {
+    "l0": "Market closed",
+    "l1": "Very low",
+    "l2": "Low",
+    "l3": "Medium",
+    "l4": "High",
+    "l5": "Very high"
+  },
+  "ny": {
+    "before": "Warning: the New York market is about to open; trading volume and volatility usually rise. Check your position size and stop loss in advance.",
+    "open": "Warning: the New York market is open; trading volume is high and US news can cause sharp moves. Trade carefully with a defined risk."
+  },
+  "edu": {
+    "disclaimer": "Numbers and percentages are commonly quoted estimates, not exact statistics; check the source and period before relying on them. These texts are educational, not trading advice.",
+    "groups": {
+      "volume": "Volume and liquidity",
+      "behavior": "How each session behaves",
+      "tips": "Practical notes"
+    },
+    "items": {
+      "v1": "London is the world's largest forex trading centre, with roughly 38–43% of global volume (estimate).",
+      "v2": "New York is the second largest centre, with roughly 17–19% of global volume (estimate).",
+      "v3": "The London–New York overlap (about 13:00–17:00 UTC in winter, 12:00–16:00 UTC in summer) carries roughly 37% of daily major-pair volume despite its short length (estimate).",
+      "v4": "During the London–New York overlap spreads usually tighten and market depth increases.",
+      "b1": "Asian session (Tokyo): usually quieter for the main European and dollar pairs; moves often form ranges.",
+      "b2": "London session: often decides the main direction of the day; many strong daily trends start at the London open.",
+      "b3": "New York session: the first hours, especially during the London overlap, matter most; US news such as NFP, CPI and Federal Reserve decisions can have a large effect.",
+      "b4": "After London closes volume gradually falls; in the last hours of New York the market usually calms and spreads may widen.",
+      "t1": "The largest daily range of EURUSD and GBPUSD usually forms during the London–New York overlap.",
+      "t2": "Yen pairs such as USDJPY and EURJPY are more active in the Asian session and early London.",
+      "t3": "AUD and NZD pairs have better liquidity in the Sydney and Tokyo sessions.",
+      "t4": "The London open (about 07:00–09:00 UTC) can break the Asian range and matters for breakout strategies."
+    }
+  },
+  "notify": {
+    "sydney": {
+      "soon_open": "Sydney opens in {{minutes}} minutes.",
+      "soon_close": "Sydney closes in {{minutes}} minutes."
+    },
+    "tokyo": {
+      "soon_open": "Tokyo opens in {{minutes}} minutes.",
+      "soon_close": "Tokyo closes in {{minutes}} minutes."
+    },
+    "frankfurt": {
+      "soon_open": "Frankfurt opens in {{minutes}} minutes.",
+      "soon_close": "Frankfurt closes in {{minutes}} minutes."
+    },
+    "london": {
+      "soon_open": "London opens in {{minutes}} minutes.",
+      "soon_close": "London closes in {{minutes}} minutes."
+    },
+    "newyork": {
+      "soon_open": "New York opens in {{minutes}} minutes.",
+      "soon_close": "New York closes in {{minutes}} minutes."
+    }
+  }
+}

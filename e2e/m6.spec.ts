@@ -52,8 +52,8 @@ test.describe('user: dashboard and top bar', () => {
     await expect(page.locator('header button:disabled')).toHaveCount(0);
     await expect(page.locator('header').getByLabel(alerts.bell.none, { exact: true })).toBeVisible();
     await expect(page.getByRole('link', { name: account.openAccount })).toBeVisible();
-    // A disabled feature module is hidden from ordinary people; the enabled one is listed with its status.
-    await expect(page.getByText(common.status.enabled).first()).toBeVisible();
+    // A disabled feature module is hidden from ordinary people; the enabled one has a tile in the launcher.
+    await expect(page.locator('main [data-module]').first()).toBeVisible();
   });
 });
 
@@ -275,7 +275,7 @@ test.describe('admin: modules', () => {
     await page.goto('/app');
     backend.moduleStates[1]!.status = 'updating';
     await page.clock.fastForward(61_000);
-    await expect(page.getByText(common.status.updating).first()).toBeVisible();
+    await expect(page.getByText(common.status.updating).filter({ visible: true }).first()).toBeVisible();
   });
 });
 

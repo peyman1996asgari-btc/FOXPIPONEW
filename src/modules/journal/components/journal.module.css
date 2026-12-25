@@ -77,3 +77,62 @@
 .error {
   color: var(--color-danger-text);
 }
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-inline-size: 0;
+}
+
+.filters,
+.tradeGrid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr));
+  align-items: start;
+}
+
+.trade {
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-width) solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.trade summary {
+  min-block-size: var(--target-size);
+  cursor: pointer;
+  font-weight: 700;
+  line-height: var(--target-size);
+}
+
+.chartUp,
+.chartDown {
+  display: block;
+  inline-size: 100%;
+  block-size: 160px;
+  color: var(--color-success);
+  direction: ltr;
+}
+
+.chartDown {
+  color: var(--color-danger-text);
+}
+
+.line {
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.area {
+  fill: currentcolor;
+  opacity: 0.12;
+}
+
+.zero {
+  stroke: var(--color-border-subtle);
+  stroke-dasharray: 4;
+  vector-effect: non-scaling-stroke;
+}

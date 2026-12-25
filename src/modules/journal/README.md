@@ -1,4 +1,4 @@
-# journal 0.2.0
+# journal 0.3.0
 
 ## کار ماژول
 
@@ -29,5 +29,10 @@
 
 ## تاریخچه
 
-- 0.2.0: M7، ماژول کامل.
+- 0.3.0: M7، ماژول کامل.
 - 0.1.0: اسکلت.
+
+## 0.3.0
+
+Trade details (all optional), statistics, equity chart, daily loss limit (kept in the browser), filters, CSV export
+and import of the 0.17 journal. Listens to `trade.closed`. Needs `20261224100000_journal__trades.sql`.

@@ -11,6 +11,19 @@ export interface EventMap {
   };
   'session.changed': { userId: string | null };
   'journal.entry.created': { entryId: string };
+  /** A simulated or real trade was closed; a journal may record it. */
+  'trade.closed': {
+    symbol: string;
+    direction: 'buy' | 'sell';
+    volume: number;
+    entry: number;
+    exit: number;
+    stopLoss: number | null;
+    takeProfit: number | null;
+    /** Result in account currency (USD), costs included. */
+    pnl: number;
+    closedAt: string;
+  };
 }
 
 export type EventType = keyof EventMap;
@@ -20,6 +33,7 @@ const EVENT_TYPE_FLAGS: Record<EventType, true> = {
   'alert.requested': true,
   'session.changed': true,
   'journal.entry.created': true,
+  'trade.closed': true,
 };
 
 export const EVENT_TYPES = Object.keys(EVENT_TYPE_FLAGS) as EventType[];

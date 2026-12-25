@@ -25,6 +25,16 @@
   --ambient-teal: rgb(73 214 200 / 12%);
   --ambient-coral: rgb(255 90 110 / 8%);
   --color-mesh: #49d6c8;
+
+  /* One hue per module, carried over from the 0.17 menu cubes. */
+  --color-mod-lab: #4a9dff;
+  --color-mod-journal: #3ecf8e;
+  --color-mod-paper: #ff9f43;
+  --color-mod-sessions: #ff6f7d;
+  --color-mod-prices: #e0b44c;
+  --color-mod-articles: #49d6c8;
+  --color-mod-education: #f2cd6b;
+  --color-mod-other: #c9d4f0;
   --shadow-popover: 0 8px 24px rgb(0 0 0 / 40%);
   --shadow-glow: 0 0 24px rgb(47 140 255 / 35%);
 }

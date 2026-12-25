@@ -1,6 +1,14 @@
 # Changelog
 
 ## 0.18.0
+- M8: the tools of 0.17.4.3 rebuilt as modules, a new dashboard and public page.
+  - New modules: `banners` (hero carousel), `prices` (XAU, BTC, ETH, EUR), `articles` (with admin editor).
+  - Built out: `calculator` (trade lab: second entry, ladder, daily cap, live gold), `sessions` (24-hour timeline, New York warning, alerts, personal rule, education), `paper-trading` (several positions, stop and target while open, history).
+  - `journal` 0.3.0: trade details, statistics, equity chart, daily loss limit, filters, CSV export, import of the 0.17 journal, records `trade.closed`.
+  - Dashboard: section launcher in module colours, module widgets; public page shows the real tools and a market-day picture.
+  - Contract: new event `trade.closed`. New dependency: `decimal.js`.
+  - Database: `20261224100000` to `20261224104000` (run by hand, see `supabase/README.md`).
+  - `docs/MODULE_MAP.md` generated from the manifests and checked in `npm run check`.
 - M7: journal module (reference module for new features).
   - `/app/journal` (list), `/app/journal/new`, `/app/journal/:id` (edit, delete with confirm), `journal.latest` widget, events `journal.entry.created` and `alert.requested`.
   - Database: `20261223100000_journal__init.sql` (`journal_entries` with RLS; run by hand) and `supabase/tests/journal.test.sql`.

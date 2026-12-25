@@ -1,0 +1,36 @@
+{
+  "name": "Articles",
+  "menu": "Articles",
+  "latest": "Latest article",
+  "all": "All articles",
+  "back": "Back to the list",
+  "manage": "Manage articles",
+  "new": "New article",
+  "edit": "Edit",
+  "delete": "Delete",
+  "save": "Save",
+  "cancel": "Cancel",
+  "draft": "draft",
+  "empty": "No article has been published yet.",
+  "missing": "Article not found",
+  "loadFailed": "Articles could not be loaded",
+  "saved": "Article saved.",
+  "deleted": "Article deleted.",
+  "confirm": "Delete “{{title}}” for good?",
+  "format": "Leave a blank line between paragraphs. “## ” makes a heading and “- ” a list.",
+  "fields": {
+    "slug": "Address (lowercase letters and hyphens)",
+    "title_fa": "Persian title",
+    "summary_fa": "Persian summary",
+    "body_fa": "Persian text",
+    "title_en": "English title",
+    "summary_en": "English summary",
+    "body_en": "English text",
+    "published": "Published"
+  },
+  "errors": {
+    "required": "Fill in this field.",
+    "tooLong": "The text is too long.",
+    "slug": "Only lowercase letters, digits and hyphens."
+  }
+}

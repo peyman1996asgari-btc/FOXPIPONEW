@@ -12,16 +12,23 @@ afterEach(() => {
 });
 
 test('Google is offered only when the project says it is enabled, and the anon key is the only credential sent', async () => {
-  const fetchMock = vi.fn(async () => new Response(JSON.stringify({ external: { google: true, github: false } })));
+  const fetchMock = vi.fn(
+    async () => new Response(JSON.stringify({ external: { google: true, github: false } })),
+  );
   vi.stubGlobal('fetch', fetchMock);
   expect(await fetchAuthProviders()).toEqual({ google: true });
-  expect(fetchMock).toHaveBeenCalledWith('https://p.supabase.test/auth/v1/settings', { headers: { apikey: 'anon' } });
+  expect(fetchMock).toHaveBeenCalledWith('https://p.supabase.test/auth/v1/settings', {
+    headers: { apikey: 'anon' },
+  });
   expect(await fetchAuthProviders()).toEqual({ google: true });
   expect(fetchMock).toHaveBeenCalledTimes(1);
 });
 
 test('disabled, broken or unreachable means no Google button, and a failure is retried later', async () => {
-  vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ external: { google: false } }))));
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async () => new Response(JSON.stringify({ external: { google: false } }))),
+  );
   expect(await fetchAuthProviders()).toEqual({ google: false });
   resetAuthProvidersForTests();
   const bad = vi.fn(async () => new Response('no', { status: 500 }));

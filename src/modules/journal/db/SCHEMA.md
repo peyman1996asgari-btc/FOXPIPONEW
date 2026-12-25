@@ -1,19 +1,24 @@
 # journal: database
 
-SQL: `supabase/migrations/20261223100000_journal__init.sql`. Module row: `20261219120200_journal__register.sql` (disabled).
+SQL, in order: `20261223100000_journal__init.sql`, then `20261224100000_journal__trades.sql`.
+Module row: `20261219120200_journal__register.sql` (disabled).
 
 ## journal_entries
 
-| Column     | Rule                                          |
-| ---------- | --------------------------------------------- |
-| id         | uuid, generated                               |
-| user_id    | owner, `auth.uid()`, deleted with the account |
-| title      | 1 to 200 characters                           |
-| body       | up to 20000 characters                        |
-| created_at | set by the database                           |
-| updated_at | set by the database on every change (trigger) |
+| Column                                                  | Rule                                           |
+| ------------------------------------------------------- | ---------------------------------------------- |
+| id                                                      | uuid, generated                                |
+| user_id                                                 | owner, `auth.uid()`, deleted with the account  |
+| title                                                   | 1 to 200 characters                            |
+| body                                                    | up to 20000 characters                         |
+| created_at, updated_at                                  | set by the database                            |
+| symbol, direction                                       | nullable; a row with a symbol is a trade       |
+| volume, entry_price, exit_price, stop_loss, take_profit | nullable, positive                             |
+| pnl                                                     | nullable net result in USD                     |
+| commission, swap                                        | nullable; commission is a cost, swap is signed |
+| traded_at, followed_plan, emotion                       | nullable                                       |
 
-A person can write only `title` and `body`; anonymous visitors have no access.
+A person cannot write id, user_id, created_at or updated_at; anonymous visitors have no access.
 
 ## Policies
 

@@ -1,1 +1,88 @@
-{ "name": "Calculator" }
+{
+  "name": "Trading Lab",
+  "menu": "Calculator",
+  "live": {
+    "title": "Gold price (XAU/USD)",
+    "use": "Use as entry price",
+    "waiting": "Loading…",
+    "live": "Live",
+    "delayed": "Delayed",
+    "stale": "Price is old",
+    "error": "Not received; type the price"
+  },
+  "trade": {
+    "title": "Trade",
+    "dir": "Direction",
+    "buy": "Buy",
+    "sell": "Sell",
+    "entry": "Entry price",
+    "sl": "Stop loss",
+    "spread": "Spread ($)",
+    "risk": "Risk (%)",
+    "rr": "Reward to risk",
+    "sim": "Practice mode (allows risk above 10%)",
+    "second": "Second entry",
+    "entry2": "Second entry (empty = midpoint)"
+  },
+  "account": {
+    "title": "Account",
+    "type": "Account type",
+    "std": "Standard",
+    "cent": "Cent",
+    "balance": "Balance ($)",
+    "balanceCent": "Balance (cents)",
+    "dayCap": "Daily loss cap (%)",
+    "dayUsed": "Lost today ($)",
+    "broker": "Broker settings",
+    "contract": "Contract size",
+    "leverage": "Leverage",
+    "min": "Minimum lot",
+    "max": "Maximum lot",
+    "step": "Lot step",
+    "commission": "Commission per lot ($)"
+  },
+  "result": {
+    "title": "Result",
+    "lots": "Position size (lots)",
+    "loss": "Loss at stop",
+    "profit": "Profit at target",
+    "riskPct": "Actual risk",
+    "distance": "Stop distance",
+    "margin": "Approximate margin",
+    "second": "Second entry",
+    "total": "Total risk"
+  },
+  "levels": {
+    "title": "Price levels",
+    "tp": "Target",
+    "entry": "Entry {{n}}",
+    "sl": "Stop loss"
+  },
+  "day": {
+    "title": "Today’s risk",
+    "cap": "Loss cap",
+    "used": "Used",
+    "left": "Remaining",
+    "fits": "Similar trades left"
+  },
+  "warn": {
+    "e_fill": "Enter the entry price and stop loss to see the result.",
+    "e_side": "The stop is on the wrong side. Put it below the entry for a buy and above it for a sell.",
+    "e_min": "Even the minimum lot risks more than you chose. This trade does not fit the account.",
+    "e_10": "Risking more than 10% is very dangerous.",
+    "e_10w": "At this risk a few losses in a row can wipe the account.",
+    "e_2": "Enter risk and reward for the second entry.",
+    "e_tot": "The two entries together risk more than 10%.",
+    "e_mg": "The required margin is more than the balance.",
+    "e_stop": "Today’s loss cap is reached. Do not trade today.",
+    "w_day": "This trade risks ${{a}}, more than today’s remaining ${{b}}.",
+    "w_big": "{{lots}} lots means a ${{loss}} loss ({{pct}}%), above your ${{ra}} limit.",
+    "w_tight": "The stop (${{d}}) is very close to the spread.",
+    "w_hi": "{{rp}}% risk is high; 1–2% is commonly used."
+  },
+  "widget": {
+    "text": "Work out your position size from the risk you accept.",
+    "open": "Open the calculator"
+  },
+  "disclaimer": "An educational calculation, not financial advice or a signal."
+}

@@ -1,9 +1,11 @@
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { formatDateTime } from '@/shared/format/date';
+import { formatSigned } from '@/shared/format/number';
 import { ButtonLink, EmptyState, ErrorState, Skeleton, WidgetCard } from '@/shared/ui';
 import styles from '../components/journal.module.css';
-import { useEntries } from '../components/useEntries';
+import { useAllEntries } from '../components/useAllEntries';
+import { tradeStats } from '../logic/trade';
 
 const SHOWN = 3;
 
@@ -12,7 +14,9 @@ export default function LatestEntries() {
   const { t, i18n } = useTranslation('journal');
   const common = useTranslation('common').t;
   const lang = i18n.language === 'en' ? 'en' : 'fa';
-  const { phase, entries, retry } = useEntries(SHOWN);
+  const { phase, entries: all, reload: retry } = useAllEntries();
+  const entries = all.slice(0, SHOWN);
+  const stats = tradeStats(all);
   return (
     <WidgetCard title={t('widget.title')} size="md">
       {phase === 'loading' ? (
@@ -35,6 +39,12 @@ export default function LatestEntries() {
           ))}
         </ul>
       )}
+      {stats.trades ? (
+        <p className={styles.meta}>
+          {t('stats.net')}: <bdi dir="ltr">{formatSigned(stats.net)} $</bdi> | {t('stats.trades')}:{' '}
+          {stats.trades}
+        </p>
+      ) : null}
       <div className={styles.actions}>
         <ButtonLink to="/app/journal/new" variant="secondary">
           {t('new')}

@@ -1,4 +1,6 @@
-// Ported from v0.17.4.3 js/logic/calc-core.js. Same arithmetic, types added.
+// Ported from v0.17.4.3 js/logic/calc-core.js. Same rules, computed with decimal arithmetic (rule R9).
+import Decimal from 'decimal.js';
+
 export interface TradeInput {
   dir: 'buy' | 'sell';
   entry: number;
@@ -16,27 +18,27 @@ export interface TradeInput {
 
 export function calcTrade(p: TradeInput) {
   const buy = p.dir === 'buy';
-  const fill = buy ? p.entry + p.spread : p.entry;
-  const dist = buy ? fill - p.sl : p.sl + p.spread - p.entry;
-  if (!(dist > 0)) return { error: 'e_side' as const };
-  const perLot = dist * p.contract + p.comm;
-  let lots = Math.floor(p.riskUSD / perLot / p.step + 1e-9) * p.step;
-  lots = +lots.toFixed(8);
+  const entry = new Decimal(p.entry);
+  const fill = buy ? entry.plus(p.spread) : entry;
+  const dist = buy ? fill.minus(p.sl) : new Decimal(p.sl).plus(p.spread).minus(entry);
+  if (!dist.gt(0)) return { error: 'e_side' as const };
+  const perLot = dist.times(p.contract).plus(p.comm);
+  let lots = new Decimal(p.riskUSD).div(perLot).div(p.step).floor().times(p.step);
   let blocked: 'e_min' | null = null;
-  if (lots < p.min) {
-    lots = p.min;
-    if (lots * perLot > p.riskUSD * 1.0000001) blocked = 'e_min';
+  if (lots.lt(p.min)) {
+    lots = new Decimal(p.min);
+    if (lots.times(perLot).gt(new Decimal(p.riskUSD).times('1.0000001'))) blocked = 'e_min';
   }
-  if (lots > p.max) lots = p.max;
-  const tp = buy ? fill + p.rr * dist : p.entry - p.rr * dist - p.spread;
+  if (lots.gt(p.max)) lots = new Decimal(p.max);
+  const tp = buy ? fill.plus(dist.times(p.rr)) : entry.minus(dist.times(p.rr)).minus(p.spread);
   return {
-    lots,
-    dist,
-    fill,
-    actual: lots * perLot,
-    tp,
+    lots: lots.toNumber(),
+    dist: dist.toNumber(),
+    fill: fill.toNumber(),
+    actual: lots.times(perLot).toNumber(),
+    tp: tp.toNumber(),
     blocked,
-    margin: (lots * p.contract * p.entry) / p.lev,
-    profit: lots * p.rr * dist * p.contract - lots * p.comm,
+    margin: lots.times(p.contract).times(entry).div(p.lev).toNumber(),
+    profit: lots.times(dist).times(p.rr).times(p.contract).minus(lots.times(p.comm)).toNumber(),
   };
 }
