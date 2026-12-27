@@ -16,7 +16,10 @@ export default function GreetingCard() {
   const name = profile.displayName || profile.firstName;
   return (
     <div className={styles.greeting}>
-      <WidgetCard title={phase === 'ready' && name ? t('greeting.named', { name }) : t('greeting.plain')} size="lg">
+      <WidgetCard
+        title={phase === 'ready' && name ? t('greeting.named', { name }) : t('greeting.plain')}
+        size="lg"
+      >
         <p className={styles.note}>{t('greeting.text')}</p>
       </WidgetCard>
     </div>

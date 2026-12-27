@@ -35,7 +35,8 @@ export function loadTurnstile(): Promise<TurnstileApi> {
     const script = document.createElement('script');
     script.src = TURNSTILE_SRC;
     script.async = true;
-    script.onload = () => (window.turnstile ? resolve(window.turnstile) : reject(new Error('turnstile missing')));
+    script.onload = () =>
+      window.turnstile ? resolve(window.turnstile) : reject(new Error('turnstile missing'));
     script.onerror = () => {
       loading = null;
       reject(new Error('turnstile blocked'));
@@ -46,4 +47,9 @@ export function loadTurnstile(): Promise<TurnstileApi> {
 }
 
 /** Error shaped like the server's own answer, so it is classified (and worded) as CAPTCHA_FAILED. */
-export const captchaRequiredError = () => ({ name: 'AuthApiError', code: 'captcha_failed', status: 400, message: 'captcha token missing' });
+export const captchaRequiredError = () => ({
+  name: 'AuthApiError',
+  code: 'captcha_failed',
+  status: 400,
+  message: 'captcha token missing',
+});

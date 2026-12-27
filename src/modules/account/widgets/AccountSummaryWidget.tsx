@@ -20,14 +20,20 @@ export default function AccountSummaryWidget() {
   return (
     <WidgetCard title={t('widget.title')} size="sm">
       {phase === 'failed' ? (
-        <ErrorState title={t('loadFailed')} retryLabel={t('retry')} onRetry={() => void ensureProfile(true)} />
+        <ErrorState
+          title={t('loadFailed')}
+          retryLabel={t('retry')}
+          onRetry={() => void ensureProfile(true)}
+        />
       ) : phase === 'ready' ? (
         <div className={styles.stack}>
           <div className={styles.summary}>
             <Avatar profile={profile} size={56} fallbackText={email} />
             <div className={styles.summaryText}>
               <strong className={styles.truncate}>{name || t('widget.noName')}</strong>
-              <span className={`${styles.note} ${styles.truncate}`} dir="ltr">{email}</span>
+              <span className={`${styles.note} ${styles.truncate}`} dir="ltr">
+                {email}
+              </span>
             </div>
           </div>
           <Link to="/app/account">

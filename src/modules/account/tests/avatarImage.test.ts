@@ -1,5 +1,11 @@
 import { describe, expect, test } from 'vitest';
-import { MAX_INPUT_BYTES, avatarObjectName, checkAvatarFile, sniffImageType, squareCrop } from '../lib/avatarImage';
+import {
+  MAX_INPUT_BYTES,
+  avatarObjectName,
+  checkAvatarFile,
+  sniffImageType,
+  squareCrop,
+} from '../lib/avatarImage';
 
 const bytes = (...b: number[]) => new Uint8Array([...b, ...new Array(16).fill(0)]);
 const PNG = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];

@@ -12,7 +12,8 @@ import { BUCKETS, RANGES, isEmptySummary } from '../data/analytics.schemas';
 import type { Bucket, Summary } from '../data/analytics.schemas';
 
 type TopPage = Summary['top_pages'][number];
-const label = (iso: string, bucket: Bucket): string => (bucket === 'month' ? iso.slice(0, 7) : iso.slice(5, 10));
+const label = (iso: string, bucket: Bucket): string =>
+  bucket === 'month' ? iso.slice(0, 7) : iso.slice(5, 10);
 
 /** /admin/analytics: real, privacy-safe site statistics. No IP address, no email, no per-person trail: only counts. */
 export default function AnalyticsPage() {
@@ -60,7 +61,11 @@ export default function AnalyticsPage() {
     <PageLayout
       title={t('title')}
       width="full"
-      actions={<Button variant="secondary" onClick={() => void load()}>{t('refresh')}</Button>}
+      actions={
+        <Button variant="secondary" onClick={() => void load()}>
+          {t('refresh')}
+        </Button>
+      }
     >
       <div className={styles.stack}>
         <div className={styles.filters}>
@@ -85,14 +90,18 @@ export default function AnalyticsPage() {
             onRetry={() => void load()}
           />
         ) : loading && !data ? (
-          <div aria-busy="true"><Skeleton height="120px" /></div>
+          <div aria-busy="true">
+            <Skeleton height="120px" />
+          </div>
         ) : data && isEmptySummary(data) ? (
           <>
             <EmptyState title={t('emptyTitle')} description={t('emptyText')} />
             <ul className={styles.cards}>
               <li className={styles.card}>
                 <span className={styles.hint}>{t('cards.registeredUsers')}</span>
-                <span className={styles.value} dir="ltr">{data.totals.registered_users}</span>
+                <span className={styles.value} dir="ltr">
+                  {data.totals.registered_users}
+                </span>
               </li>
             </ul>
           </>
@@ -102,7 +111,9 @@ export default function AnalyticsPage() {
               {cards.map(([key, name]) => (
                 <li key={key} className={styles.card}>
                   <span className={styles.hint}>{t(`cards.${name}`)}</span>
-                  <span className={styles.value} dir="ltr">{data.totals[key]}</span>
+                  <span className={styles.value} dir="ltr">
+                    {data.totals[key]}
+                  </span>
                   <span className={styles.hint}>{t(`cardHints.${name}`)}</span>
                 </li>
               ))}

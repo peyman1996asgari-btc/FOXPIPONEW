@@ -19,9 +19,11 @@ export function Slot({ id }: { id: SlotId }) {
       {entries.map(({ moduleId, entry }) => {
         const Entry = lazyOf(entry.load);
         return (
-          <Suspense key={moduleId} fallback={null}>
-            <Entry />
-          </Suspense>
+          <span key={moduleId} data-compact={entry.compact ?? 'bar'} style={{ display: 'contents' }}>
+            <Suspense fallback={null}>
+              <Entry />
+            </Suspense>
+          </span>
         );
       })}
     </>

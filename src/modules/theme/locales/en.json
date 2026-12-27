@@ -1,1 +1,7 @@
-{ "name": "Theme", "toLight": "Switch to light theme", "toDark": "Switch to dark theme" }
+{
+  "name": "Theme",
+  "motionOn": "Turn animations on",
+  "motionOff": "Turn animations off",
+  "toLight": "Switch to light theme",
+  "toDark": "Switch to dark theme"
+}

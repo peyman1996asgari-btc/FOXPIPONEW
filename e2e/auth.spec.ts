@@ -5,6 +5,7 @@ import { mockSupabase, recoveryFragment } from './support/mockSupabase';
 
 // Texts come from the real translation files, so a wording change never breaks these tests.
 const read = (file: string) => JSON.parse(readFileSync(file, 'utf8'));
+const shell = JSON.parse(readFileSync('src/shells/locales/fa.json', 'utf8')) as { app: { more: string } };
 const auth = read('src/modules/auth/locales/fa.json');
 const common = read('src/core/i18n/locales/fa.json');
 
@@ -103,6 +104,10 @@ test.describe('sign in, sign out and the guards', () => {
 
     await page.reload();
     await expect(page).toHaveURL(/\/app$/);
+    // On phones sign-out sits in the menu behind "More".
+    if ((page.viewportSize()?.width ?? 1024) < 768) {
+      await page.getByRole('button', { name: shell.app.more }).click();
+    }
     await expect(page.getByRole('button', { name: auth.signOut }).first()).toBeVisible();
 
     await page.getByRole('button', { name: auth.signOut }).first().click();

@@ -19,7 +19,8 @@ function fake(result: { data?: unknown; error?: unknown }, calls: Array<[string,
       calls.push([m, args]);
       return builder;
     };
-  builder.then = (res: (v: unknown) => unknown) => res({ data: result.data ?? null, error: result.error ?? null });
+  builder.then = (res: (v: unknown) => unknown) =>
+    res({ data: result.data ?? null, error: result.error ?? null });
   const client = {
     from: (t: string) => {
       calls.push(['from', [t]]);
@@ -37,7 +38,10 @@ function fake(result: { data?: unknown; error?: unknown }, calls: Array<[string,
 test('an alert with a dedupe key is an upsert that ignores duplicates; without one it is a plain insert', async () => {
   let calls = fake({});
   await insertAlert({ moduleId: 'journal', severity: 'info', messageKey: 'a:b', params: {}, dedupeKey: 'k' });
-  expect(calls.find(([m]) => m === 'upsert')?.[1][1]).toEqual({ onConflict: 'user_id,dedupe_key', ignoreDuplicates: true });
+  expect(calls.find(([m]) => m === 'upsert')?.[1][1]).toEqual({
+    onConflict: 'user_id,dedupe_key',
+    ignoreDuplicates: true,
+  });
   calls = fake({});
   await insertAlert({ moduleId: 'journal', severity: 'info', messageKey: 'a:b', params: {} });
   expect(calls.some(([m]) => m === 'insert')).toBe(true);
@@ -62,6 +66,8 @@ test('preferences are read tolerant and saved through the set_preference functio
   expect(await loadAlertPrefs('u')).toEqual({ sound: 'off', badge: true });
   const calls = fake({});
   await saveAlertPrefs({ sound: 'all', badge: true });
-  expect(calls).toContainEqual(['rpc', ['set_preference', { pref_key: 'alerts', pref_value: { sound: 'all', badge: true } }]]);
+  expect(calls).toContainEqual([
+    'rpc',
+    ['set_preference', { pref_key: 'alerts', pref_value: { sound: 'all', badge: true } }],
+  ]);
 });
-

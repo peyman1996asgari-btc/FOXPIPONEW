@@ -28,9 +28,13 @@ export function EmailSection() {
     <WidgetCard title={t('email.title')} size="lg">
       {failed ? (
         <div className={styles.form}>
-          <p className={styles.error} role="alert">{t('email.failed')}</p>
+          <p className={styles.error} role="alert">
+            {t('email.failed')}
+          </p>
           <div className={styles.actions}>
-            <Button variant="secondary" onClick={() => void load()}>{t('retry')}</Button>
+            <Button variant="secondary" onClick={() => void load()}>
+              {t('retry')}
+            </Button>
           </div>
         </div>
       ) : info === null ? (
@@ -45,7 +49,9 @@ export function EmailSection() {
           </div>
           {info.providers.length > 0 ? (
             <p className={styles.note}>
-              {t('email.providers', { list: info.providers.map((p) => t(`email.provider.${p}`, { defaultValue: p })).join('، ') })}
+              {t('email.providers', {
+                list: info.providers.map((p) => t(`email.provider.${p}`, { defaultValue: p })).join('، '),
+              })}
             </p>
           ) : null}
           <p className={styles.note}>{t('email.changeNote')}</p>

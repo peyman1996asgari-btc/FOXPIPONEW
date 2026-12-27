@@ -15,7 +15,14 @@ afterEach(() => {
 describe('bot check is off without a site key', () => {
   test('the field renders nothing', () => {
     vi.stubEnv('VITE_TURNSTILE_SITE_KEY', '');
-    const state = { enabled: false, token: null, setToken: () => undefined, resetKey: 0, reset: () => undefined, run: async <T,>(a: (t?: string) => Promise<T>) => a() };
+    const state = {
+      enabled: false,
+      token: null,
+      setToken: () => undefined,
+      resetKey: 0,
+      reset: () => undefined,
+      run: async <T,>(a: (t?: string) => Promise<T>) => a(),
+    };
     expect(renderToString(<CaptchaField captcha={state} />)).toBe('');
   });
 });
@@ -45,6 +52,8 @@ describe('the token reaches Supabase, and only when there is one', () => {
 describe('failure paths', () => {
   test('a missing token and a server refusal both read as CAPTCHA_FAILED', () => {
     expect(classifyAuthError(captchaRequiredError()).reason).toBe('CAPTCHA_FAILED');
-    expect(classifyAuthError({ name: 'AuthApiError', code: 'captcha_failed', status: 400 }).reason).toBe('CAPTCHA_FAILED');
+    expect(classifyAuthError({ name: 'AuthApiError', code: 'captcha_failed', status: 400 }).reason).toBe(
+      'CAPTCHA_FAILED',
+    );
   });
 });

@@ -34,7 +34,20 @@
     root.dir = locale === 'fa' ? 'rtl' : 'ltr';
 
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'light' ? '#f4f7fc' : '#0a0e1a');
+    if (meta) meta.setAttribute('content', theme === 'light' ? '#aeb5da' : '#090b1c');
+
+    // Decorative motion: the saved choice, otherwise the operating system's "reduce motion" setting.
+    var motion = read('motion.foxpipo');
+    if (motion !== 'on' && motion !== 'off') {
+      var reduce = false;
+      try {
+        reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      } catch {
+        reduce = false;
+      }
+      motion = reduce ? 'off' : 'on';
+    }
+    root.setAttribute('data-motion', motion);
   } catch {
     // Never block the page: the HTML already carries the dark, Persian, right-to-left defaults.
   }

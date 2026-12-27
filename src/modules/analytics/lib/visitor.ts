@@ -3,7 +3,9 @@
 const KEY = 'visitor.foxpipo';
 let memory: string | null = null;
 
-export function trackingAllowed(nav: Pick<Navigator, 'doNotTrack'> & { globalPrivacyControl?: boolean } = navigator): boolean {
+export function trackingAllowed(
+  nav: Pick<Navigator, 'doNotTrack'> & { globalPrivacyControl?: boolean } = navigator,
+): boolean {
   return nav.doNotTrack !== '1' && nav.globalPrivacyControl !== true;
 }
 

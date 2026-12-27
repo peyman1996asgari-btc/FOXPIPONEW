@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { BrandLogo } from '@/shared/ui';
+import { APP_RELEASE } from '@/shared/version';
 import styles from './PublicFooter.module.css';
 
 const PRODUCT_LINKS = ['principles', 'features', 'how'] as const;
@@ -50,7 +51,9 @@ export function PublicFooter() {
         </div>
 
         <p className={styles.notice}>{t('public.footer.notice')}</p>
-        <p className={styles.rights}>{t('public.footer.rights', { year: new Date().getFullYear() })}</p>
+        <p className={styles.rights}>
+          {t('public.footer.rights', { year: new Date().getFullYear() })} <bdi dir="ltr">v{APP_RELEASE}</bdi>
+        </p>
       </div>
     </footer>
   );

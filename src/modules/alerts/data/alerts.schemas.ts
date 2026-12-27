@@ -51,14 +51,29 @@ export const parseAlertPrefs = (preferences: unknown): AlertPrefs => {
 
 /** What a module may ask for with the `alert.requested` event, checked on the way in (the database checks again). */
 const RESERVED_PARAMS = new Set([
-  'ns', 'lng', 'lngs', 'context', 'defaultValue', 'replace', 'returnObjects', 'joinArrays',
-  'postProcess', 'interpolation', 'keySeparator', 'nsSeparator', 'fallbackLng', 'ordinal',
+  'ns',
+  'lng',
+  'lngs',
+  'context',
+  'defaultValue',
+  'replace',
+  'returnObjects',
+  'joinArrays',
+  'postProcess',
+  'interpolation',
+  'keySeparator',
+  'nsSeparator',
+  'fallbackLng',
+  'ordinal',
 ]);
 export const alertRequestSchema = z.object({
   messageKey: z.string().regex(/^[a-z0-9_.:-]{3,100}$/),
   params: z
     .record(
-      z.string().regex(/^[A-Za-z][A-Za-z0-9]{0,29}$/).refine((k) => !RESERVED_PARAMS.has(k)),
+      z
+        .string()
+        .regex(/^[A-Za-z][A-Za-z0-9]{0,29}$/)
+        .refine((k) => !RESERVED_PARAMS.has(k)),
       z.union([z.string().max(100), z.number().finite()]),
     )
     .refine((p) => Object.keys(p).length <= 10)

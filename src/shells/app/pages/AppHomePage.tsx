@@ -1,8 +1,8 @@
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { Slot, WidgetEntry, useHomeWidgets, useMenu } from '@/core/modules';
-import { Icon } from '@/shared/icons';
 import { PageLayout, ResponsiveGrid } from '@/shared/layout';
+import { IconTile } from '@/shared/ui';
 import styles from './AppHomePage.module.css';
 
 /** Dashboard: the module banner slot, a launcher for every open section and the modules' own widgets. Nothing is invented. */
@@ -24,11 +24,9 @@ export function AppHomePage() {
           ) : (
             <ul className={styles.tiles}>
               {menu.map((e) => (
-                <li key={e.id} className={styles.tile} data-module={e.id}>
+                <li key={e.id} className={styles.tile} data-reveal="" data-module={e.id}>
                   <Link to={e.to} className={styles.link}>
-                    <span className={styles.icon}>
-                      <Icon name={e.icon} size={26} />
-                    </span>
+                    <IconTile name={e.icon} size="lg" />
                     <span>{t(e.labelKey)}</span>
                     {e.badge ? <small className={styles.badge}>{common(`status.${e.badge}`)}</small> : null}
                   </Link>

@@ -77,7 +77,12 @@ export function ModuleEditDialog({ moduleId, moduleName, row, onClose, onApply }
   };
 
   return (
-    <Dialog open onClose={onClose} title={t('edit.title', { module: moduleName })} closeLabel={common('actions.close')}>
+    <Dialog
+      open
+      onClose={onClose}
+      title={t('edit.title', { module: moduleName })}
+      closeLabel={common('actions.close')}
+    >
       {step === 'confirm' ? (
         <div className={styles.form}>
           <p className={styles.warn} role="alert">
@@ -123,7 +128,9 @@ export function ModuleEditDialog({ moduleId, moduleName, row, onClose, onApply }
               aria-invalid={invalid.includes('messageFa') || undefined}
               onChange={(e) => setFa(e.target.value)}
             />
-            <span className={styles.count} dir="ltr">{fa.length}/{MESSAGE_MAX}</span>
+            <span className={styles.count} dir="ltr">
+              {fa.length}/{MESSAGE_MAX}
+            </span>
           </label>
           <label className={styles.label}>
             {t('edit.messageEn')}
@@ -135,7 +142,9 @@ export function ModuleEditDialog({ moduleId, moduleName, row, onClose, onApply }
               aria-invalid={invalid.includes('messageEn') || undefined}
               onChange={(e) => setEn(e.target.value)}
             />
-            <span className={styles.count} dir="ltr">{en.length}/{MESSAGE_MAX}</span>
+            <span className={styles.count} dir="ltr">
+              {en.length}/{MESSAGE_MAX}
+            </span>
           </label>
           <TextField
             label={t('edit.eta')}

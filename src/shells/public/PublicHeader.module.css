@@ -2,8 +2,9 @@
   position: sticky;
   inset-block-start: 0;
   z-index: var(--z-header);
-  background: var(--color-bg-surface);
-  border-block-end: var(--border-width) solid var(--color-border-subtle);
+  background: var(--color-glass);
+  border-block-end: var(--border-width) solid var(--color-card-line);
+  backdrop-filter: blur(14px);
 }
 
 .skip {

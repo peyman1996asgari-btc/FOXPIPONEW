@@ -32,7 +32,18 @@ export function PresetArt({ preset }: { preset: Preset }) {
       ) : null}
       {preset.shape === 'dots' ? (
         <>
-          {[16, 32, 48].flatMap((x) => [16, 32, 48].map((y) => <circle key={`${x}-${y}`} cx={x} cy={y} r={x === 32 && y === 32 ? 7 : 4} fill={fg} opacity={x === 32 && y === 32 ? 1 : 0.55} />))}
+          {[16, 32, 48].flatMap((x) =>
+            [16, 32, 48].map((y) => (
+              <circle
+                key={`${x}-${y}`}
+                cx={x}
+                cy={y}
+                r={x === 32 && y === 32 ? 7 : 4}
+                fill={fg}
+                opacity={x === 32 && y === 32 ? 1 : 0.55}
+              />
+            )),
+          )}
         </>
       ) : null}
       {preset.shape === 'wave' ? (
@@ -100,7 +111,13 @@ export function Avatar({ profile, size = 40, fallbackText }: AvatarProps) {
   const style = { inlineSize: size, blockSize: size } as CSSProperties;
   return (
     <span className={styles.avatar} style={style} aria-hidden="true">
-      {url ? <img src={url} alt="" className={styles.photo} /> : preset ? <PresetArt preset={preset} /> : <span className={styles.letter}>{letter}</span>}
+      {url ? (
+        <img src={url} alt="" className={styles.photo} />
+      ) : preset ? (
+        <PresetArt preset={preset} />
+      ) : (
+        <span className={styles.letter}>{letter}</span>
+      )}
     </span>
   );
 }

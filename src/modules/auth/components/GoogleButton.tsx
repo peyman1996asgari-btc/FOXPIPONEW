@@ -36,7 +36,12 @@ export function GoogleButton() {
     };
   }, []);
 
-  if (!enabled) return error ? <p className={styles.formError} role="alert">{error}</p> : null;
+  if (!enabled)
+    return error ? (
+      <p className={styles.formError} role="alert">
+        {error}
+      </p>
+    ) : null;
   return (
     <div className={styles.oauth}>
       {error ? (

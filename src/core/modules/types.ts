@@ -38,6 +38,8 @@ export interface HomeWidget {
 export interface SlotEntry {
   order: number;
   load: Loader;
+  /** Where the entry goes on phones: kept in the bar (default) or moved into the shell's menu. */
+  compact?: 'bar' | 'menu';
 }
 
 export interface ModuleManifest {

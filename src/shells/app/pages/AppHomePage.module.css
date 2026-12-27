@@ -23,35 +23,8 @@
   list-style: none;
 }
 
-/* Each section keeps one hue everywhere, as the coloured cubes did. */
 .tile {
-  --hue: var(--color-mod-other);
-
   display: flex;
-}
-
-.tile[data-module='calculator'] {
-  --hue: var(--color-mod-lab);
-}
-
-.tile[data-module='journal'] {
-  --hue: var(--color-mod-journal);
-}
-
-.tile[data-module='paper-trading'] {
-  --hue: var(--color-mod-paper);
-}
-
-.tile[data-module='sessions'] {
-  --hue: var(--color-mod-sessions);
-}
-
-.tile[data-module='prices'] {
-  --hue: var(--color-mod-prices);
-}
-
-.tile[data-module='articles'] {
-  --hue: var(--color-mod-articles);
 }
 
 .link {
@@ -61,24 +34,14 @@
   align-items: center;
   gap: var(--space-2);
   padding: var(--space-4) var(--space-2);
-  border: var(--border-width) solid var(--color-border-subtle);
-  border-block-end: 3px solid var(--hue);
-  border-radius: var(--radius-md);
-  background: var(--color-bg-surface);
+  border: var(--border-width) solid var(--color-card-line);
+  border-radius: var(--radius-lg);
+  background: var(--color-card);
+  box-shadow: var(--shadow-card);
   color: var(--color-text-primary);
   font-weight: 700;
   text-align: center;
   text-decoration: none;
-}
-
-.icon {
-  display: grid;
-  place-items: center;
-  inline-size: 48px;
-  block-size: 48px;
-  border-radius: var(--radius-md);
-  background: color-mix(in srgb, var(--hue) 18%, transparent);
-  color: var(--hue);
 }
 
 .badge {
@@ -94,6 +57,7 @@
 @media (hover: hover) and (pointer: fine) {
   .link:hover {
     background: var(--color-bg-elevated);
+    translate: 0 -3px;
   }
 }
 

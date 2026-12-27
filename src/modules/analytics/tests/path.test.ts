@@ -29,7 +29,10 @@ describe('visitor id and consent signals', () => {
   test('a stored id is reused; a broken one is replaced', () => {
     resetVisitorForTests();
     const store: Record<string, string> = {};
-    const storage = { getItem: (k: string) => store[k] ?? null, setItem: (k: string, v: string) => void (store[k] = v) };
+    const storage = {
+      getItem: (k: string) => store[k] ?? null,
+      setItem: (k: string, v: string) => void (store[k] = v),
+    };
     const a = visitorId(storage);
     expect(a).toMatch(/^[0-9a-f-]{36}$/);
     expect(visitorId(storage)).toBe(a);
@@ -40,7 +43,14 @@ describe('visitor id and consent signals', () => {
   });
   test('storage that throws still gives an id', () => {
     resetVisitorForTests();
-    const bad = { getItem: () => { throw new Error('x'); }, setItem: () => { throw new Error('x'); } };
+    const bad = {
+      getItem: () => {
+        throw new Error('x');
+      },
+      setItem: () => {
+        throw new Error('x');
+      },
+    };
     expect(visitorId(bad)).toMatch(/^[0-9a-f-]{36}$/);
   });
   test('Do Not Track and Global Privacy Control switch counting off', () => {

@@ -1,6 +1,17 @@
 # Changelog
 
+## 0.18.0.1
+
+- Theme release, no database change and no new dependency. Brand Book v3; rules for module authors in `docs/THEME.md`.
+  - New palette for dark and light (light is enabled again and is not white), moving backdrop, one border and a soft shadow per card, gradient primary buttons and selected segments, gradient icon tiles.
+  - Reveal on scroll; a switch turns decorative motion off (default follows the system "reduce motion" setting). The header logomotion is unchanged.
+  - Phones: floating bottom dock, always with "More"; language, theme, motion and sign-out moved from the top bar into that menu.
+  - Password eye and other field controls sit beside the field, not on top of it.
+  - Core: optional `compact: 'menu'` on a slot entry (backward compatible). New shared: `IconTile`, `motion/reveal.ts`, `styles/theme.css`, `version.ts`.
+  - Modules: `theme` 0.2.0, `auth` 0.2.1, `locale` 0.1.1.
+
 ## 0.18.0
+
 - M8: the tools of 0.17.4.3 rebuilt as modules, a new dashboard and public page.
   - New modules: `banners` (hero carousel), `prices` (XAU, BTC, ETH, EUR), `articles` (with admin editor).
   - Built out: `calculator` (trade lab: second entry, ladder, daily cap, live gold), `sessions` (24-hour timeline, New York warning, alerts, personal rule, education), `paper-trading` (several positions, stop and target while open, history).

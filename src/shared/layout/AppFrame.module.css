@@ -2,7 +2,6 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   min-block-size: 100dvh;
-  background: var(--color-bg-canvas);
 }
 
 .skip {
@@ -76,8 +75,9 @@
   gap: var(--space-3);
   block-size: var(--topbar-height-compact);
   padding-inline: var(--space-4);
-  background: var(--color-bg-surface);
-  border-block-end: var(--border-width) solid var(--color-border-subtle);
+  background: var(--color-glass);
+  border-block-end: var(--border-width) solid var(--color-card-line);
+  backdrop-filter: blur(14px);
 }
 
 .topbarStart {
@@ -110,7 +110,7 @@
 }
 
 .withBottomNav {
-  padding-block-end: calc(var(--bottom-nav-height) + var(--space-5) + env(safe-area-inset-bottom));
+  padding-block-end: calc(var(--bottom-nav-height) + var(--space-6) + env(safe-area-inset-bottom));
 }
 
 .inner {
@@ -134,13 +134,19 @@
 @media (hover: hover) and (pointer: fine) {
   .link:hover {
     background: var(--color-bg-elevated);
+    translate: 0 -1px;
     color: var(--color-text-primary);
   }
 }
 
 .active {
-  background: var(--color-bg-elevated);
+  background: linear-gradient(
+    100deg,
+    color-mix(in srgb, var(--color-grad-1) 30%, transparent),
+    color-mix(in srgb, var(--color-grad-2) 12%, transparent)
+  );
   color: var(--color-text-primary);
+  font-weight: 700;
 }
 
 .sidebarLabel {
@@ -156,18 +162,22 @@
   justify-content: flex-start;
 }
 
+/* Phones: a floating dock within thumb reach. */
 .bottomNav {
   position: fixed;
-  inset-inline: 0;
-  inset-block-end: 0;
+  inset-inline: var(--space-2);
+  inset-block-end: calc(var(--space-2) + env(safe-area-inset-bottom));
   z-index: var(--z-header);
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: 1fr;
-  block-size: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom));
-  padding-block-end: env(safe-area-inset-bottom);
-  background: var(--color-bg-surface);
-  border-block-start: var(--border-width) solid var(--color-border-subtle);
+  grid-auto-columns: minmax(0, 1fr);
+  block-size: var(--bottom-nav-height);
+  padding-inline: var(--space-1);
+  border: var(--border-width) solid var(--color-card-line);
+  border-radius: var(--radius-lg);
+  background: var(--color-glass);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(16px);
 }
 
 .bottomItem {
@@ -176,8 +186,8 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--space-1);
-  min-inline-size: var(--touch-target);
+  gap: 2px;
+  min-inline-size: 0;
   padding: 0;
   border: 0;
   background: none;
@@ -187,12 +197,49 @@
   cursor: pointer;
 }
 
+.bottomItem > span:not([aria-hidden]) {
+  max-inline-size: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .bottomItem[aria-current='page'] {
-  color: var(--color-action-text);
+  color: var(--color-text-primary);
+  font-weight: 700;
+}
+
+.bottomItem[aria-current='page'] > span[aria-hidden] {
+  translate: 0 -3px;
+  scale: 1.12;
 }
 
 .menuButton {
   display: flex;
+}
+
+.sheetTools {
+  display: none;
+}
+
+/* Phones: the bar keeps the brand, the bell and the avatar; the other controls move into the menu. */
+@media (width < 768px) {
+  .topbarEnd [data-compact='menu'] > * {
+    display: none;
+  }
+
+  .sheetTools {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-2);
+    margin-block-end: var(--space-4);
+    padding-block-end: var(--space-3);
+    border-block-end: var(--border-width) solid var(--color-card-line);
+  }
+
+  .sheetTools [data-compact='bar'] > * {
+    display: none;
+  }
 }
 
 @media (width >= 768px) {
@@ -208,8 +255,10 @@
     display: flex;
     flex-direction: column;
     block-size: 100dvh;
-    background: var(--color-bg-surface);
-    border-inline-end: var(--border-width) solid var(--color-border-subtle);
+    overflow-y: auto;
+    background: var(--color-glass);
+    border-inline-end: var(--border-width) solid var(--color-card-line);
+    backdrop-filter: blur(14px);
   }
 
   .topbar {

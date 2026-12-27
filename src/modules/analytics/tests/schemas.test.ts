@@ -6,7 +6,15 @@ const base = {
   range_days: 30,
   bucket: 'day',
   since: '2026-11-22T00:00:00Z',
-  totals: { page_views: 0, unique_visitors: 0, registered_users: 3, new_signups: 0, confirmed_signups: 0, active_users: 0, sign_ins: 0 },
+  totals: {
+    page_views: 0,
+    unique_visitors: 0,
+    registered_users: 3,
+    new_signups: 0,
+    confirmed_signups: 0,
+    active_users: 0,
+    sign_ins: 0,
+  },
   top_pages: [],
   series: [],
 };
@@ -19,5 +27,7 @@ test('the server answer is parsed; missing counters become zero', () => {
 
 test('a period with nothing counted is an empty state, even with registered users', () => {
   expect(isEmptySummary(summarySchema.parse(base))).toBe(true);
-  expect(isEmptySummary(summarySchema.parse({ ...base, totals: { ...base.totals, page_views: 1 } }))).toBe(false);
+  expect(isEmptySummary(summarySchema.parse({ ...base, totals: { ...base.totals, page_views: 1 } }))).toBe(
+    false,
+  );
 });

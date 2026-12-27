@@ -1,5 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { startReveal } from '@/shared/motion/reveal';
 import '@fontsource/vazirmatn/400.css';
 import '@fontsource/vazirmatn/500.css';
 import '@fontsource/vazirmatn/700.css';
@@ -11,6 +12,7 @@ import '@/shared/styles/themes/dark.css';
 import '@/shared/styles/themes/light.css';
 import '@/shared/styles/typography.css';
 import '@/shared/styles/base.css';
+import '@/shared/styles/theme.css';
 import { createI18n } from '@/core/i18n/init';
 import { App } from './App';
 import { AppProviders } from './providers';
@@ -22,6 +24,8 @@ import { appResources } from './resources';
 initTheme();
 const i18n = createI18n(readStoredLocale(), appResources);
 bindLocale(i18n);
+
+startReveal();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

@@ -59,9 +59,16 @@ export const resendSignupEmail = (email: string, redirectTo: string, captchaToke
     if (error) throw error;
   });
 
-export const requestPasswordReset = (email: string, redirectTo: string, captchaToken?: string): Promise<void> =>
+export const requestPasswordReset = (
+  email: string,
+  redirectTo: string,
+  captchaToken?: string,
+): Promise<void> =>
   guard(async () => {
-    const { error } = await client().auth.resetPasswordForEmail(email, { redirectTo, ...withCaptcha(captchaToken) });
+    const { error } = await client().auth.resetPasswordForEmail(email, {
+      redirectTo,
+      ...withCaptcha(captchaToken),
+    });
     if (error) throw error;
   });
 

@@ -11,7 +11,9 @@ export default defineModule({
   minRole: 'user',
   routes: [{ path: '', shell: 'app', load: () => import('./pages/AccountPage') }],
   menu: { labelKey: 'account:menu', icon: 'user', order: 90, shell: 'app' },
-  widgets: [{ id: 'account.summary', size: 'sm', order: 10, load: () => import('./widgets/AccountSummaryWidget') }],
+  widgets: [
+    { id: 'account.summary', size: 'sm', order: 10, load: () => import('./widgets/AccountSummaryWidget') },
+  ],
   slots: {
     'topbar.end': { order: 40, load: () => import('./components/TopbarAvatar') },
     'home.top': { order: 10, load: () => import('./components/GreetingCard') },

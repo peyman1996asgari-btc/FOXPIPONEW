@@ -1,9 +1,8 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { Link, NavLink } from 'react-router';
-import { Icon } from '@/shared/icons';
 import type { IconName } from '@/shared/icons';
-import { BrandLogo, BrandMark, IconButton, Sheet, cx } from '@/shared/ui';
+import { BrandLogo, BrandMark, IconButton, IconTile, Sheet, cx } from '@/shared/ui';
 import styles from './AppFrame.module.css';
 
 export interface NavItem {
@@ -69,7 +68,8 @@ export function AppFrame({ variant, title, homeTo, nav, topbarEnd, labels, child
   const [collapsed, setCollapsed] = useState<boolean>(() => variant === 'app' && readCollapsed());
   const [sheetOpen, setSheetOpen] = useState(false);
   const isApp = variant === 'app';
-  const hasMore = isApp && nav.length > BOTTOM_NAV_MAX;
+  // On phones the app always has "More": it also holds the controls that do not fit in the top bar.
+  const hasMore = isApp;
   const bottomItems = hasMore ? nav.slice(0, BOTTOM_NAV_MAX) : nav;
   const closeSheet = () => setSheetOpen(false);
 
@@ -97,7 +97,7 @@ export function AppFrame({ variant, title, homeTo, nav, topbarEnd, labels, child
         <nav className={styles.sidebarNav} aria-label={labels.primaryNav}>
           {nav.map((item) => (
             <NavLink key={item.id} to={item.to} end={item.end} className={linkClass} title={item.label}>
-              <Icon name={item.icon} />
+              <IconTile name={item.icon} size="sm" />
               <span className={styles.sidebarLabel}>{item.label}</span>
               {item.badge ? <span className={styles.badge}>{item.badge}</span> : null}
             </NavLink>
@@ -141,14 +141,14 @@ export function AppFrame({ variant, title, homeTo, nav, topbarEnd, labels, child
         <nav className={styles.bottomNav} aria-label={labels.primaryNav}>
           {bottomItems.map((item) => (
             <NavLink key={item.id} to={item.to} end={item.end} className={styles.bottomItem}>
-              <Icon name={item.icon} />
+              <IconTile name={item.icon} size="sm" />
               <span>{item.label}</span>
               {item.badge ? <span className={styles.dot} title={item.badge} /> : null}
             </NavLink>
           ))}
           {hasMore ? (
             <button type="button" className={styles.bottomItem} onClick={() => setSheetOpen(true)}>
-              <Icon name="more" />
+              <IconTile name="modules" size="sm" />
               <span>{labels.more}</span>
             </button>
           ) : null}
@@ -156,10 +156,11 @@ export function AppFrame({ variant, title, homeTo, nav, topbarEnd, labels, child
       ) : null}
 
       <Sheet open={sheetOpen} onClose={closeSheet} title={labels.menu} closeLabel={labels.closeMenu}>
+        {sheetOpen ? <div className={styles.sheetTools}>{topbarEnd}</div> : null}
         <nav className={styles.sheetNav} aria-label={labels.primaryNav}>
           {nav.map((item) => (
             <NavLink key={item.id} to={item.to} end={item.end} className={linkClass} onClick={closeSheet}>
-              <Icon name={item.icon} />
+              <IconTile name={item.icon} size="sm" />
               <span>{item.label}</span>
               {item.badge ? <span className={styles.badge}>{item.badge}</span> : null}
             </NavLink>

@@ -10,7 +10,7 @@ export interface TextFieldProps extends Omit<InputHTMLAttributes<HTMLInputElemen
   error?: string;
   /** Short help under the field. */
   hint?: string;
-  /** Small control inside the field, at its end (for example the show-password button). */
+  /** Small control beside the field, at its end (for example the show-password button). */
   endAdornment?: ReactNode;
 }
 
@@ -28,7 +28,7 @@ export function TextField({ label, error, hint, endAdornment, className, ...rest
         <input
           {...rest}
           id={id}
-          className={cx(styles.input, endAdornment ? styles.withAdornment : false)}
+          className={styles.input}
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy}
         />

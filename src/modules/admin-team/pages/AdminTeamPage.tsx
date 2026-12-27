@@ -79,7 +79,9 @@ export default function AdminTeamPage() {
                   {m.restricted ? t('restricted') : t('active')}
                 </Badge>
               </div>
-              <p className={styles.meta} dir="ltr">{m.email_hint ?? ''}</p>
+              <p className={styles.meta} dir="ltr">
+                {m.email_hint ?? ''}
+              </p>
               {m.restricted ? (
                 <p className={styles.meta}>
                   {m.restricted_at ? `${t('since')}: ${formatDateTime(m.restricted_at, lang) ?? ''}` : ''}
@@ -121,7 +123,11 @@ export default function AdminTeamPage() {
               />
             )}
             <div className={styles.actions}>
-              <Button variant={target.restricted ? 'primary' : 'destructive'} loading={busy} onClick={() => void confirm()}>
+              <Button
+                variant={target.restricted ? 'primary' : 'destructive'}
+                loading={busy}
+                onClick={() => void confirm()}
+              >
                 {target.restricted ? t('lift') : t('restrict')}
               </Button>
               <Button variant="ghost" disabled={busy} onClick={() => setTarget(null)}>

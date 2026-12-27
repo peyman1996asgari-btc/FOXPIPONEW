@@ -27,4 +27,7 @@ export type Bucket = (typeof BUCKETS)[number];
 
 /** True when nothing at all happened in the range (so the page shows an empty state instead of rows of zeros). */
 export const isEmptySummary = (s: Summary): boolean =>
-  s.totals.page_views === 0 && s.totals.new_signups === 0 && s.totals.sign_ins === 0 && s.totals.active_users === 0;
+  s.totals.page_views === 0 &&
+  s.totals.new_signups === 0 &&
+  s.totals.sign_ins === 0 &&
+  s.totals.active_users === 0;

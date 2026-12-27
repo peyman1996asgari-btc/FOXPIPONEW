@@ -14,7 +14,10 @@ const repo = vi.hoisted(() => ({
 }));
 vi.mock('../data/alerts.repository', () => repo);
 const chime = vi.hoisted(() => vi.fn());
-vi.mock('../lib/sound', async (orig) => ({ ...(await orig<typeof import('../lib/sound')>()), playChime: chime }));
+vi.mock('../lib/sound', async (orig) => ({
+  ...(await orig<typeof import('../lib/sound')>()),
+  playChime: chime,
+}));
 
 import { getAlertsState, markItemsRead, refreshAlerts, resetAlerts, savePrefs } from '../alerts.store';
 import { startAlerts } from '../alerts.activate';
@@ -104,7 +107,12 @@ test('alert.requested is validated, written once, and dropped when signed out', 
   const stop = startAlerts();
   bus.emit('alert.requested', { messageKey: 'Bad Key', severity: 'info', sourceModule: 'journal' });
   expect(repo.insertAlert).not.toHaveBeenCalled();
-  bus.emit('alert.requested', { messageKey: 'journal:due', severity: 'info', sourceModule: 'journal', dedupeKey: 'd:1' });
+  bus.emit('alert.requested', {
+    messageKey: 'journal:due',
+    severity: 'info',
+    sourceModule: 'journal',
+    dedupeKey: 'd:1',
+  });
   expect(repo.insertAlert).toHaveBeenCalledWith({
     moduleId: 'journal',
     severity: 'info',

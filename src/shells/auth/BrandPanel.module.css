@@ -2,9 +2,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background:
-    radial-gradient(60% 50% at 70% 20%, var(--ambient-blue), transparent 70%),
-    radial-gradient(50% 50% at 20% 90%, var(--ambient-teal), transparent 70%);
+  background: radial-gradient(45% 40% at 50% 60%, var(--ambient-violet), transparent 70%);
 }
 
 .title {
@@ -12,10 +10,89 @@
 }
 
 .text {
+  max-inline-size: 44ch;
   color: var(--color-text-secondary);
 }
 
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: min(100%, 360px);
+  aspect-ratio: 1;
+}
+
 .fox {
-  inline-size: min(100%, 280px);
+  inline-size: 48%;
   filter: drop-shadow(var(--shadow-glow));
+}
+
+.orbit {
+  position: absolute;
+  inset: 24px;
+  border: var(--border-width) dashed var(--color-card-line);
+  border-radius: 50%;
+}
+
+/* Five tiles spaced evenly on the ring; the tile counter-rotates so its icon stays upright. */
+.moon {
+  --at: 0deg;
+
+  position: absolute;
+  inset: 0;
+  rotate: var(--at);
+}
+
+.moon:nth-child(2) {
+  --at: 72deg;
+}
+
+.moon:nth-child(3) {
+  --at: 144deg;
+}
+
+.moon:nth-child(4) {
+  --at: 216deg;
+}
+
+.moon:nth-child(5) {
+  --at: 288deg;
+}
+
+.upright {
+  position: absolute;
+  inset-block-start: -24px;
+  inset-inline-start: calc(50% - 24px);
+  display: block;
+  rotate: calc(-1 * var(--at));
+}
+
+:global(:root:not([data-motion='off'])) .orbit {
+  animation: turn 46s linear infinite;
+}
+
+:global(:root:not([data-motion='off'])) .upright {
+  animation: unturn 46s linear infinite;
+}
+
+:global(:root:not([data-motion='off'])) .fox {
+  animation: breathe 5s ease-in-out infinite;
+}
+
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes unturn {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes breathe {
+  50% {
+    translate: 0 -10px;
+  }
 }

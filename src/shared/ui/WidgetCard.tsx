@@ -12,7 +12,7 @@ export interface WidgetCardProps {
 
 export function WidgetCard({ title, size = 'sm', children, className }: WidgetCardProps) {
   return (
-    <section className={cx(styles.card, size !== 'sm' && styles[size], className)}>
+    <section data-reveal="" className={cx(styles.card, size !== 'sm' && styles[size], className)}>
       <div className={styles.header}>
         <h3 className={styles.title}>{title}</h3>
       </div>

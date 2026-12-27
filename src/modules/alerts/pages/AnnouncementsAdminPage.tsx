@@ -141,7 +141,16 @@ export default function AnnouncementsAdminPage() {
   return (
     <PageLayout
       title={t('admin.title')}
-      actions={<Button onClick={() => { setErrors([]); setForm({ ...EMPTY }); }}>{t('admin.new')}</Button>}
+      actions={
+        <Button
+          onClick={() => {
+            setErrors([]);
+            setForm({ ...EMPTY });
+          }}
+        >
+          {t('admin.new')}
+        </Button>
+      }
     >
       <p role="status" className={result === 'failed' ? styles.error : styles.success}>
         {result ? t(`admin.${result}`) : ''}
@@ -165,7 +174,9 @@ export default function AnnouncementsAdminPage() {
               <li key={a.id} className={styles.item}>
                 <div className={styles.head}>
                   <Badge tone={TONE[a.severity]}>{t(`severity.${a.severity}`)}</Badge>
-                  <Badge tone={status === 'live' ? 'success' : 'neutral'}>{t(`admin.status.${status}`)}</Badge>
+                  <Badge tone={status === 'live' ? 'success' : 'neutral'}>
+                    {t(`admin.status.${status}`)}
+                  </Badge>
                 </div>
                 <p className={styles.title}>{a.title[lang]}</p>
                 <p className={styles.body}>{a.body[lang]}</p>
@@ -224,19 +235,62 @@ export default function AnnouncementsAdminPage() {
               options={SEVERITIES.map((s) => ({ value: s, label: t(`severity.${s}`) }))}
               onChange={(e) => set({ severity: e.target.value as Severity })}
             />
-            <TextField label={t('admin.titleFa')} value={form.titleFa} maxLength={120} dir="rtl" error={err('titleFa')} onChange={(e) => set({ titleFa: e.target.value })} />
-            <TextField label={t('admin.titleEn')} value={form.titleEn} maxLength={120} dir="ltr" error={err('titleEn')} onChange={(e) => set({ titleEn: e.target.value })} />
+            <TextField
+              label={t('admin.titleFa')}
+              value={form.titleFa}
+              maxLength={120}
+              dir="rtl"
+              error={err('titleFa')}
+              onChange={(e) => set({ titleFa: e.target.value })}
+            />
+            <TextField
+              label={t('admin.titleEn')}
+              value={form.titleEn}
+              maxLength={120}
+              dir="ltr"
+              error={err('titleEn')}
+              onChange={(e) => set({ titleEn: e.target.value })}
+            />
             <label className={styles.label}>
               {t('admin.bodyFa')}
-              <textarea className={styles.textarea} dir="rtl" maxLength={500} value={form.bodyFa} aria-invalid={errors.includes('bodyFa') || undefined} onChange={(e) => set({ bodyFa: e.target.value })} />
+              <textarea
+                className={styles.textarea}
+                dir="rtl"
+                maxLength={500}
+                value={form.bodyFa}
+                aria-invalid={errors.includes('bodyFa') || undefined}
+                onChange={(e) => set({ bodyFa: e.target.value })}
+              />
             </label>
             <label className={styles.label}>
               {t('admin.bodyEn')}
-              <textarea className={styles.textarea} dir="ltr" maxLength={500} value={form.bodyEn} aria-invalid={errors.includes('bodyEn') || undefined} onChange={(e) => set({ bodyEn: e.target.value })} />
+              <textarea
+                className={styles.textarea}
+                dir="ltr"
+                maxLength={500}
+                value={form.bodyEn}
+                aria-invalid={errors.includes('bodyEn') || undefined}
+                onChange={(e) => set({ bodyEn: e.target.value })}
+              />
             </label>
             <div className={styles.twoCols}>
-              <TextField label={t('admin.startsAt')} type="datetime-local" dir="ltr" value={form.startsAt} hint={t('admin.startsHint')} onChange={(e) => set({ startsAt: e.target.value })} />
-              <TextField label={t('admin.expiresAt')} type="datetime-local" dir="ltr" value={form.expiresAt} error={err('expiresAt')} hint={t('admin.expiresHint')} onChange={(e) => set({ expiresAt: e.target.value })} />
+              <TextField
+                label={t('admin.startsAt')}
+                type="datetime-local"
+                dir="ltr"
+                value={form.startsAt}
+                hint={t('admin.startsHint')}
+                onChange={(e) => set({ startsAt: e.target.value })}
+              />
+              <TextField
+                label={t('admin.expiresAt')}
+                type="datetime-local"
+                dir="ltr"
+                value={form.expiresAt}
+                error={err('expiresAt')}
+                hint={t('admin.expiresHint')}
+                onChange={(e) => set({ expiresAt: e.target.value })}
+              />
             </div>
             <p className={styles.body}>{t('admin.plainText')}</p>
             <div className={styles.actions}>

@@ -36,11 +36,7 @@ export function FeedList({ items, onMarkRead, busyKey }: FeedListProps) {
             <div className={styles.meta}>
               <span dir="ltr">{formatDateTime(item.createdAt, lang) ?? ''}</span>
               {onMarkRead && !item.read ? (
-                <Button
-                  variant="ghost"
-                  loading={busyKey === item.key}
-                  onClick={() => onMarkRead(item)}
-                >
+                <Button variant="ghost" loading={busyKey === item.key} onClick={() => onMarkRead(item)}>
                   {t('markRead')}
                 </Button>
               ) : null}

@@ -9,29 +9,45 @@
 }
 
 .control {
-  position: relative;
-}
-
-.adornment {
-  position: absolute;
-  inset-block: 0;
-  inset-inline-end: var(--space-1);
   display: flex;
-  align-items: center;
+  align-items: stretch;
+  gap: var(--space-2);
 }
 
-.withAdornment {
-  padding-inline-end: calc(var(--target-size) + var(--space-1));
+/* A small control that belongs to the field (show password) sits beside it, never on top of the typed text. */
+.adornment {
+  flex: none;
+  display: grid;
+  place-items: center;
+  min-inline-size: var(--control-height-large);
+  border: var(--border-width) solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-elevated);
+}
+
+.adornment > button {
+  inline-size: 100%;
+  block-size: 100%;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
 }
 
 .input {
+  flex: 1;
   inline-size: 100%;
-  min-block-size: var(--target-size);
+  min-inline-size: 0;
+  min-block-size: var(--control-height-large);
   padding-block: 0;
   padding-inline: var(--space-3);
   border: var(--border-width) solid var(--color-border-subtle);
   border-radius: var(--radius-md);
-  background: var(--color-bg-surface);
+  background: var(--color-bg-canvas);
   color: var(--color-text-primary);
   font: inherit;
   transition: border-color var(--motion-fast);

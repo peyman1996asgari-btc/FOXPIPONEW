@@ -13,7 +13,10 @@ describe('alert preferences', () => {
     expect(DEFAULT_ALERT_PREFS.sound).toBe('off');
   });
   test('broken values fall back one by one', () => {
-    expect(parseAlertPrefs({ alerts: { sound: 'loud', badge: 'yes' } })).toEqual({ sound: 'off', badge: true });
+    expect(parseAlertPrefs({ alerts: { sound: 'loud', badge: 'yes' } })).toEqual({
+      sound: 'off',
+      badge: true,
+    });
     expect(parseAlertPrefs({ alerts: { sound: 'critical', badge: false } })).toEqual({
       sound: 'critical',
       badge: false,
@@ -25,7 +28,9 @@ describe('alert preferences', () => {
 describe('alert.requested input', () => {
   const ok = { messageKey: 'journal:reminder', severity: 'info', sourceModule: 'journal' } as const;
   test('accepts a valid request', () => {
-    expect(alertRequestSchema.safeParse({ ...ok, params: { n: 3, name: 'x' }, dedupeKey: 'a:1' }).success).toBe(true);
+    expect(
+      alertRequestSchema.safeParse({ ...ok, params: { n: 3, name: 'x' }, dedupeKey: 'a:1' }).success,
+    ).toBe(true);
   });
   test('rejects keys the database would reject, html-like params and reserved i18n options', () => {
     expect(alertRequestSchema.safeParse({ ...ok, messageKey: 'Bad Key' }).success).toBe(false);

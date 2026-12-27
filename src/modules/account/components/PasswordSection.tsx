@@ -121,7 +121,10 @@ export function PasswordSection() {
             {t('password.submit')}
           </Button>
         </div>
-        <p role="status" className={outcome === 'saved' || outcome === 'codeSent' ? styles.success : styles.error}>
+        <p
+          role="status"
+          className={outcome === 'saved' || outcome === 'codeSent' ? styles.success : styles.error}
+        >
           {outcome ? t(`password.result.${outcome}`) : ''}
         </p>
       </form>

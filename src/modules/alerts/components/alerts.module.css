@@ -96,9 +96,10 @@
   inline-size: 100%;
   min-block-size: 96px;
   padding: var(--space-3);
-  border: var(--border-width) solid var(--color-border-subtle);
+  border: var(--border-width) solid var(--color-card-line);
   border-radius: var(--radius-md);
-  background: var(--color-bg-surface);
+  background: var(--color-card);
+  box-shadow: var(--shadow-card);
   color: var(--color-text-primary);
   font: inherit;
   resize: vertical;

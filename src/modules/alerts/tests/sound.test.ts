@@ -19,8 +19,17 @@ test('no autoplay: nothing plays before the first interaction, and the preview (
     state = 'running';
     currentTime = 0;
     destination = {};
-    createOscillator = () => ({ type: '', frequency: { value: 0 }, connect: (n: unknown) => n, start, stop: vi.fn() });
-    createGain = () => ({ gain: { setValueAtTime: vi.fn(), exponentialRampToValueAtTime: vi.fn() }, connect: (n: unknown) => n });
+    createOscillator = () => ({
+      type: '',
+      frequency: { value: 0 },
+      connect: (n: unknown) => n,
+      start,
+      stop: vi.fn(),
+    });
+    createGain = () => ({
+      gain: { setValueAtTime: vi.fn(), exponentialRampToValueAtTime: vi.fn() },
+      connect: (n: unknown) => n,
+    });
   }
   vi.stubGlobal('AudioContext', FakeCtx);
   expect(playChime('info')).toBe(false);

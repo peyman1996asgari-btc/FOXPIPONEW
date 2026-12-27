@@ -2,11 +2,7 @@ import { z } from 'zod';
 
 const noControl = (s: string) => !/[\p{Cc}]/u.test(s);
 // Messages are i18n keys under account:validation.*.
-const optionalName = z
-  .string()
-  .trim()
-  .max(60, 'tooLong')
-  .refine(noControl, 'invalidChars');
+const optionalName = z.string().trim().max(60, 'tooLong').refine(noControl, 'invalidChars');
 
 export const profileFormSchema = z.object({
   displayName: optionalName,

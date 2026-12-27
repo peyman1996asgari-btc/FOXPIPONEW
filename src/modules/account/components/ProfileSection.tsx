@@ -62,9 +62,31 @@ export function ProfileSection() {
           void submit();
         }}
       >
-        <TextField label={t('profile.displayName')} hint={t('profile.displayNameHint')} value={values.displayName} maxLength={60} autoComplete="nickname" error={err('displayName')} onChange={set('displayName')} />
-        <TextField label={t('profile.firstName')} value={values.firstName} maxLength={60} autoComplete="given-name" error={err('firstName')} onChange={set('firstName')} />
-        <TextField label={t('profile.lastName')} value={values.lastName} maxLength={60} autoComplete="family-name" error={err('lastName')} onChange={set('lastName')} />
+        <TextField
+          label={t('profile.displayName')}
+          hint={t('profile.displayNameHint')}
+          value={values.displayName}
+          maxLength={60}
+          autoComplete="nickname"
+          error={err('displayName')}
+          onChange={set('displayName')}
+        />
+        <TextField
+          label={t('profile.firstName')}
+          value={values.firstName}
+          maxLength={60}
+          autoComplete="given-name"
+          error={err('firstName')}
+          onChange={set('firstName')}
+        />
+        <TextField
+          label={t('profile.lastName')}
+          value={values.lastName}
+          maxLength={60}
+          autoComplete="family-name"
+          error={err('lastName')}
+          onChange={set('lastName')}
+        />
         <div className={styles.actions}>
           <Button type="submit" loading={busy}>
             {t('save')}

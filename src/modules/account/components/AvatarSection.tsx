@@ -42,7 +42,11 @@ export function AvatarSection() {
   const choosePreset = (id: string) =>
     run(async () => {
       if (!userId) return;
-      const saved = await saveProfile(userId, { avatar_type: 'preset', avatar_preset: id, avatar_path: null });
+      const saved = await saveProfile(userId, {
+        avatar_type: 'preset',
+        avatar_preset: id,
+        avatar_path: null,
+      });
       setProfile(saved);
       if (oldUpload) void removeAvatarObject(oldUpload);
     });
@@ -76,7 +80,11 @@ export function AvatarSection() {
       const path = avatarObjectName(userId, encoded.ext);
       await uploadAvatarObject(path, encoded.blob);
       uploaded = path;
-      const saved = await saveProfile(userId, { avatar_type: 'upload', avatar_preset: null, avatar_path: path });
+      const saved = await saveProfile(userId, {
+        avatar_type: 'upload',
+        avatar_preset: null,
+        avatar_path: path,
+      });
       setProfile(saved);
       if (oldUpload && oldUpload !== path) void removeAvatarObject(oldUpload);
       setResult('saved');
@@ -96,15 +104,27 @@ export function AvatarSection() {
     <WidgetCard title={t('avatar.title')} size="lg">
       <div className={styles.stack}>
         <div className={styles.row}>
-          <Avatar profile={profile} size={72} fallbackText={session.status === 'authenticated' ? session.user.email : ''} />
+          <Avatar
+            profile={profile}
+            size={72}
+            fallbackText={session.status === 'authenticated' ? session.user.email : ''}
+          />
           <div className={styles.actions}>
-            <Button variant="secondary" disabled={busy} onClick={() => void choosePreset(randomPreset(profile.avatarPreset).id)}>
+            <Button
+              variant="secondary"
+              disabled={busy}
+              onClick={() => void choosePreset(randomPreset(profile.avatarPreset).id)}
+            >
               <Icon name="shuffle" size={18} /> {t('avatar.random')}
             </Button>
             <Button variant="secondary" disabled={busy} onClick={() => fileRef.current?.click()}>
               <Icon name="upload" size={18} /> {t('avatar.upload')}
             </Button>
-            <Button variant="ghost" disabled={busy || profile.avatarType === null} onClick={() => void remove()}>
+            <Button
+              variant="ghost"
+              disabled={busy || profile.avatarType === null}
+              onClick={() => void remove()}
+            >
               <Icon name="trash" size={18} /> {t('avatar.remove')}
             </Button>
           </div>

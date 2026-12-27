@@ -17,7 +17,7 @@ export function Principles() {
     <Section id="principles" title={t('public.principles.title')} subtitle={t('public.principles.subtitle')}>
       <ul className={`${styles.grid} ${styles.four}`}>
         {ITEMS.map((item) => (
-          <li key={item.id} className={styles.card}>
+          <li key={item.id} data-reveal="" className={styles.card}>
             <span className={styles.icon}>
               <Icon name={item.icon} size={24} />
             </span>

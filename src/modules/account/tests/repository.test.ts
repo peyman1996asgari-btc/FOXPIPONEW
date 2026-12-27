@@ -13,7 +13,21 @@ function table(result: { data?: unknown; error?: unknown }) {
 }
 
 test('saving a profile returns what the database holds; zero changed rows is FORBIDDEN', async () => {
-  setSupabaseForTests({ from: () => table({ data: [{ display_name: 'A', first_name: null, last_name: null, avatar_type: null, avatar_preset: null, avatar_path: null }] }) } as unknown as SupabaseClient);
+  setSupabaseForTests({
+    from: () =>
+      table({
+        data: [
+          {
+            display_name: 'A',
+            first_name: null,
+            last_name: null,
+            avatar_type: null,
+            avatar_preset: null,
+            avatar_path: null,
+          },
+        ],
+      }),
+  } as unknown as SupabaseClient);
   expect((await saveProfile('u', { display_name: 'A' })).displayName).toBe('A');
   setSupabaseForTests({ from: () => table({ data: [] }) } as unknown as SupabaseClient);
   await expect(saveProfile('u', { display_name: 'A' })).rejects.toMatchObject({ code: 'FORBIDDEN' });
@@ -21,7 +35,9 @@ test('saving a profile returns what the database holds; zero changed rows is FOR
 
 test('password change sends the nonce only when there is one', async () => {
   const sent: unknown[] = [];
-  setSupabaseForTests({ auth: { updateUser: async (a: unknown) => (sent.push(a), { error: null }) } } as unknown as SupabaseClient);
+  setSupabaseForTests({
+    auth: { updateUser: async (a: unknown) => (sent.push(a), { error: null }) },
+  } as unknown as SupabaseClient);
   await changePassword('p'.repeat(12));
   await changePassword('p'.repeat(12), '123456');
   expect(sent).toEqual([{ password: 'p'.repeat(12) }, { password: 'p'.repeat(12), nonce: '123456' }]);
@@ -29,12 +45,35 @@ test('password change sends the nonce only when there is one', async () => {
 
 test('the account info reports verification and sign-in methods', async () => {
   setSupabaseForTests({
-    auth: { getUser: async () => ({ data: { user: { email: 'a@b.c', email_confirmed_at: '2026-01-01', identities: [{ provider: 'email' }, { provider: 'google' }] } }, error: null }) },
+    auth: {
+      getUser: async () => ({
+        data: {
+          user: {
+            email: 'a@b.c',
+            email_confirmed_at: '2026-01-01',
+            identities: [{ provider: 'email' }, { provider: 'google' }],
+          },
+        },
+        error: null,
+      }),
+    },
   } as unknown as SupabaseClient);
-  expect(await loadAccountInfo()).toEqual({ email: 'a@b.c', emailConfirmed: true, providers: ['email', 'google'] });
+  expect(await loadAccountInfo()).toEqual({
+    email: 'a@b.c',
+    emailConfirmed: true,
+    providers: ['email', 'google'],
+  });
 });
 
 test('removing a leftover avatar object never throws', async () => {
-  setSupabaseForTests({ storage: { from: () => ({ remove: async () => { throw new Error('down'); } }) } } as unknown as SupabaseClient);
+  setSupabaseForTests({
+    storage: {
+      from: () => ({
+        remove: async () => {
+          throw new Error('down');
+        },
+      }),
+    },
+  } as unknown as SupabaseClient);
   await expect(removeAvatarObject('u/avatar-aa.webp')).resolves.toBeUndefined();
 });

@@ -35,7 +35,13 @@
     "signIns": "Sign-ins over time",
     "summary": "Total {{total}}. The exact values are in the table below the chart."
   },
-  "top": { "title": "Most visited pages", "path": "Page", "views": "Views", "visitors": "Visitors", "empty": "No page views in this period." },
+  "top": {
+    "title": "Most visited pages",
+    "path": "Page",
+    "views": "Views",
+    "visitors": "Visitors",
+    "empty": "No page views in this period."
+  },
   "notes": {
     "title": "How to read these numbers",
     "privacy": "Only counts are stored. No IP address, no email address and no list of who visited what is kept.",

@@ -10,7 +10,7 @@ export function HowItHelps() {
     <Section id="how" title={t('public.how.title')} subtitle={t('public.how.subtitle')}>
       <ol className={`${styles.grid} ${styles.three}`}>
         {STEPS.map((step, index) => (
-          <li key={step} className={styles.card}>
+          <li key={step} data-reveal="" className={styles.card}>
             <span className={styles.number}>{index + 1}</span>
             <h3>{t(`public.how.steps.${step}.title`)}</h3>
             <p className={styles.text}>{t(`public.how.steps.${step}.text`)}</p>

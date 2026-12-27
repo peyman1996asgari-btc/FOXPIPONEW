@@ -33,7 +33,8 @@ type AudioCtor = typeof AudioContext;
 function audio(): AudioContext | null {
   if (context) return context;
   const Ctor: AudioCtor | undefined =
-    globalThis.AudioContext ?? (globalThis as unknown as { webkitAudioContext?: AudioCtor }).webkitAudioContext;
+    globalThis.AudioContext ??
+    (globalThis as unknown as { webkitAudioContext?: AudioCtor }).webkitAudioContext;
   if (!Ctor) return null;
   try {
     context = new Ctor();

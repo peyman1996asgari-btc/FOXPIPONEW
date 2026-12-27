@@ -17,7 +17,7 @@ export function Panel({
   className?: string;
 }) {
   return (
-    <section className={cx(styles.panel, tone && styles[`tone-${tone}`], className)}>
+    <section data-reveal="" className={cx(styles.panel, tone && styles[`tone-${tone}`], className)}>
       {title ? (
         <header className={styles.panelHead}>
           <h2 className={styles.panelTitle}>{title}</h2>

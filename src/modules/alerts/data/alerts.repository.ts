@@ -1,10 +1,6 @@
 import { AppError, toAppError } from '@/core/api/errors';
 import { getSupabase } from '@/core/api/supabase';
-import {
-  alertRowSchema,
-  announcementRowSchema,
-  parseAlertPrefs,
-} from './alerts.schemas';
+import { alertRowSchema, announcementRowSchema, parseAlertPrefs } from './alerts.schemas';
 import type { AlertPrefs, AlertRow, AnnouncementInput, AnnouncementRow, Severity } from './alerts.schemas';
 
 // The only file of this module that talks to Supabase.
@@ -56,7 +52,9 @@ export const insertAlert = (a: {
     };
     // With a dedupe key the same alert is stored once per person; without one every request is a new alert.
     const query = a.dedupeKey
-      ? client().from('system_alerts').upsert(record, { onConflict: 'user_id,dedupe_key', ignoreDuplicates: true })
+      ? client()
+          .from('system_alerts')
+          .upsert(record, { onConflict: 'user_id,dedupe_key', ignoreDuplicates: true })
       : client().from('system_alerts').insert(record);
     const { error } = await query;
     if (error) throw error;
@@ -89,7 +87,9 @@ export const listReadAnnouncementIds = (): Promise<string[]> =>
   guard(async () => {
     const { data, error } = await client().from('alerts_announcement_reads').select('announcement_id');
     if (error) throw error;
-    return (Array.isArray(data) ? data : []).map((r) => String((r as { announcement_id: unknown }).announcement_id));
+    return (Array.isArray(data) ? data : []).map((r) =>
+      String((r as { announcement_id: unknown }).announcement_id),
+    );
   });
 
 export const markAnnouncementsRead = (ids: string[]): Promise<void> =>
@@ -120,7 +120,11 @@ export const createAnnouncement = (v: AnnouncementInput): Promise<void> =>
 
 export const updateAnnouncement = (id: string, v: AnnouncementInput): Promise<void> =>
   guard(async () => {
-    const { data, error } = await client().from('alerts_announcements').update(toColumns(v)).eq('id', id).select('id');
+    const { data, error } = await client()
+      .from('alerts_announcements')
+      .update(toColumns(v))
+      .eq('id', id)
+      .select('id');
     if (error) throw error;
     // RLS hides a row the person may not change: zero rows means it did not happen.
     if (!data || data.length === 0) throw new AppError('FORBIDDEN');
@@ -139,7 +143,11 @@ export const setAnnouncementArchived = (id: string, archived: boolean): Promise<
 
 export const loadAlertPrefs = (userId: string): Promise<AlertPrefs> =>
   guard(async () => {
-    const { data, error } = await client().from('profiles').select('preferences').eq('id', userId).maybeSingle();
+    const { data, error } = await client()
+      .from('profiles')
+      .select('preferences')
+      .eq('id', userId)
+      .maybeSingle();
     if (error) throw error;
     return parseAlertPrefs((data as { preferences?: unknown } | null)?.preferences);
   });

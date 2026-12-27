@@ -19,7 +19,7 @@ function runBoot(opts: {
 }): Result {
   const attrs: Record<string, string> = { 'data-theme': 'dark' };
   if (opts.themes !== null) attrs['data-themes'] = opts.themes ?? 'dark,light';
-  const meta = { content: '#0a0e1a', setAttribute: (_: string, v: string) => (meta.content = v) };
+  const meta = { content: '#090b1c', setAttribute: (_: string, v: string) => (meta.content = v) };
   const root = {
     lang: 'fa',
     dir: 'rtl',
@@ -45,7 +45,7 @@ function runBoot(opts: {
 
 describe('public/boot.js (runs before the first paint)', () => {
   test('nothing saved: dark, Persian, right-to-left', () => {
-    expect(runBoot({})).toMatchObject({ theme: 'dark', lang: 'fa', dir: 'rtl', themeColor: '#0a0e1a' });
+    expect(runBoot({})).toMatchObject({ theme: 'dark', lang: 'fa', dir: 'rtl', themeColor: '#090b1c' });
   });
 
   test('saved light and English are applied at once, with the matching browser color', () => {
@@ -53,7 +53,7 @@ describe('public/boot.js (runs before the first paint)', () => {
       theme: 'light',
       lang: 'en',
       dir: 'ltr',
-      themeColor: '#f4f7fc',
+      themeColor: '#aeb5da',
     });
   });
 
@@ -82,6 +82,6 @@ describe('index.html', () => {
   });
 
   test('carries the dark, Persian defaults; only the dark theme is allowed for now', () => {
-    expect(indexHtml).toMatch(/<html lang="fa" dir="rtl" data-theme="dark" data-themes="dark">/);
+    expect(indexHtml).toMatch(/<html lang="fa" dir="rtl" data-theme="dark" data-themes="dark,light">/);
   });
 });

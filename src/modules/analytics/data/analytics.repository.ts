@@ -12,7 +12,10 @@ function client() {
 
 export async function loadSummary(rangeDays: number, bucket: Bucket): Promise<Summary> {
   try {
-    const { data, error } = await client().rpc('analytics_summary', { p_range_days: rangeDays, p_bucket: bucket });
+    const { data, error } = await client().rpc('analytics_summary', {
+      p_range_days: rangeDays,
+      p_bucket: bucket,
+    });
     if (error) throw error;
     const parsed = summarySchema.safeParse(data);
     if (!parsed.success) throw new AppError('UNKNOWN', parsed.error);

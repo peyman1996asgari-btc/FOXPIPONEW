@@ -1,5 +1,5 @@
 .footer {
-  background: var(--color-bg-surface);
+  background: var(--color-glass);
   border-block-start: var(--border-width) solid var(--color-border-subtle);
 }
 

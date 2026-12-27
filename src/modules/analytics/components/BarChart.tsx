@@ -25,7 +25,13 @@ export function BarChart({ title, points, summary }: BarChartProps) {
   return (
     <figure className={styles.figure}>
       <figcaption className={styles.caption}>{title}</figcaption>
-      <svg viewBox={`0 0 ${W} ${H + 24}`} className={styles.chart} role="img" aria-label={`${title}. ${summary}`} focusable="false">
+      <svg
+        viewBox={`0 0 ${W} ${H + 24}`}
+        className={styles.chart}
+        role="img"
+        aria-label={`${title}. ${summary}`}
+        focusable="false"
+      >
         <line x1={PAD} x2={W - PAD} y1={H} y2={H} stroke="var(--color-border-subtle)" />
         {points.map((p, i) => {
           const h = (p.value / max) * (H - 8);
@@ -36,7 +42,13 @@ export function BarChart({ title, points, summary }: BarChartProps) {
                 <title>{`${p.label}: ${p.value}`}</title>
               </rect>
               {i % every === 0 ? (
-                <text x={x + bar / 2} y={H + 16} textAnchor="middle" fontSize="11" fill="var(--color-text-secondary)">
+                <text
+                  x={x + bar / 2}
+                  y={H + 16}
+                  textAnchor="middle"
+                  fontSize="11"
+                  fill="var(--color-text-secondary)"
+                >
                   {p.label}
                 </text>
               ) : null}
@@ -50,7 +62,9 @@ export function BarChart({ title, points, summary }: BarChartProps) {
           <tbody>
             {points.map((p, i) => (
               <tr key={`${p.label}-${i}`}>
-                <th scope="row" dir="ltr">{p.label}</th>
+                <th scope="row" dir="ltr">
+                  {p.label}
+                </th>
                 <td dir="ltr">{p.value}</td>
               </tr>
             ))}

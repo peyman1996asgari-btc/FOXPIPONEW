@@ -1,6 +1,6 @@
 .overlay {
   padding: 0;
-  border: var(--border-width) solid var(--color-border-subtle);
+  border: var(--border-width) solid var(--color-card-line);
   background: var(--color-bg-surface);
   color: var(--color-text-primary);
   box-shadow: var(--shadow-popover);

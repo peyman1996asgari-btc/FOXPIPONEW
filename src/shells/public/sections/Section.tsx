@@ -14,7 +14,7 @@ export function Section({ id, title, subtitle, children }: SectionProps) {
   return (
     <section id={id} className={styles.section} aria-labelledby={titleId}>
       <div className={styles.inner}>
-        <div className={styles.head}>
+        <div className={styles.head} data-reveal="">
           <h2 id={titleId}>{title}</h2>
           {subtitle ? <p className={styles.subtitle}>{subtitle}</p> : null}
         </div>

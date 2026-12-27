@@ -1,6 +1,12 @@
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { moduleStateStore, useMenu, useModuleStatePhase, useModuleStateRows, useRegistry } from '@/core/modules';
+import {
+  moduleStateStore,
+  useMenu,
+  useModuleStatePhase,
+  useModuleStateRows,
+  useRegistry,
+} from '@/core/modules';
 import { Icon } from '@/shared/icons';
 import { PageLayout } from '@/shared/layout';
 import { Badge, DataView } from '@/shared/ui';
@@ -31,7 +37,11 @@ export function AdminHomePage() {
       key: 'status',
       header: t('admin.home.statusColumn'),
       render: (row) =>
-        row.status ? common(`status.${row.status}`) : <Badge tone="danger">{t('admin.home.notRegistered')}</Badge>,
+        row.status ? (
+          common(`status.${row.status}`)
+        ) : (
+          <Badge tone="danger">{t('admin.home.notRegistered')}</Badge>
+        ),
     },
   ];
   return (
@@ -40,9 +50,15 @@ export function AdminHomePage() {
         <section>
           <h2>{t('admin.home.summaryTitle')}</h2>
           <div className={styles.counts}>
-            <Badge tone="success">{t('admin.home.enabled')}: {count('enabled')}</Badge>
-            <Badge tone="warning">{t('admin.home.updating')}: {count('updating')}</Badge>
-            <Badge>{t('admin.home.disabled')}: {count('disabled')}</Badge>
+            <Badge tone="success">
+              {t('admin.home.enabled')}: {count('enabled')}
+            </Badge>
+            <Badge tone="warning">
+              {t('admin.home.updating')}: {count('updating')}
+            </Badge>
+            <Badge>
+              {t('admin.home.disabled')}: {count('disabled')}
+            </Badge>
           </div>
         </section>
         <section>

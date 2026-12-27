@@ -2,21 +2,21 @@
 :root[data-theme='light'] {
   color-scheme: light;
 
-  --color-bg-canvas: #f4f7fc;
-  --color-bg-surface: #fff;
-  --color-bg-elevated: #eaf0f8;
-  --color-text-primary: #17243a;
-  --color-text-secondary: #5b6b84;
-  --color-border-subtle: #d8e1ef;
-  --color-border-accent: rgb(26 99 201 / 40%);
-  --color-action-text: #1a63c9;
-  --color-action-hover: #1f6fd6;
-  --color-accent-teal: #067478;
-  --color-gold-text: #876510;
-  --color-danger-text: #c42b44;
+  --color-bg-canvas: #aeb5da;
+  --color-bg-surface: #c6cce8;
+  --color-bg-elevated: #d0d5ee;
+  --color-text-primary: #0d1130;
+  --color-text-secondary: #262d52;
+  --color-border-subtle: #959ecb;
+  --color-border-accent: rgb(70 45 170 / 50%);
+  --color-action-text: #0b3a82;
+  --color-action-hover: #4a9dff;
+  --color-accent-teal: #03464f;
+  --color-gold-text: #503600;
+  --color-danger-text: #7d0f26;
   --color-danger-surface: rgb(255 90 110 / 12%);
   --color-danger-border: rgb(196 43 68 / 50%);
-  --color-success-text: #1b7b44;
+  --color-success-text: #054a27;
   --color-overlay: rgb(23 36 58 / 55%);
   --color-wordmark-top: #17243a;
   --color-wordmark-mid: #4a4a3c;
@@ -25,14 +25,30 @@
   --ambient-teal: rgb(6 116 120 / 8%);
   --ambient-coral: rgb(255 90 110 / 6%);
   --color-mesh: #067478;
-  --shadow-popover: 0 8px 24px rgb(23 36 58 / 16%);
-  --shadow-glow: 0 0 24px rgb(47 140 255 / 22%);
-  --color-mod-lab: #1a63c9;
-  --color-mod-journal: #137a4f;
-  --color-mod-paper: #9a5200;
-  --color-mod-sessions: #c02f42;
-  --color-mod-prices: #876510;
-  --color-mod-articles: #067478;
-  --color-mod-education: #7a5c00;
-  --color-mod-other: #44557a;
+  --shadow-popover: 0 16px 40px rgb(20 24 70 / 28%);
+  --shadow-glow: 0 0 28px rgb(106 69 232 / 30%);
+  --color-mod-lab: #0b3a82;
+  --color-mod-journal: #054a27;
+  --color-mod-paper: #6b3600;
+  --color-mod-sessions: #8a1430;
+  --color-mod-prices: #503600;
+  --color-mod-articles: #03464f;
+  --color-mod-education: #4d3900;
+  --color-mod-other: #2b3763;
+
+  /* Theme 0.18.0.1: gradient, glass and depth. */
+  --color-grad-1: #5b34d6;
+  --color-grad-2: #1a55c4;
+  --color-grad-3: #06647e;
+  --color-on-gradient: #fff;
+  --color-violet: #3f2496;
+  --color-cyan: #03464f;
+  --color-card: rgb(198 204 232 / 86%);
+  --color-card-line: rgb(52 62 130 / 22%);
+  --color-glass: rgb(174 181 218 / 80%);
+  --shadow-card: 0 14px 32px rgb(35 40 100 / 20%), inset 0 1px 0 rgb(255 255 255 / 28%);
+  --ambient-violet: rgb(106 69 232 / 26%);
+  --ambient-sky: rgb(31 99 224 / 20%);
+  --ambient-rose: rgb(255 90 110 / 16%);
+  --ambient-aqua: rgb(10 120 150 / 14%);
 }

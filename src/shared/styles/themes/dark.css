@@ -2,14 +2,14 @@
 :root {
   color-scheme: dark;
 
-  --color-bg-canvas: #0a0e1a;
-  --color-bg-surface: #121a2e;
-  --color-bg-elevated: #17243b;
-  --color-text-primary: #eaf0ff;
-  --color-text-secondary: #8c99b3;
-  --color-border-subtle: #263550;
-  --color-border-accent: rgb(47 140 255 / 45%);
-  --color-action-text: #2f8cff;
+  --color-bg-canvas: #090b1c;
+  --color-bg-surface: #141932;
+  --color-bg-elevated: #1c2244;
+  --color-text-primary: #eef1ff;
+  --color-text-secondary: #9ba6c9;
+  --color-border-subtle: #2b3360;
+  --color-border-accent: rgb(140 120 255 / 50%);
+  --color-action-text: #6fb2ff;
   --color-action-hover: #4a9dff;
   --color-accent-teal: #49d6c8;
   --color-gold-text: #e0b44c;
@@ -35,6 +35,22 @@
   --color-mod-articles: #49d6c8;
   --color-mod-education: #f2cd6b;
   --color-mod-other: #c9d4f0;
-  --shadow-popover: 0 8px 24px rgb(0 0 0 / 40%);
-  --shadow-glow: 0 0 24px rgb(47 140 255 / 35%);
+  --shadow-popover: 0 16px 40px rgb(0 0 0 / 50%);
+  --shadow-glow: 0 0 28px rgb(106 69 232 / 45%);
+
+  /* Theme 0.18.0.1: gradient, glass and depth. */
+  --color-grad-1: #6a45e8;
+  --color-grad-2: #1f63e0;
+  --color-grad-3: #0a7896;
+  --color-on-gradient: #fff;
+  --color-violet: #9a86ff;
+  --color-cyan: #3fd3ee;
+  --color-card: rgb(20 25 50 / 84%);
+  --color-card-line: rgb(150 160 235 / 16%);
+  --color-glass: rgb(9 11 28 / 76%);
+  --shadow-card: 0 14px 36px rgb(2 3 14 / 42%), inset 0 1px 0 rgb(255 255 255 / 5%);
+  --ambient-violet: rgb(106 69 232 / 34%);
+  --ambient-sky: rgb(31 99 224 / 26%);
+  --ambient-rose: rgb(255 90 110 / 16%);
+  --ambient-aqua: rgb(63 211 238 / 14%);
 }

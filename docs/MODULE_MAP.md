@@ -17,6 +17,6 @@ Modules never import each other. They meet only through the shell, `core`, `shar
 | admin-team | system | 0.1.0 | /admin/admin-team | - | - | - | - |
 | alerts | system | 0.1.0 | /app/alerts, /admin/alerts | alerts.list | system_alerts, alerts_announcements, alerts_announcement_reads, profiles | - | alert.requested, session.changed |
 | analytics | system | 0.1.0 | /admin/analytics | - | - | - | - |
-| auth | system | 0.2.0 | /auth/login, /auth/register, /auth/verify-email, /auth/forgot-password, /auth/reset-password | - | user_roles, admin_team_restrictions | - | - |
-| locale | system | 0.1.0 | - | - | - | - | - |
-| theme | system | 0.1.0 | - | - | - | - | - |
+| auth | system | 0.2.1 | /auth/login, /auth/register, /auth/verify-email, /auth/forgot-password, /auth/reset-password | - | user_roles, admin_team_restrictions | - | - |
+| locale | system | 0.1.1 | - | - | - | - | - |
+| theme | system | 0.2.0 | - | - | - | - | - |

@@ -17,7 +17,13 @@ function fake(result: { data?: unknown; error?: unknown }, sent: unknown[] = [])
   return sent;
 }
 
-const row = { module_id: 'journal', status: 'disabled', message: null, eta: null, updated_at: '2026-12-21T00:00:00Z' };
+const row = {
+  module_id: 'journal',
+  status: 'disabled',
+  message: null,
+  eta: null,
+  updated_at: '2026-12-21T00:00:00Z',
+};
 const change = { status: 'disabled', messageFa: '', messageEn: '', eta: null } as const;
 
 test('lists rows and drops malformed ones', async () => {
@@ -37,7 +43,12 @@ test('a database permission error is FORBIDDEN too', async () => {
 
 test('a confirmed update returns the stored row and sends only status, message and eta', async () => {
   const sent = fake({ data: [{ ...row, status: 'updating' }] });
-  const saved = await updateModuleState('journal', { ...change, status: 'updating', messageFa: 'الف', messageEn: 'a' });
+  const saved = await updateModuleState('journal', {
+    ...change,
+    status: 'updating',
+    messageFa: 'الف',
+    messageEn: 'a',
+  });
   expect(saved.status).toBe('updating');
   expect(sent[0]).toEqual({ status: 'updating', message: { fa: 'الف', en: 'a' }, eta: null });
 });

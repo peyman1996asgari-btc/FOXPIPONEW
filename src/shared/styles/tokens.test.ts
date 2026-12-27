@@ -59,23 +59,24 @@ test('spacing, radius and motion tokens follow the design specification', () => 
 });
 
 test('colors match the visual design specification', () => {
-  expect(get(dark, '--color-bg-canvas')).toBe('#0a0e1a');
-  expect(get(dark, '--color-bg-surface')).toBe('#121a2e');
-  expect(get(dark, '--color-bg-elevated')).toBe('#17243b');
-  expect(get(dark, '--color-text-primary')).toBe('#eaf0ff');
-  expect(get(dark, '--color-text-secondary')).toBe('#8c99b3');
-  expect(get(dark, '--color-border-subtle')).toBe('#263550');
+  expect(get(dark, '--color-bg-canvas')).toBe('#090b1c');
+  expect(get(dark, '--color-bg-surface')).toBe('#141932');
+  expect(get(dark, '--color-bg-elevated')).toBe('#1c2244');
+  expect(get(dark, '--color-text-primary')).toBe('#eef1ff');
+  expect(get(dark, '--color-text-secondary')).toBe('#9ba6c9');
+  expect(get(dark, '--color-border-subtle')).toBe('#2b3360');
   expect(get(dark, '--color-accent-teal')).toBe('#49d6c8');
-  expect(get(light, '--color-bg-canvas')).toBe('#f4f7fc');
-  expect(get(light, '--color-bg-surface')).toBe('#fff');
-  expect(get(light, '--color-bg-elevated')).toBe('#eaf0f8');
-  expect(get(light, '--color-text-primary')).toBe('#17243a');
-  expect(get(light, '--color-border-subtle')).toBe('#d8e1ef');
+  expect(get(light, '--color-bg-canvas')).toBe('#aeb5da');
+  expect(get(light, '--color-bg-surface')).toBe('#c6cce8');
+  expect(get(light, '--color-bg-elevated')).toBe('#d0d5ee');
+  expect(get(light, '--color-text-primary')).toBe('#0d1130');
+  expect(get(light, '--color-border-subtle')).toBe('#959ecb');
   expect(get(base, '--color-brand-coral')).toBe('#ff5a6e');
   expect(get(base, '--color-brand-gold')).toBe('#e0b44c');
   expect(get(base, '--color-action-primary')).toBe('#2f8cff');
 });
 
+// The accent teal and the status colors stay as locked in the brand book; only neutrals changed in 0.18.0.1.
 for (const [name, theme] of [
   ['dark', dark],
   ['light', light],
@@ -108,4 +109,10 @@ test('text on filled buttons reaches 4.5:1', () => {
   expect(contrast(get(base, '--color-on-brand'), get(base, '--color-brand-coral'))).toBeGreaterThanOrEqual(
     4.5,
   );
+});
+
+test('text on gradient buttons reaches 4.5:1 at every stop, in both themes', () => {
+  for (const theme of [dark, light])
+    for (const stop of ['--color-grad-1', '--color-grad-2', '--color-grad-3'])
+      expect(contrast('#ffffff', get(theme, stop)), stop).toBeGreaterThanOrEqual(4.5);
 });
