@@ -1,23 +1,60 @@
 {
+  "name": "Banners",
+  "menu": "Banners",
   "label": "FOXPIPO banners",
-  "show": "Show banner {{n}}",
-  "name": "Dashboard banners",
-  "protect": {
-    "topic": "Risk management",
-    "title": "Protect your capital before you think about profit.",
-    "text": "Before every trade, calculate your position size, stop loss, and risk.",
-    "button": "Calculate risk"
+  "carousel": "carousel",
+  "position": "Banner {{n}} of {{total}}",
+  "manage": "Manage banners",
+  "new": "New banner",
+  "edit": "Edit",
+  "save": "Save",
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "archive": "Archive",
+  "restore": "Restore",
+  "archived": "archived, nobody sees it",
+  "saved": "Banner saved.",
+  "deleted": "Banner deleted.",
+  "confirm": "Delete “{{title}}” for good?",
+  "empty": "No banner yet.",
+  "loadFailed": "Banners could not be loaded",
+  "noPermission": "The site owner has to give your account permission to manage banners.",
+  "preview": "Picture preview",
+  "useArt": "Remove the photo and use built-in art",
+  "linkHint": "A path inside this site only, such as /articles or /app/journal",
+  "audience": {
+    "guests": "Visitors not signed in",
+    "members": "Signed-in people",
+    "all": "Everyone"
   },
-  "plan": {
-    "topic": "Education & discipline",
-    "title": "Professional trading starts with measured decisions.",
-    "text": "Use position size, stop distance, and risk-to-reward to make a more informed plan.",
-    "button": "Trading tools"
+  "art": {
+    "plan": "Plan",
+    "protect": "Protect capital",
+    "review": "Review trades",
+    "markets": "Markets"
   },
-  "review": {
-    "topic": "Growth & progress",
-    "title": "Every trade is experience. Every lesson moves you forward.",
-    "text": "Track your performance, review mistakes, and learn from a consistent trading journal.",
-    "button": "Open trade journal"
+  "fields": {
+    "audience": "Who sees it",
+    "position": "Order (lower comes first)",
+    "title_fa": "Persian title",
+    "text_fa": "Persian text",
+    "button_fa": "Button label (Persian)",
+    "title_en": "English title",
+    "text_en": "English text",
+    "button_en": "Button label (English)",
+    "link": "Button link",
+    "image": "New photo (PNG, JPG or WebP)",
+    "art": "Built-in art",
+    "archived": "Archived (hidden)"
+  },
+  "errors": {
+    "required": "Fill in this field.",
+    "tooLong": "The text is too long.",
+    "number": "Enter a number from 0 to 999.",
+    "link": "The address must be inside the site and start with /.",
+    "NOT_AN_IMAGE": "Only PNG, JPG or WebP pictures.",
+    "TOO_BIG": "The picture must be under 10 MB.",
+    "EMPTY": "The file is empty.",
+    "UNREADABLE": "The picture could not be read."
   }
 }

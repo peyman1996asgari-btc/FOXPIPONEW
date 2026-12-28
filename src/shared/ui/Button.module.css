@@ -33,7 +33,7 @@
 }
 
 :global(:root:not([data-motion='off'])) .primary {
-  animation: flow 7s ease-in-out infinite alternate;
+  animation: flow calc(7s / var(--motion-speed, 1)) ease-in-out infinite alternate;
 }
 
 @keyframes flow {

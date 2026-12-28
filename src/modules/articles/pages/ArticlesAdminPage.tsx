@@ -1,22 +1,26 @@
-import { useState } from 'react';
-import type { FormEvent } from 'react';
+import { useEffect, useState } from 'react';
+import type { ChangeEvent, FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
+import { canManage, removeContentImage, uploadContentImage } from '@/core/api/content';
 import { toAppError } from '@/core/api/errors';
 import { reportError } from '@/core/errors/report';
 import { PageLayout } from '@/shared/layout';
+import { checkImage } from '@/shared/media/image';
 import {
   Button,
   Dialog,
   EmptyState,
   ErrorState,
+  Loader,
   Notice,
   Panel,
-  Skeleton,
   Switch,
   TextArea,
   TextField,
 } from '@/shared/ui';
-import { useArticles, useLocalized } from '../components/useArticles';
+import { CommentQueue } from '../components/CommentQueue';
+import { coverOf } from '../components/covers';
+import { forgetArticles, useArticles, useLocalized } from '../components/useArticles';
 import { articleInputSchema, deleteArticle, saveArticle } from '../data/articles.repository';
 import type { Article, ArticleInput } from '../data/articles.repository';
 import styles from '../components/articles.module.css';
@@ -30,24 +34,44 @@ const NEW: ArticleInput = {
   summary_en: '',
   body_en: '',
   published: false,
+  image_path: null,
 };
 
-/** /admin/articles: write, publish and delete. */
+/** /admin/articles: write, upload pictures, publish or archive, delete and check held comments. */
 export default function ArticlesAdminPage() {
   const { t } = useTranslation('articles');
   const common = useTranslation('common').t;
   const { phase, articles, reload } = useArticles();
   const localize = useLocalized();
-  const [editing, setEditing] = useState<{ id: string | null; input: ArticleInput } | null>(null);
+  const [editing, setEditing] = useState<{
+    id: string | null;
+    input: ArticleInput;
+    before: string | null;
+  } | null>(null);
+  const [allowed, setAllowed] = useState<boolean | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [message, setMessage] = useState<{ tone: 'success' | 'danger'; text: string } | null>(null);
   const [removing, setRemoving] = useState<Article | null>(null);
   const [busy, setBusy] = useState(false);
 
+  useEffect(() => {
+    let current = true;
+    canManage('articles')
+      .then((ok) => current && setAllowed(ok))
+      .catch(() => current && setAllowed(false));
+    return () => {
+      current = false;
+    };
+  }, []);
+
   const start = (article: Article | null) => {
     setErrors({});
     setMessage(null);
-    setEditing({ id: article?.id ?? null, input: article ? articleInputSchema.parse(article) : NEW });
+    setEditing({
+      id: article?.id ?? null,
+      input: article ? articleInputSchema.parse(article) : NEW,
+      before: article?.image_path ?? null,
+    });
   };
   const change = (patch: Partial<ArticleInput>) =>
     setEditing((e) => e && { ...e, input: { ...e.input, ...patch } });
@@ -59,12 +83,30 @@ export default function ArticlesAdminPage() {
       await work();
       setEditing(null);
       setMessage({ tone: 'success', text: done });
+      forgetArticles();
       reload();
     } catch (error) {
       reportError(error, { moduleId: 'articles', code: 'ARTICLES_WRITE_FAILED' });
       setMessage({ tone: 'danger', text: common(`errors.${toAppError(error).code}`) });
     }
     setRemoving(null);
+    setBusy(false);
+  };
+
+  const pick = async (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) return;
+    const problem = checkImage(file);
+    if (problem) return setMessage({ tone: 'danger', text: t(`errors.${problem}`) });
+    setBusy(true);
+    setMessage(null);
+    try {
+      change({ image_path: await uploadContentImage('articles', file) });
+    } catch (error) {
+      reportError(error, { moduleId: 'articles', code: 'ARTICLES_UPLOAD_FAILED' });
+      setMessage({ tone: 'danger', text: common(`errors.${toAppError(error).code}`) });
+    }
     setBusy(false);
   };
 
@@ -79,7 +121,10 @@ export default function ArticlesAdminPage() {
       return;
     }
     setErrors({});
-    void run(() => saveArticle(editing.id, parsed.data), t('saved'));
+    void run(async () => {
+      await saveArticle(editing.id, parsed.data);
+      if (editing.before !== parsed.data.image_path) await removeContentImage(editing.before);
+    }, t('saved'));
   };
 
   const input = (key: 'slug' | 'title_fa' | 'summary_fa' | 'title_en' | 'summary_en', dir: 'rtl' | 'ltr') => (
@@ -102,6 +147,21 @@ export default function ArticlesAdminPage() {
     />
   );
 
+  if (allowed === null)
+    return (
+      <PageLayout title={t('manage')}>
+        <Loader />
+      </PageLayout>
+    );
+  if (!allowed)
+    return (
+      <PageLayout title={t('manage')}>
+        <Notice tone="warning">{t('noPermission')}</Notice>
+      </PageLayout>
+    );
+
+  const preview = editing ? coverOf(editing.input) : null;
+
   return (
     <PageLayout title={t('manage')} actions={<Button onClick={() => start(null)}>{t('new')}</Button>}>
       <div className={styles.form}>
@@ -117,6 +177,20 @@ export default function ArticlesAdminPage() {
               {input('summary_en', 'ltr')}
               {area('body_en', 'ltr')}
               <p className={styles.meta}>{t('format')}</p>
+              {preview ? <img className={styles.preview} src={preview} alt={t('preview')} /> : null}
+              <TextField
+                label={t('fields.image')}
+                type="file"
+                accept="image/png,image/jpeg,image/webp"
+                onChange={pick}
+              />
+              {editing.input.image_path ? (
+                <div className={styles.actions}>
+                  <Button variant="ghost" onClick={() => change({ image_path: null })}>
+                    {t('removeImage')}
+                  </Button>
+                </div>
+              ) : null}
               <Switch
                 label={t('fields.published')}
                 checked={editing.input.published}
@@ -134,7 +208,7 @@ export default function ArticlesAdminPage() {
           </Panel>
         ) : null}
         {phase === 'loading' ? (
-          <Skeleton height="120px" />
+          <Loader />
         ) : phase === 'failed' ? (
           <ErrorState title={t('loadFailed')} retryLabel={common('actions.retry')} onRetry={reload} />
         ) : articles.length === 0 ? (
@@ -151,6 +225,18 @@ export default function ArticlesAdminPage() {
                   <Button variant="secondary" onClick={() => start(a)}>
                     {t('edit')}
                   </Button>
+                  <Button
+                    variant="secondary"
+                    disabled={busy}
+                    onClick={() =>
+                      void run(
+                        () => saveArticle(a.id, { ...articleInputSchema.parse(a), published: !a.published }),
+                        t('saved'),
+                      )
+                    }
+                  >
+                    {a.published ? t('archive') : t('publish')}
+                  </Button>
                   <Button variant="destructive" onClick={() => setRemoving(a)}>
                     {t('delete')}
                   </Button>
@@ -159,6 +245,7 @@ export default function ArticlesAdminPage() {
             ))}
           </ul>
         )}
+        <CommentQueue />
       </div>
       <Dialog
         open={removing !== null}
@@ -171,7 +258,13 @@ export default function ArticlesAdminPage() {
           <Button
             variant="destructive"
             loading={busy}
-            onClick={() => removing && void run(() => deleteArticle(removing.id), t('deleted'))}
+            onClick={() =>
+              removing &&
+              void run(async () => {
+                await deleteArticle(removing.id);
+                await removeContentImage(removing.image_path);
+              }, t('deleted'))
+            }
           >
             {t('delete')}
           </Button>

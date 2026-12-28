@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { BrandLogo } from '@/shared/ui';
+import { BrandLogo, Credit } from '@/shared/ui';
 import { APP_RELEASE } from '@/shared/version';
 import styles from './PublicFooter.module.css';
 
@@ -55,6 +55,7 @@ export function PublicFooter() {
           {t('public.footer.rights', { year: new Date().getFullYear() })} <bdi dir="ltr">v{APP_RELEASE}</bdi>
         </p>
       </div>
+      <Credit />
     </footer>
   );
 }

@@ -1,0 +1,9 @@
+.credit {
+  margin: var(--space-3) 0 0;
+  color: var(--color-text-secondary);
+  font-family: var(--font-family-brand);
+  font-size: 0.625rem;
+  letter-spacing: 0.12em;
+  text-align: center;
+  opacity: 0.8;
+}

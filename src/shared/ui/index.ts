@@ -25,3 +25,5 @@ export { Segmented } from './Segmented';
 export { Stats } from './Stats';
 export type { StatItem } from './Stats';
 export { TextArea } from './TextArea';
+export { Credit } from './Credit';
+export { Loader } from './Loader';

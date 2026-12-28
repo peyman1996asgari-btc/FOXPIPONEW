@@ -8,7 +8,7 @@ import type { SoundMode } from '../data/alerts.schemas';
 import { armSound, playChime } from '../lib/sound';
 import styles from './alerts.module.css';
 
-/** Alert settings for the account page (slot account.sections). Sound is off by default and never plays before the person touches the page. */
+/** Alert settings for the settings page (slot settings.sections). Sound is off by default and never plays before the person touches the page. */
 export default function AlertSettingsCard() {
   const { t } = useTranslation('alerts');
   const { prefs } = useAlertsState();

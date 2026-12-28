@@ -1,0 +1,10 @@
+.top {
+  inline-size: 100%;
+  max-inline-size: 1200px;
+  margin-inline: auto;
+  padding-inline: var(--space-4);
+}
+
+.top:not(:empty) {
+  padding-block-start: var(--space-4);
+}

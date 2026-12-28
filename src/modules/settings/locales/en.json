@@ -1,0 +1,16 @@
+{
+  "name": "Settings",
+  "menu": "Settings",
+  "title": "Settings",
+  "plan": {
+    "title": "Account and plan",
+    "user": "Free member",
+    "userText": "Every open feature of the site is yours to use.",
+    "admin": "Admin",
+    "adminText": "You can use the admin panel.",
+    "owner": "Site owner",
+    "ownerText": "You have every permission, including what admins may do.",
+    "account": "Avatar, email and password",
+    "panel": "Admin panel"
+  }
+}

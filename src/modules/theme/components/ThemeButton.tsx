@@ -1,28 +1,20 @@
 import { useTranslation } from 'react-i18next';
+import { useLocation } from 'react-router';
 import { IconButton } from '@/shared/ui';
-import { setMotion, useMotion } from '../motion';
 import { allowedThemes, setTheme, useTheme } from '../theme';
 
-/** Top-bar controls of the theme: decorative motion on or off, and dark or light (hidden when light is turned off). */
+/** Dark or light in the top bar of the public and sign-in pages (inside the app it lives in Settings). */
 export default function ThemeButton() {
   const { t } = useTranslation('theme');
   const theme = useTheme();
-  const motion = useMotion();
+  const { pathname } = useLocation();
   const toLight = theme === 'dark';
+  if (allowedThemes().length < 2 || /^\/(app|admin)(\/|$)/.test(pathname)) return null;
   return (
-    <>
-      <IconButton
-        label={motion === 'on' ? t('motionOff') : t('motionOn')}
-        icon={motion === 'on' ? 'pause' : 'play'}
-        onClick={() => setMotion(motion === 'on' ? 'off' : 'on')}
-      />
-      {allowedThemes().length < 2 ? null : (
-        <IconButton
-          label={toLight ? t('toLight') : t('toDark')}
-          icon={toLight ? 'sun' : 'moon'}
-          onClick={() => setTheme(toLight ? 'light' : 'dark')}
-        />
-      )}
-    </>
+    <IconButton
+      label={toLight ? t('toLight') : t('toDark')}
+      icon={toLight ? 'sun' : 'moon'}
+      onClick={() => setTheme(toLight ? 'light' : 'dark')}
+    />
   );
 }

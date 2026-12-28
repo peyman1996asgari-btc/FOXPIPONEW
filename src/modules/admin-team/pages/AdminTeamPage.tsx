@@ -3,18 +3,26 @@ import { useTranslation } from 'react-i18next';
 import { reportError } from '@/core/errors/report';
 import { formatDateTime } from '@/shared/format/date';
 import { PageLayout } from '@/shared/layout';
-import { Badge, Button, Dialog, EmptyState, ErrorState, Skeleton, TextField } from '@/shared/ui';
-import { REASON_MAX, listAdmins, setRestricted } from '../data/team.repository';
-import type { TeamMember } from '../data/team.repository';
+import { Badge, Button, Dialog, EmptyState, ErrorState, Skeleton, Switch, TextField } from '@/shared/ui';
+import {
+  AREAS,
+  REASON_MAX,
+  listAdmins,
+  listPermissions,
+  setPermission,
+  setRestricted,
+} from '../data/team.repository';
+import type { Area, TeamMember } from '../data/team.repository';
 import styles from './team.module.css';
 
-/** /admin/admin-team (Owner only): restrict an admin or lift the restriction. A restricted admin keeps the account and loses every admin power. */
+/** /admin/admin-team (Owner only): what each admin may manage, and restricting one. A restricted admin keeps the account and loses every admin power. */
 export default function AdminTeamPage() {
   const { t, i18n } = useTranslation('admin-team');
   const common = useTranslation('common').t;
   const lang = i18n.language === 'en' ? 'en' : 'fa';
   const [members, setMembers] = useState<TeamMember[] | null>(null);
   const [failed, setFailed] = useState(false);
+  const [granted, setGranted] = useState<Set<string>>(new Set());
   const [target, setTarget] = useState<TeamMember | null>(null);
   const [reason, setReason] = useState('');
   const [busy, setBusy] = useState(false);
@@ -23,7 +31,9 @@ export default function AdminTeamPage() {
   const load = useCallback(async () => {
     setFailed(false);
     try {
-      setMembers(await listAdmins());
+      const [admins, permissions] = await Promise.all([listAdmins(), listPermissions()]);
+      setMembers(admins);
+      setGranted(permissions);
     } catch (error) {
       reportError(error, { moduleId: 'admin-team', code: 'ADMIN_TEAM_LIST_FAILED' });
       setFailed(true);
@@ -32,6 +42,20 @@ export default function AdminTeamPage() {
   useEffect(() => {
     void load();
   }, [load]);
+
+  const allow = async (member: TeamMember, area: Area, allowed: boolean) => {
+    setBusy(true);
+    setResult(null);
+    try {
+      await setPermission(member.user_id, area, allowed);
+      setResult('done');
+      await load();
+    } catch (error) {
+      reportError(error, { moduleId: 'admin-team', code: 'ADMIN_TEAM_PERMISSION_FAILED' });
+      setResult('failed');
+    }
+    setBusy(false);
+  };
 
   const confirm = async () => {
     if (!target) return;
@@ -88,6 +112,15 @@ export default function AdminTeamPage() {
                   {m.reason ? ` · ${t('reason')}: ${m.reason}` : ''}
                 </p>
               ) : null}
+              {AREAS.map((area) => (
+                <Switch
+                  key={area}
+                  label={t(`may.${area}`)}
+                  checked={granted.has(`${m.user_id}:${area}`)}
+                  disabled={busy}
+                  onChange={(e) => void allow(m, area, e.target.checked)}
+                />
+              ))}
               <div>
                 <Button
                   variant={m.restricted ? 'secondary' : 'destructive'}

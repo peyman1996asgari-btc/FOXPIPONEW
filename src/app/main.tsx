@@ -14,6 +14,7 @@ import '@/shared/styles/typography.css';
 import '@/shared/styles/base.css';
 import '@/shared/styles/theme.css';
 import { createI18n } from '@/core/i18n/init';
+import { applySiteSettings, refreshSiteSettings } from '@/core/site/settings';
 import { App } from './App';
 import { AppProviders } from './providers';
 import { bindLocale, readStoredLocale } from '@/modules/locale/locale';
@@ -26,6 +27,9 @@ const i18n = createI18n(readStoredLocale(), appResources);
 bindLocale(i18n);
 
 startReveal();
+// The admins' choice of motion and clock: the last known one at once, then the current one.
+applySiteSettings();
+void refreshSiteSettings();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

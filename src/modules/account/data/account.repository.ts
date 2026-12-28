@@ -100,3 +100,11 @@ export const requestReauthentication = (): Promise<void> =>
     const { error } = await client().auth.reauthenticate();
     if (error) throw error;
   });
+
+/** Which of these foxes somebody else already holds. */
+export const takenFoxes = (candidates: string[]): Promise<string[]> =>
+  guard(async () => {
+    const { data, error } = await client().rpc('account_taken_foxes', { candidates });
+    if (error) throw error;
+    return Array.isArray(data) ? data.filter((x): x is string => typeof x === 'string') : [];
+  });

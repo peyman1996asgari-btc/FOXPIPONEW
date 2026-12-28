@@ -1,59 +1,115 @@
-import { useEffect, useState } from 'react';
-import { Link } from 'react-router';
+import { useEffect, useRef, useState } from 'react';
+import type { KeyboardEvent, MouseEvent, PointerEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ButtonLink, cx } from '@/shared/ui';
-import plan from '../assets/plan.svg';
-import protect from '../assets/protect.svg';
-import review from '../assets/review.svg';
+import { ButtonLink, Skeleton, cx } from '@/shared/ui';
+import { ROTATE_MS, releaseStep, visibleBanners, wrap } from '../logic/carousel';
+import { bannerImage } from './art';
+import { useBanners } from './useBanners';
 import styles from './banners.module.css';
 
-const BANNERS = [
-  { id: 'protect', art: protect, to: '/app/calculator' },
-  { id: 'plan', art: plan, to: '/app/calculator' },
-  { id: 'review', art: review, to: '/app/journal' },
-] as const;
-
-/** One banner at a time. It turns by itself unless the person is on it or prefers less motion. */
+/**
+ * The banner of the home pages. It turns every ten seconds. There are no arrows or dots: a tap or click shows the
+ * next one, a swipe or drag moves either way, and pressing holds the current one. Arrow keys work for keyboards.
+ */
 export default function HeroBanner() {
-  const { t } = useTranslation('banners');
+  const { t, i18n } = useTranslation('banners');
+  const lang = i18n.language === 'en' ? 'en' : 'fa';
+  const { banners, phase, signedIn } = useBanners();
+  const list = visibleBanners(banners, signedIn);
+  const count = list.length;
   const [index, setIndex] = useState(0);
-  const [held, setHeld] = useState(false);
-  const banner = BANNERS[index]!;
+  const [drag, setDrag] = useState<number | null>(null);
+  const [focused, setFocused] = useState(false);
+  const press = useRef<{ id: number; x: number; y: number; at: number; dx: number } | null>(null);
+  const dragged = useRef(false);
+  const shown = wrap(index, count);
+  const rtl = lang === 'fa';
+  const holding = drag !== null || focused;
 
   useEffect(() => {
-    if (held || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
-    const timer = setTimeout(() => setIndex((i) => (i + 1) % BANNERS.length), 8000);
+    if (holding || count < 2) return;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    const timer = setTimeout(() => setIndex((i) => wrap(i + 1, count)), ROTATE_MS);
     return () => clearTimeout(timer);
-  }, [index, held]);
+  }, [shown, holding, count]);
+
+  if (phase === 'loading' && !count) return <Skeleton height="220px" />;
+  if (!count) return null;
+
+  const onControl = (target: EventTarget) =>
+    target instanceof Element && target.closest('a, button') !== null;
+  const down = (e: PointerEvent<HTMLElement>) => {
+    dragged.current = false;
+    if (e.button !== 0 || onControl(e.target)) return;
+    press.current = { id: e.pointerId, x: e.clientX, y: e.clientY, at: Date.now(), dx: 0 };
+    setDrag(0);
+  };
+  const move = (e: PointerEvent<HTMLElement>) => {
+    const p = press.current;
+    if (!p || p.id !== e.pointerId) return;
+    p.dx = e.clientX - p.x;
+    if (Math.abs(p.dx) > 8 && Math.abs(p.dx) > Math.abs(e.clientY - p.y)) {
+      if (!dragged.current) e.currentTarget.setPointerCapture?.(e.pointerId);
+      dragged.current = true;
+      setDrag(p.dx);
+    }
+  };
+  const end = (e: PointerEvent<HTMLElement>, cancelled: boolean) => {
+    const p = press.current;
+    if (!p || p.id !== e.pointerId) return;
+    press.current = null;
+    setDrag(null);
+    // A cancelled press is the page scrolling under the finger.
+    if (cancelled || count < 2) return;
+    const step = releaseStep(p.dx, Date.now() - p.at, rtl);
+    if (step) setIndex(wrap(shown + step, count));
+  };
+  const key = (e: KeyboardEvent<HTMLElement>) => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault();
+    setIndex(wrap(shown + ((e.key === 'ArrowRight') !== rtl ? 1 : -1), count));
+  };
 
   return (
     <section
       className={styles.hero}
       aria-label={t('label')}
-      onMouseEnter={() => setHeld(true)}
-      onMouseLeave={() => setHeld(false)}
-      onFocus={() => setHeld(true)}
-      onBlur={() => setHeld(false)}
+      aria-roledescription={t('carousel')}
+      tabIndex={0}
+      onPointerDown={down}
+      onPointerMove={move}
+      onPointerUp={(e) => end(e, false)}
+      onPointerCancel={(e) => end(e, true)}
+      onClickCapture={(e: MouseEvent) => dragged.current && e.preventDefault()}
+      onDragStart={(e) => e.preventDefault()}
+      onContextMenu={(e) => !onControl(e.target) && e.preventDefault()}
+      onKeyDown={key}
+      onFocus={(e) => e.target.matches(':focus-visible') && setFocused(true)}
+      onBlur={() => setFocused(false)}
     >
-      <div key={banner.id} className={styles.copy}>
-        <p className={styles.topic}>{t(`${banner.id}.topic`)}</p>
-        <h2 className={styles.title}>{t(`${banner.id}.title`)}</h2>
-        <p className={styles.text}>{t(`${banner.id}.text`)}</p>
-        <ButtonLink to={banner.to}>{t(`${banner.id}.button`)}</ButtonLink>
-      </div>
-      <Link to={banner.to} className={styles.art} tabIndex={-1} aria-hidden="true">
-        <img key={banner.id} src={banner.art} alt="" width="1600" height="900" />
-      </Link>
-      <div className={styles.dots}>
-        {BANNERS.map((b, i) => (
-          <button
+      <div
+        className={cx(styles.track, drag !== null && styles.dragging)}
+        style={{ transform: `translateX(calc(${(rtl ? 100 : -100) * shown}% + ${drag ?? 0}px))` }}
+      >
+        {list.map((b, i) => (
+          <div
             key={b.id}
-            type="button"
-            className={cx(styles.dot, i === index && styles.current)}
-            aria-label={t('show', { n: i + 1 })}
-            aria-current={i === index}
-            onClick={() => setIndex(i)}
-          />
+            className={styles.slide}
+            role="group"
+            aria-label={t('position', { n: i + 1, total: count })}
+            inert={i !== shown}
+          >
+            <div className={styles.copy}>
+              <h2 className={styles.title}>{b[`title_${lang}`]}</h2>
+              {b[`text_${lang}`] ? <p className={styles.text}>{b[`text_${lang}`]}</p> : null}
+              {b.link && b[`button_${lang}`] ? (
+                <ButtonLink to={b.link}>{b[`button_${lang}`]}</ButtonLink>
+              ) : null}
+            </div>
+            <div className={styles.art} aria-hidden="true">
+              <img src={bannerImage(b)} alt="" width="1600" height="900" draggable={false} />
+            </div>
+          </div>
         ))}
       </div>
     </section>

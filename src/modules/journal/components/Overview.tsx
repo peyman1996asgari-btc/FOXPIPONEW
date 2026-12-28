@@ -1,36 +1,18 @@
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { formatNumber, formatSigned, parseNumber } from '@/shared/format/number';
 import { Notice, Panel, Stats, TextField } from '@/shared/ui';
 import type { Entry } from '../data/journal.schemas';
+import { useDailyLimit } from '../logic/limit';
 import { tradeStats } from '../logic/trade';
 import { EquityChart } from './EquityChart';
-
-const LIMIT_KEY = 'journal.dailyloss.foxpipo';
-const readLimit = () => {
-  try {
-    return localStorage.getItem(LIMIT_KEY) ?? '';
-  } catch {
-    return '';
-  }
-};
 
 /** Figures, the equity curve and the person's daily loss limit. */
 export function Overview({ entries }: { entries: Entry[] }) {
   const { t } = useTranslation('journal');
-  const [limit, setLimit] = useState(readLimit);
+  const [limit, save] = useDailyLimit();
   const s = tradeStats(entries);
   const max = parseNumber(limit);
   const percent = (v: number | null) => (v === null ? '—' : `${formatNumber(v, 0)}%`);
-
-  const save = (value: string) => {
-    setLimit(value);
-    try {
-      localStorage.setItem(LIMIT_KEY, value);
-    } catch {
-      /* Private mode: kept until the page is closed. */
-    }
-  };
 
   if (s.trades === 0) return null;
   return (

@@ -137,5 +137,11 @@
       "soon_open": "New York opens in {{minutes}} minutes.",
       "soon_close": "New York closes in {{minutes}} minutes."
     }
-  }
+  },
+  "viewAs": "View",
+  "tabClock": "Clock",
+  "tabTimeline": "Timeline",
+  "dialOpens": "{{name}} opens",
+  "dialCloses": "{{name}} closes",
+  "dialLabel": "24-hour session clock, now {{time}}"
 }

@@ -7,7 +7,8 @@ export type ModuleKind = 'system' | 'feature';
 export type ModuleStatus = 'enabled' | 'disabled' | 'updating';
 export type ShellId = 'public' | 'auth' | 'app' | 'admin';
 export type WidgetSize = 'sm' | 'md' | 'lg';
-export type SlotId = 'topbar.end' | 'home.top' | 'app.root' | 'account.sections';
+export type SlotId =
+  'topbar.end' | 'home.top' | 'home.main' | 'public.top' | 'public.main' | 'app.root' | 'settings.sections';
 
 /** A text in both languages, as stored in module_state.message. */
 export interface Localized {
@@ -58,6 +59,8 @@ export interface ModuleManifest {
   minRole: Role | null;
   routes: ModuleRoute[];
   menu?: MenuItem;
+  /** A second entry for the admin panel, when the module has both app pages and admin pages. */
+  adminMenu?: MenuItem;
   widgets?: HomeWidget[];
   slots?: Partial<Record<SlotId, SlotEntry>>;
   emits: EventType[];

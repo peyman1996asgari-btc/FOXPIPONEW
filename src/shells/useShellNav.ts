@@ -1,5 +1,7 @@
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useMenu } from '@/core/modules';
+import { useMenu, useRegistry } from '@/core/modules';
+import { prefetchModule, prefetchWhenIdle } from '@/core/modules/prefetch';
 import { hasRole, useSession } from '@/core/session/store';
 import type { NavItem } from '@/shared/layout';
 
@@ -8,6 +10,10 @@ export function useShellNav(shell: 'app' | 'admin'): NavItem[] {
   const { t } = useTranslation('shell');
   const entries = useMenu(shell);
   const session = useSession();
+  const registry = useRegistry();
+  // Page code of the open sections is fetched in idle time, so switching between them is immediate.
+  const ids = entries.map((e) => e.id).join();
+  useEffect(() => prefetchWhenIdle(registry, ids.split(','), shell), [registry, ids, shell]);
   const home: NavItem =
     shell === 'app'
       ? { id: 'home', to: '/app', end: true, icon: 'home', label: t('app.menuItems.home') }
@@ -27,6 +33,7 @@ export function useShellNav(shell: 'app' | 'admin'): NavItem[] {
       to: e.to,
       icon: e.icon,
       label: t(e.labelKey),
+      warm: () => prefetchModule(registry.byId.get(e.id), shell),
       badge: e.badge ? t(`status.${e.badge}`, { ns: 'common' }) : undefined,
     })),
   ];

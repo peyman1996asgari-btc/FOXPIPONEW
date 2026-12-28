@@ -270,6 +270,12 @@ export class MockBackend {
         else this.restricted.delete(target);
         return void (await json(200, null)), true;
       }
+      case 'GET /rest/v1/admin_team_permissions':
+        return void (await json(200, [])), true;
+      case 'POST /rest/v1/rpc/admin_team_set_permission':
+        return void (await route.fulfill({ status: 204, headers: cors })), true;
+      case 'POST /rest/v1/rpc/account_taken_foxes':
+        return void (await json(200, [])), true;
       case 'POST /rest/v1/rpc/analytics_track_view':
       case 'POST /rest/v1/rpc/analytics_note_session':
         return void (await json(200, null)), true;

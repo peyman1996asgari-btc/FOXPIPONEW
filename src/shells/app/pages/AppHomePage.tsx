@@ -35,6 +35,7 @@ export function AppHomePage() {
             </ul>
           )}
         </section>
+        <Slot id="home.main" />
         <ResponsiveGrid>
           {widgets.map((entry) => (
             <WidgetEntry key={entry.key} entry={entry} />

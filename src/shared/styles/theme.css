@@ -33,11 +33,11 @@ body::after {
 }
 
 :root:not([data-motion='off']) body::before {
-  animation: drift-a 26s ease-in-out infinite alternate;
+  animation: drift-a calc(26s / var(--motion-speed, 1)) ease-in-out infinite alternate;
 }
 
 :root:not([data-motion='off']) body::after {
-  animation: drift-b 34s ease-in-out infinite alternate;
+  animation: drift-b calc(34s / var(--motion-speed, 1)) ease-in-out infinite alternate;
 }
 
 @keyframes drift-a {
@@ -55,11 +55,11 @@ body::after {
 /* Reveal on scroll. The attribute is set by shared/motion/reveal.ts, so without JavaScript nothing is ever hidden. */
 [data-reveal='pending'] {
   opacity: 0;
-  translate: 0 24px;
+  translate: 0 14px;
 }
 
 [data-reveal='shown'] {
-  animation: reveal 640ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  animation: reveal calc(360ms / var(--motion-speed, 1)) cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
 }
 
 @keyframes reveal {
@@ -91,4 +91,9 @@ input[type='file']::file-selector-button {
     opacity: 1;
     translate: none;
   }
+}
+
+/* Light theme: the dark shape under the large fox artwork (same size and place as the picture). */
+:root[data-theme='light'] img[data-fox] {
+  background: url('../brand/logo-hero-shade.png') center / contain no-repeat;
 }

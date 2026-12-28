@@ -26,6 +26,7 @@ it('refuses a bad address', () => {
     summary_en: '',
     body_en: '',
     published: false,
+    image_path: null,
   };
   expect(articleInputSchema.safeParse(input).error?.issues[0]?.message).toBe('slug');
 });

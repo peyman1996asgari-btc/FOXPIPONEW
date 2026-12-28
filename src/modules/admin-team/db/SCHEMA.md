@@ -8,3 +8,5 @@
 - `has_role()` (migration `20261221100200`): Owner همیشه true؛ Admin محدودشده برای 'admin' false.
 
 تست: `supabase/tests/admin_team.test.sql`.
+
+- `public.admin_team_permissions` (migration `20261227100000`): `user_id`, `permission` (`articles` | `banners`). خواندن برای خود فرد یا Owner؛ نوشتن فقط با `admin_team_set_permission(target, area, allowed)` (فقط Owner؛ هدف باید Admin باشد). `can_manage(area)` همین را بررسی می‌کند.

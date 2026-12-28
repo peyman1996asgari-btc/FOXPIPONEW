@@ -31,7 +31,7 @@ export function Hero() {
                 d="M0 104 C40 96 52 70 92 78 S150 96 186 64 S246 52 276 58 S336 14 400 12"
               />
             </svg>
-            <img className={styles.fox} src={foxLogo} alt="" width={640} height={640} />
+            <img className={styles.fox} data-fox="" src={foxLogo} alt="" width={640} height={640} />
             {(['calculator', 'book', 'clock', 'candles'] as const).map((name) => (
               <span key={name} className={styles.float}>
                 <IconTile name={name} />

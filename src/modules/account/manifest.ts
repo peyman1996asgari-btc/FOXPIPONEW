@@ -5,7 +5,7 @@ export default defineModule({
   contract: 1,
   id: 'account',
   kind: 'system',
-  version: '0.1.0',
+  version: '0.2.0',
   nameKey: 'account:name',
   defaultStatus: 'enabled',
   minRole: 'user',
@@ -21,5 +21,5 @@ export default defineModule({
   emits: [],
   listens: ['session.changed'],
   activate: startAccount,
-  api: { tables: ['profiles'], rpc: [], functions: [] },
+  api: { tables: ['profiles'], rpc: ['account_taken_foxes'], functions: [] },
 });

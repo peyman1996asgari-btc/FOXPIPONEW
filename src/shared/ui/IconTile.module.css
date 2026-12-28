@@ -79,16 +79,16 @@
 
 :global(:root:not([data-motion='off'])) .md,
 :global(:root:not([data-motion='off'])) .lg {
-  animation: float 4.5s ease-in-out infinite;
+  animation: float calc(4.5s / var(--motion-speed, 1)) ease-in-out infinite;
 }
 
 :global(:root:not([data-motion='off'])) .tile::after {
-  animation: sweep 4.5s ease-in-out infinite;
+  animation: sweep calc(4.5s / var(--motion-speed, 1)) ease-in-out infinite;
 }
 
 /* The glyph draws a small gesture of its own now and then. */
 :global(:root:not([data-motion='off'])) .tile svg {
-  animation: nudge 6s ease-in-out infinite;
+  animation: nudge calc(6s / var(--motion-speed, 1)) ease-in-out infinite;
 }
 
 @media (hover: hover) and (pointer: fine) {

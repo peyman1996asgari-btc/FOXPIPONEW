@@ -5,3 +5,7 @@
   block-size: 40px;
   background: url('../brand/logo-header.png') center / contain no-repeat;
 }
+
+:global(:root[data-theme='light']) .mark {
+  background-image: url('../brand/logo-header.png'), url('../brand/logo-header-shade.png');
+}

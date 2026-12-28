@@ -137,5 +137,11 @@
       "soon_open": "سشن نیویورک تا {{minutes}} دقیقهٔ دیگر باز می‌شود.",
       "soon_close": "سشن نیویورک تا {{minutes}} دقیقهٔ دیگر بسته می‌شود."
     }
-  }
+  },
+  "viewAs": "نمایش",
+  "tabClock": "ساعت",
+  "tabTimeline": "خط زمانی",
+  "dialOpens": "{{name}} باز می‌شود",
+  "dialCloses": "{{name}} بسته می‌شود",
+  "dialLabel": "ساعت ۲۴ ساعتهٔ سشن‌ها، اکنون {{time}}"
 }

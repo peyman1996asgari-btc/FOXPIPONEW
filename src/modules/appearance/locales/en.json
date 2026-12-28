@@ -1,0 +1,15 @@
+{
+  "name": "Appearance",
+  "menu": "Appearance",
+  "title": "Appearance",
+  "intro": "These choices apply to every visitor; people do not see them as settings.",
+  "motion": "Motion effects",
+  "motionHint": "Moving backdrop, icons and sections appearing. A device's reduce-motion setting always wins.",
+  "speed": "Effect speed",
+  "speedValue": "{{value}}×",
+  "clock": "Session clock look",
+  "classic": "Analog",
+  "modern": "Digital",
+  "save": "Save",
+  "saved": "Saved. Others see it on their next page load."
+}

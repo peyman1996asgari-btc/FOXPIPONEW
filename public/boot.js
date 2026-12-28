@@ -36,18 +36,23 @@
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', theme === 'light' ? '#aeb5da' : '#090b1c');
 
-    // Decorative motion: the saved choice, otherwise the operating system's "reduce motion" setting.
-    var motion = read('motion.foxpipo');
-    if (motion !== 'on' && motion !== 'off') {
-      var reduce = false;
-      try {
-        reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      } catch {
-        reduce = false;
-      }
-      motion = reduce ? 'off' : 'on';
+    // Decorative motion and its speed are chosen by the admins (last known values are cached under site.foxpipo).
+    // The operating system's "reduce motion" setting always wins.
+    var site = null;
+    try {
+      site = JSON.parse(read('site.foxpipo') || 'null');
+    } catch {
+      site = null;
     }
-    root.setAttribute('data-motion', motion);
+    var reduce = false;
+    try {
+      reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    } catch {
+      reduce = false;
+    }
+    root.setAttribute('data-motion', reduce || (site && site.motionEnabled === false) ? 'off' : 'on');
+    var speed = site && Number(site.motionSpeed);
+    if (speed >= 0.25 && speed <= 3 && root.style) root.style.setProperty('--motion-speed', String(speed));
   } catch {
     // Never block the page: the HTML already carries the dark, Persian, right-to-left defaults.
   }

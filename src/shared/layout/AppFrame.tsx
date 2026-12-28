@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { Link, NavLink } from 'react-router';
 import type { IconName } from '@/shared/icons';
-import { BrandLogo, BrandMark, IconButton, IconTile, Sheet, cx } from '@/shared/ui';
+import { BrandLogo, BrandMark, Credit, IconButton, IconTile, Sheet, cx } from '@/shared/ui';
 import styles from './AppFrame.module.css';
 
 export interface NavItem {
@@ -14,7 +14,15 @@ export interface NavItem {
   end?: boolean;
   /** Small status text next to the label (for example "Updating"). */
   badge?: string;
+  /** Called when the person is about to open the item (pointer over it, focus or touch). */
+  warm?: () => void;
 }
+
+const warming = (item: NavItem) => ({
+  onPointerEnter: item.warm,
+  onTouchStart: item.warm,
+  onFocus: item.warm,
+});
 
 export interface AppFrameLabels {
   skip: string;
@@ -96,7 +104,14 @@ export function AppFrame({ variant, title, homeTo, nav, topbarEnd, labels, child
         </div>
         <nav className={styles.sidebarNav} aria-label={labels.primaryNav}>
           {nav.map((item) => (
-            <NavLink key={item.id} to={item.to} end={item.end} className={linkClass} title={item.label}>
+            <NavLink
+              key={item.id}
+              to={item.to}
+              end={item.end}
+              className={linkClass}
+              title={item.label}
+              {...warming(item)}
+            >
               <IconTile name={item.icon} size="sm" />
               <span className={styles.sidebarLabel}>{item.label}</span>
               {item.badge ? <span className={styles.badge}>{item.badge}</span> : null}
@@ -134,13 +149,20 @@ export function AppFrame({ variant, title, homeTo, nav, topbarEnd, labels, child
 
         <main id="main" className={cx(styles.content, isApp && styles.withBottomNav)}>
           <div className={styles.inner}>{children}</div>
+          <Credit />
         </main>
       </div>
 
       {isApp ? (
         <nav className={styles.bottomNav} aria-label={labels.primaryNav}>
           {bottomItems.map((item) => (
-            <NavLink key={item.id} to={item.to} end={item.end} className={styles.bottomItem}>
+            <NavLink
+              key={item.id}
+              to={item.to}
+              end={item.end}
+              className={styles.bottomItem}
+              {...warming(item)}
+            >
               <IconTile name={item.icon} size="sm" />
               <span>{item.label}</span>
               {item.badge ? <span className={styles.dot} title={item.badge} /> : null}
@@ -159,7 +181,14 @@ export function AppFrame({ variant, title, homeTo, nav, topbarEnd, labels, child
         {sheetOpen ? <div className={styles.sheetTools}>{topbarEnd}</div> : null}
         <nav className={styles.sheetNav} aria-label={labels.primaryNav}>
           {nav.map((item) => (
-            <NavLink key={item.id} to={item.to} end={item.end} className={linkClass} onClick={closeSheet}>
+            <NavLink
+              key={item.id}
+              to={item.to}
+              end={item.end}
+              className={linkClass}
+              onClick={closeSheet}
+              {...warming(item)}
+            >
               <IconTile name={item.icon} size="sm" />
               <span>{item.label}</span>
               {item.badge ? <span className={styles.badge}>{item.badge}</span> : null}

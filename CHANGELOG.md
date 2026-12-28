@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.18.0.2
+
+- Database: `20261227100000_content__home_social_settings.sql` and `20261227101000_content__six_articles.sql` (run by hand, in this order), then `supabase/scripts/enable_content.sql`. No new dependency. Details in `docs/RELEASE_0.18.0.2.md`.
+  - Light theme: a dark shade in the exact shape of the logo sits under it everywhere.
+  - Banners and articles on the public home and the dashboard; managed by the Owner and by Admins the Owner allows. New carousel (10 s, swipe or tap, hold to pause, no arrows).
+  - Articles: newest one large, the rest by likes; likes, comments, reports, moderation; six new articles.
+  - New system modules `settings` and `appearance`; analog clock and time-zone picker back in sessions; fox avatars; developer credit; loading indicator and module prefetch.
+  - Modules: `banners` 0.2.0, `articles` 0.2.0, `sessions` 0.3.0, `account` 0.2.0, `admin-team` 0.2.0, `theme` 0.3.0, `locale` 0.2.0, `alerts` 0.1.1, `journal` 0.4.0.
+
 ## 0.18.0.1
 
 - Theme release, no database change and no new dependency. Brand Book v3; rules for module authors in `docs/THEME.md`.

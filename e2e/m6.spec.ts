@@ -81,16 +81,19 @@ test.describe('user: account, avatar, settings', () => {
     expect(backend.count('PATCH /rest/v1/profiles')).toBe(0);
   });
 
-  test('avatar: random preset, hand-picked preset, remove', async ({ page }) => {
+  test('avatar: a fox is offered, chosen and removed', async ({ page }) => {
     const backend = await setup(page, USER.email);
     await page.goto('/app/account');
-    await page.getByRole('button', { name: account.avatar.random }).click();
+    const list = page.getByRole('list', { name: account.avatar.presets });
+    await expect(list.getByRole('button')).toHaveCount(12);
+    await page.getByRole('button', { name: account.avatar.more }).click();
+    const first = list.getByRole('button').first();
+    await first.click();
     await expect(page.getByText(account.avatar.result.saved)).toBeVisible();
+    await expect(first).toHaveAttribute('aria-pressed', 'true');
     const id = [...backend.users.values()].find((u) => u.email === USER.email)!.id;
     expect(backend.profiles.get(id)).toMatchObject({ avatar_type: 'preset', avatar_path: null });
-    const first = page.getByRole('list', { name: account.avatar.presets }).getByRole('button').first();
-    await first.click();
-    await expect(first).toHaveAttribute('aria-pressed', 'true');
+    expect(String(backend.profiles.get(id)?.avatar_preset)).toMatch(/^fox-[0-9a-z]{8}$/);
     await page.getByRole('button', { name: account.avatar.remove }).click();
     await expect.poll(() => backend.profiles.get(id)?.avatar_type).toBeNull();
   });
@@ -115,7 +118,7 @@ test.describe('user: account, avatar, settings', () => {
 
   test('alert sound is off by default, and a choice is saved and survives a reload', async ({ page }) => {
     const backend = await setup(page, USER.email);
-    await page.goto('/app/account');
+    await page.goto('/app/settings');
     const select = page.getByLabel(alerts.settings.sound, { exact: true });
     await expect(select).toHaveValue('off');
     await select.selectOption('critical');

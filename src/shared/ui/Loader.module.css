@@ -1,0 +1,70 @@
+/* The ring keeps turning even when decorative motion is off: it is the only sign that work is going on.
+   The operating system's "reduce motion" setting replaces the turn with a slow fade. */
+.loader,
+.inline {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  min-block-size: 220px;
+}
+
+.inline {
+  min-block-size: 96px;
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 72px;
+  block-size: 72px;
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0 30%,
+    var(--color-violet),
+    var(--color-cyan),
+    var(--color-brand-coral)
+  );
+  mask: radial-gradient(farthest-side, transparent calc(100% - 4px), var(--color-text-primary) 0);
+  animation: turn 0.9s linear infinite;
+}
+
+.fox {
+  display: flex;
+  animation: breathe 1.4s ease-in-out infinite alternate;
+}
+
+.text {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-caption);
+}
+
+@keyframes turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes breathe {
+  to {
+    transform: scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring {
+    animation: breathe 1.6s ease-in-out infinite alternate;
+  }
+
+  .fox {
+    animation: none;
+  }
+}

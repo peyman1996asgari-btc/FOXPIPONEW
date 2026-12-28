@@ -3,7 +3,7 @@ import type { LazyExoticComponent, ComponentType } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ErrorBoundary } from '@/core/errors/ErrorBoundary';
 import { RequireRole } from '@/core/session/guards';
-import { ErrorState, Skeleton } from '@/shared/ui';
+import { ErrorState, Loader } from '@/shared/ui';
 import { ModuleGate } from './ModuleGate';
 import { effectiveMinRole } from './selectors';
 import type { ModuleManifest, ModuleRoute as ModuleRouteDef } from './types';
@@ -38,7 +38,7 @@ export function ModuleRouteElement({ module, route }: { module: ModuleManifest; 
             />
           )}
         >
-          <Suspense fallback={<Skeleton width="60%" height="1.5em" />}>
+          <Suspense fallback={<Loader />}>
             <Page />
           </Suspense>
         </ErrorBoundary>

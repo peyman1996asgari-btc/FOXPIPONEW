@@ -5,7 +5,7 @@ export default defineModule({
   contract: 1,
   id: 'alerts',
   kind: 'system',
-  version: '0.1.0',
+  version: '0.1.1',
   nameKey: 'alerts:name',
   defaultStatus: 'enabled',
   minRole: 'user',
@@ -17,7 +17,7 @@ export default defineModule({
   widgets: [{ id: 'alerts.list', size: 'md', order: 20, load: () => import('./widgets/AlertsListWidget') }],
   slots: {
     'topbar.end': { order: 10, load: () => import('./components/BellButton') },
-    'account.sections': { order: 20, load: () => import('./components/AlertSettingsCard') },
+    'settings.sections': { order: 20, load: () => import('./components/AlertSettingsCard') },
   },
   emits: [],
   listens: ['alert.requested', 'session.changed'],

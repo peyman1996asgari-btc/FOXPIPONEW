@@ -22,20 +22,25 @@ async function render(path: string, locale: 'fa' | 'en') {
   );
 }
 
-test('every shell shows the language and theme buttons from the two system modules', async () => {
-  for (const path of ['/', '/auth/login', '/app', '/admin']) {
+test('the public and sign-in pages show the language and theme buttons; inside the app they live in Settings', async () => {
+  for (const path of ['/', '/auth/login']) {
     const html = await render(path, 'fa');
     expect(html, path).toContain('تغییر زبان به انگلیسی');
     expect(html, path).toContain('تغییر به تم روشن');
   }
+  for (const path of ['/app', '/admin'])
+    expect(await render(path, 'fa'), path).not.toContain('تغییر به تم روشن');
+  const settings = await render('/app/settings', 'fa');
+  expect(settings).toContain('زبان سایت');
+  expect(settings).toContain('رنگ‌بندی');
 });
 
 test('switching the language changes every text, not just the direction', async () => {
   for (const path of ['/', '/auth/login', '/app', '/admin']) {
     const fa = await render(path, 'fa');
     const en = await render(path, 'en');
-    expect(en, path).toContain('Switch language to Persian');
-    expect(en, path).toContain('Switch to light theme');
     expect(fa).not.toBe(en);
   }
+  expect(await render('/', 'en')).toContain('Switch language to Persian');
+  expect(await render('/app/settings', 'en')).toContain('Color theme');
 });

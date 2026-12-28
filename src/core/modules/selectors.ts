@@ -42,16 +42,17 @@ export interface MenuEntry {
 export function menuFor(registry: ModuleRegistry, shell: 'app' | 'admin', ctx: AccessContext): MenuEntry[] {
   const entries: MenuEntry[] = [];
   for (const m of registry.modules) {
-    if (!m.menu || m.menu.shell !== shell) continue;
+    const menu = [m.menu, m.adminMenu].find((e) => e?.shell === shell);
+    if (!menu) continue;
     if (!hasRole(ctx.session, effectiveMinRole(m, shell))) continue;
     const access = resolveAccess(m, ctx.rows.get(m.id), rolesOf(ctx.session));
     if (access.kind === 'blocked' && access.reason === 'disabled') continue;
     entries.push({
       id: m.id,
       to: `/${shell}/${m.id}`,
-      labelKey: m.menu.labelKey,
-      icon: m.menu.icon,
-      order: m.menu.order,
+      labelKey: menu.labelKey,
+      icon: menu.icon,
+      order: menu.order,
       badge: access.kind === 'open' ? undefined : access.reason,
     });
   }

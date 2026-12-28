@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import { EMPTY_PROFILE, passwordFormSchema, profileFormSchema, toProfile } from '../data/account.schemas';
-import { PRESETS, PRESET_IDS, presetById, randomPreset } from '../lib/presets';
+import { foxChoices, foxId, parseFox } from '@/shared/brand/fox';
 
 describe('profile form', () => {
   test('names are optional, trimmed, ≤60 and free of control characters', () => {
@@ -43,16 +43,19 @@ test('a profile row becomes a profile; garbage becomes the empty profile', () =>
   expect(toProfile(null)).toEqual(EMPTY_PROFILE);
 });
 
-describe('presets', () => {
-  test('twelve unique ids that satisfy the database pattern', () => {
-    expect(PRESETS).toHaveLength(12);
-    expect(new Set(PRESET_IDS).size).toBe(12);
-    for (const id of PRESET_IDS) expect(id).toMatch(/^[a-z0-9-]{1,32}$/);
+describe('fox avatars', () => {
+  test('offers different foxes whose ids satisfy the database pattern', () => {
+    const ids = foxChoices('user-1', 0, 16);
+    expect(new Set(ids).size).toBe(16);
+    for (const id of ids) {
+      expect(id).toMatch(/^[a-z0-9-]{1,32}$/);
+      expect(foxId(parseFox(id)!)).toBe(id);
+    }
+    expect(foxChoices('user-1', 0, 16)).toEqual(ids);
+    expect(foxChoices('user-1', 1, 16)).not.toEqual(ids);
+    expect(foxChoices('user-2', 0, 16)).not.toEqual(ids);
   });
-  test('random never returns the excluded preset and covers the range', () => {
-    for (let i = 0; i < 50; i++) expect(randomPreset('rings-blue').id).not.toBe('rings-blue');
-    expect(randomPreset(null, () => 0).id).toBe(PRESETS[0]!.id);
-    expect(randomPreset(null, () => 0.9999).id).toBe(PRESETS.at(-1)!.id);
-    expect(presetById('nope')).toBeNull();
+  test('rejects ids that are not foxes', () => {
+    for (const id of ['rings-blue', 'fox-zzzzzzzz', 'fox-1', null]) expect(parseFox(id)).toBeNull();
   });
 });

@@ -2,7 +2,7 @@ import { Link, Outlet } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import foxLogo from '@/shared/brand/logo-hero.png';
 import { Slot } from '@/core/modules';
-import { BrandLogo, IconTile } from '@/shared/ui';
+import { BrandLogo, Credit, IconTile } from '@/shared/ui';
 import styles from './AuthShell.module.css';
 import panelStyles from './BrandPanel.module.css';
 
@@ -21,7 +21,7 @@ export function AuthShell() {
         <h2 className={panelStyles.title}>{t('auth.brandTitle')}</h2>
         <p className={panelStyles.text}>{t('auth.brandText')}</p>
         <div className={panelStyles.stage} aria-hidden="true">
-          <img className={panelStyles.fox} src={foxLogo} alt="" width={640} height={640} />
+          <img className={panelStyles.fox} data-fox="" src={foxLogo} alt="" width={640} height={640} />
           <div className={panelStyles.orbit}>
             {ORBIT.map((name) => (
               <span key={name} className={panelStyles.moon}>
@@ -40,6 +40,7 @@ export function AuthShell() {
         <div className={styles.card}>
           <Outlet />
         </div>
+        <Credit />
       </main>
     </div>
   );

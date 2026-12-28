@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Slot } from '@/core/modules';
 import { PageLayout, ResponsiveGrid } from '@/shared/layout';
 import { ErrorState, Skeleton } from '@/shared/ui';
 import { ensureProfile, useProfileState } from '../account.store';
@@ -9,7 +8,7 @@ import { EmailSection } from '../components/EmailSection';
 import { PasswordSection } from '../components/PasswordSection';
 import { ProfileSection } from '../components/ProfileSection';
 
-/** /app/account: profile, avatar, email, password and the settings other modules add (slot account.sections). */
+/** /app/account: profile, avatar, email and password. Other preferences are in /app/settings. */
 export default function AccountPage() {
   const { t } = useTranslation('account');
   const { phase } = useProfileState();
@@ -34,7 +33,6 @@ export default function AccountPage() {
           <AvatarSection />
           <EmailSection />
           <PasswordSection />
-          <Slot id="account.sections" />
         </ResponsiveGrid>
       )}
     </PageLayout>

@@ -48,3 +48,21 @@ export const setRestricted = (target: string, restricted: boolean, note: string)
     });
     if (error) throw error;
   });
+
+export const AREAS = ['articles', 'banners'] as const;
+export type Area = (typeof AREAS)[number];
+
+/** What the Owner has allowed, as "userId:area" keys. */
+export const listPermissions = (): Promise<Set<string>> =>
+  guard(async () => {
+    const { data, error } = await client().from('admin_team_permissions').select('user_id,permission');
+    if (error) throw error;
+    const rows = z.array(z.object({ user_id: z.string(), permission: z.string() })).safeParse(data ?? []);
+    return new Set(rows.success ? rows.data.map((r) => `${r.user_id}:${r.permission}`) : []);
+  });
+
+export const setPermission = (target: string, area: Area, allowed: boolean): Promise<void> =>
+  guard(async () => {
+    const { error } = await client().rpc('admin_team_set_permission', { target, area, allowed });
+    if (error) throw error;
+  });

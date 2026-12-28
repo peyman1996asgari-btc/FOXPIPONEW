@@ -22,5 +22,9 @@
   "result": {
     "done": "Done. The change is active on the server.",
     "failed": "The change was not applied. Nothing was changed."
+  },
+  "may": {
+    "articles": "May manage articles",
+    "banners": "May manage banners"
   }
 }
