@@ -35,6 +35,36 @@
   list-style: none;
 }
 
+.homeFeed {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* One row. Few cards share the whole width; more than fit can be scrolled. */
+.rail {
+  display: grid;
+  grid-auto-columns: minmax(min(260px, 80%), 1fr);
+  grid-auto-flow: column;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0 0 var(--space-4);
+  overflow-x: auto;
+  list-style: none;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.rail > li {
+  scroll-snap-align: start;
+}
+
+.rail.dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+}
+
 .featured,
 .card {
   position: relative;

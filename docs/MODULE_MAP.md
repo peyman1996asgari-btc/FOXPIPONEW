@@ -5,14 +5,14 @@ Modules never import each other. They meet only through the shell, `core`, `shar
 
 | Module | Kind | Version | Pages | Widgets | Tables | Sends | Receives |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| articles | feature | 0.2.0 | /articles, /articles/:slug, /app/articles, /app/articles/:slug, /admin/articles | - | articles | - | - |
+| articles | feature | 0.3.0 | /articles, /articles/:slug, /app/articles, /app/articles/:slug, /admin/articles | - | articles | - | - |
 | banners | feature | 0.2.0 | /admin/banners | - | banners | - | - |
 | calculator | feature | 0.2.0 | /app/calculator | calculator.quick | - | - | - |
 | journal | feature | 0.4.0 | /app/journal, /app/journal/new, /app/journal/:id | journal.latest | journal_entries | journal.entry.created, alert.requested | trade.closed |
 | paper-trading | feature | 0.2.0 | /app/paper-trading | paper-trading.open | paper_trades | trade.closed | session.changed |
 | prices | feature | 0.1.0 | /app/prices | prices.board | - | - | - |
-| sessions | feature | 0.3.0 | /app/sessions | sessions.clock | - | alert.requested | - |
-| account | system | 0.2.0 | /app/account | account.summary | profiles | - | session.changed |
+| sessions | feature | 0.3.1 | /app/sessions | sessions.clock | - | alert.requested | - |
+| account | system | 0.3.0 | /app/account | account.summary | profiles | - | session.changed |
 | admin-modules | system | 0.1.0 | /admin/admin-modules | - | module_state | - | - |
 | admin-team | system | 0.2.0 | /admin/admin-team | - | admin_team_permissions | - | - |
 | alerts | system | 0.1.1 | /app/alerts, /admin/alerts | alerts.list | system_alerts, alerts_announcements, alerts_announcement_reads, profiles | - | alert.requested, session.changed |

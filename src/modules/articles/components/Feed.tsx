@@ -3,7 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { formatDateTime } from '@/shared/format/date';
 import { Icon } from '@/shared/icons';
 import type { Article, ArticleStat } from '../data/articles.repository';
-import { buildFeed } from '../logic/feed';
+import { buildFeed, buildHomeFeed } from '../logic/feed';
+import { ArticleRail } from './ArticleRail';
 import { coverOf } from './covers';
 import { useLocalized } from './useArticles';
 import styles from './articles.module.css';
@@ -19,14 +20,16 @@ export function Feed({
   stats: Map<string, ArticleStat>;
   /** Where one article opens: '/articles' or '/app/articles'. */
   base: string;
-  /** The archive page shows everything; the home pages only the first screen. */
+  /** The archive page shows everything in a grid; the home pages show a moving row of at most ten. */
   full?: boolean;
 }) {
   const { t, i18n } = useTranslation('articles');
   const localize = useLocalized();
   const lang = i18n.language === 'en' ? 'en' : 'fa';
   const likes = new Map([...stats].map(([id, s]) => [id, s.likes]));
-  const { featured, small, older } = buildFeed(articles, likes);
+  const all = buildFeed(articles, likes);
+  const home = buildHomeFeed(articles, likes);
+  const featured = full ? all.featured : home.featured;
   if (!featured) return null;
 
   const meta = (a: Article) => (
@@ -65,10 +68,19 @@ export function Feed({
     );
   };
 
+  if (full)
+    return (
+      <ul className={styles.feed}>
+        {card(featured, true)}
+        {[...all.small, ...all.older].map((a) => card(a, false))}
+      </ul>
+    );
   return (
-    <ul className={styles.feed}>
-      {card(featured, true)}
-      {(full ? [...small, ...older] : small).map((a) => card(a, false))}
-    </ul>
+    <div className={styles.homeFeed}>
+      <ul className={styles.feed}>{card(featured, true)}</ul>
+      {home.rail.length ? (
+        <ArticleRail label={t('more')}>{home.rail.map((a) => card(a, false))}</ArticleRail>
+      ) : null}
+    </div>
   );
 }

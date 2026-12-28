@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { authStorage } from './authStorage';
 
 // Rule R4: this is the only file that calls createClient. The URL and the anon key are public by design; security is RLS.
 let client: SupabaseClient | null | undefined;
@@ -14,7 +15,12 @@ export function getSupabase(): SupabaseClient | null {
   if (client !== undefined) return client;
   client = isSupabaseConfigured()
     ? createClient(url()!, anonKey()!, {
-        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
+        auth: {
+          persistSession: true,
+          autoRefreshToken: true,
+          detectSessionInUrl: true,
+          storage: authStorage,
+        },
       })
     : null;
   return client;

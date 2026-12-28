@@ -124,7 +124,8 @@
   },
   "auth": {
     "brandTitle": "Welcome to FOXPIPO",
-    "brandText": "Trade Smarter. Grow Stronger."
+    "brandText": "Trade Smarter. Grow Stronger.",
+    "home": "Home page"
   },
   "app": {
     "skip": "Skip to main content",

@@ -2,6 +2,7 @@ import { Link, Outlet } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import foxLogo from '@/shared/brand/logo-hero.png';
 import { Slot } from '@/core/modules';
+import { Icon } from '@/shared/icons';
 import { BrandLogo, Credit, IconTile } from '@/shared/ui';
 import styles from './AuthShell.module.css';
 import panelStyles from './BrandPanel.module.css';
@@ -34,6 +35,10 @@ export function AuthShell() {
         </div>
       </aside>
       <main id="main" className={styles.main}>
+        <Link to="/" className={styles.home}>
+          <Icon name="arrow-left" size={18} />
+          {t('auth.home')}
+        </Link>
         <div className={styles.controls}>
           <Slot id="topbar.end" />
         </div>

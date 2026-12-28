@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.18.0.3
+
+- No database change and no new dependency. Details in `docs/RELEASE_0.18.0.3.md`.
+  - Fix: a device clock that is ahead made the login token look expired; the client refreshed it in a loop, was rate limited and the person was signed out or refused (panel, settings, likes, comments, journal, trades).
+  - Times on the site follow the web server's clock (`shared/time/clock.ts`).
+  - Account moved into Settings; random fox picker; home link on the sign-in pages.
+  - Home articles: newest large, at most ten others in a moving row.
+  - Light theme: soft night-coloured glow under the logo. Reveal motion back to its earlier length.
+  - Modules: `account` 0.3.0, `articles` 0.3.0, `sessions` 0.3.1.
+
 ## 0.18.0.2
 
 - Database: `20261227100000_content__home_social_settings.sql` and `20261227101000_content__six_articles.sql` (run by hand, in this order), then `supabase/scripts/enable_content.sql`. No new dependency. Details in `docs/RELEASE_0.18.0.2.md`.

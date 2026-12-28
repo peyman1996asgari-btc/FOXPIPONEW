@@ -1,40 +1,6 @@
-import { useEffect } from 'react';
-import { useTranslation } from 'react-i18next';
-import { PageLayout, ResponsiveGrid } from '@/shared/layout';
-import { ErrorState, Skeleton } from '@/shared/ui';
-import { ensureProfile, useProfileState } from '../account.store';
-import { AvatarSection } from '../components/AvatarSection';
-import { EmailSection } from '../components/EmailSection';
-import { PasswordSection } from '../components/PasswordSection';
-import { ProfileSection } from '../components/ProfileSection';
+import { Navigate } from 'react-router';
 
-/** /app/account: profile, avatar, email and password. Other preferences are in /app/settings. */
+/** /app/account moved into /app/settings; old links and bookmarks land there. */
 export default function AccountPage() {
-  const { t } = useTranslation('account');
-  const { phase } = useProfileState();
-  useEffect(() => {
-    void ensureProfile();
-  }, []);
-  return (
-    <PageLayout title={t('title')}>
-      {phase === 'failed' ? (
-        <ErrorState
-          title={t('loadFailed')}
-          retryLabel={t('retry')}
-          onRetry={() => void ensureProfile(true)}
-        />
-      ) : phase === 'idle' || phase === 'loading' ? (
-        <div aria-busy="true">
-          <Skeleton height="120px" />
-        </div>
-      ) : (
-        <ResponsiveGrid>
-          <ProfileSection />
-          <AvatarSection />
-          <EmailSection />
-          <PasswordSection />
-        </ResponsiveGrid>
-      )}
-    </PageLayout>
-  );
+  return <Navigate to="/app/settings" replace />;
 }

@@ -16,7 +16,12 @@ export default function TopbarAvatar() {
   }, [session.status]);
   if (session.status !== 'authenticated') return null;
   return (
-    <Link to="/app/account" className={styles.topLink} aria-label={t('openAccount')} title={t('openAccount')}>
+    <Link
+      to="/app/settings"
+      className={styles.topLink}
+      aria-label={t('openAccount')}
+      title={t('openAccount')}
+    >
       <Avatar profile={profile} size={36} fallbackText={session.user.email} />
     </Link>
   );

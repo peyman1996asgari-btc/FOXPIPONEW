@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSiteSettings } from '@/core/site/settings';
+import { useDeviceSkew } from '@/shared/time/clock';
 import { Notice, Segmented, Select } from '@/shared/ui';
 import { newYorkPhase } from '../logic/sessions';
 import { TIMEZONES, saveSettings, useSettings } from '../logic/settings';
@@ -34,6 +35,15 @@ export function ZonePicker({ now }: { now: number }) {
   );
 }
 
+/** Said only when the device clock is wrong by more than a minute: the times shown here stay correct. */
+function SkewNotice() {
+  const { t } = useTranslation('sessions');
+  const skew = useDeviceSkew();
+  const minutes = Math.round(Math.abs(skew) / 60_000);
+  if (minutes < 1) return null;
+  return <Notice tone="info">{t(skew > 0 ? 'deviceAhead' : 'deviceBehind', { minutes })}</Notice>;
+}
+
 /** The clock in the look the admins chose: the classic analog dial (with its timeline) or the digital one. */
 export function SessionView({ snapshot, tz }: { snapshot: Snapshot; tz: string }) {
   const { t } = useTranslation('sessions');
@@ -48,6 +58,7 @@ export function SessionView({ snapshot, tz }: { snapshot: Snapshot; tz: string }
         <Clock snapshot={snapshot} tz={tz} />
         <Timeline snapshot={snapshot} />
         <ZonePicker now={snapshot.now} />
+        <SkewNotice />
       </div>
     );
   return (
@@ -66,6 +77,7 @@ export function SessionView({ snapshot, tz }: { snapshot: Snapshot; tz: string }
       />
       {tab === 'clock' ? <ClassicDial snapshot={snapshot} tz={tz} /> : <Timeline snapshot={snapshot} />}
       <ZonePicker now={snapshot.now} />
+      <SkewNotice />
       {phase ? <Notice tone="warning">{t(`ny.${phase}`)}</Notice> : null}
       {rule !== 'off' ? (
         <Notice tone={rule === 'ok' ? 'success' : 'warning'}>{t(`rule_${rule}`)}</Notice>

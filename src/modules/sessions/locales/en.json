@@ -143,5 +143,7 @@
   "tabTimeline": "Timeline",
   "dialOpens": "{{name}} opens",
   "dialCloses": "{{name}} closes",
-  "dialLabel": "24-hour session clock, now {{time}}"
+  "dialLabel": "24-hour session clock, now {{time}}",
+  "deviceAhead": "Your device clock is about {{minutes}} minutes ahead. The times on this page come from the internet.",
+  "deviceBehind": "Your device clock is about {{minutes}} minutes behind. The times on this page come from the internet."
 }

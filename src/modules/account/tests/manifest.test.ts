@@ -6,6 +6,6 @@ test('account is a system module with the page, the top-bar avatar and the summa
   expect(manifest.kind).toBe('system');
   expect(manifest.routes.map((r) => r.shell)).toEqual(['app']);
   expect(manifest.widgets?.map((w) => w.id)).toEqual(['account.summary']);
-  expect(Object.keys(manifest.slots ?? {})).toEqual(['topbar.end', 'home.top']);
+  expect(Object.keys(manifest.slots ?? {})).toEqual(['settings.sections', 'topbar.end', 'home.top']);
   expect(manifest.api.tables).toEqual(['profiles']);
 });

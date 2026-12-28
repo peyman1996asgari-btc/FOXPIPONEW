@@ -1,4 +1,5 @@
 /** Trade arithmetic and statistics. Pure functions. */
+import { now as siteNow } from '@/shared/time/clock';
 import { positionResult } from '@/shared/market/contract';
 import type { Entry, EntrySummary, Trade } from '../data/journal.schemas';
 
@@ -32,7 +33,7 @@ export interface Stats {
   equity: number[];
 }
 
-export function tradeStats(entries: EntrySummary[], now = new Date()): Stats {
+export function tradeStats(entries: EntrySummary[], now = siteNow()): Stats {
   const trades = entries
     .filter((e) => e.pnl !== null)
     .sort((a, b) => tradeTime(a).localeCompare(tradeTime(b)));

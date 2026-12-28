@@ -35,7 +35,11 @@ async function setup(page: Page, who: string | null, users = [USER, ADMIN, OWNER
 }
 
 /** Continues in the same browser page as somebody else (the sandbox browser cannot reliably open a second context). */
-async function actAs(page: Page, who: typeof USER | typeof ADMIN | typeof OWNER, users: Parameters<typeof mockSupabase>[1]): Promise<MockBackend> {
+async function actAs(
+  page: Page,
+  who: typeof USER | typeof ADMIN | typeof OWNER,
+  users: Parameters<typeof mockSupabase>[1],
+): Promise<MockBackend> {
   await page.unrouteAll({ behavior: 'ignoreErrors' });
   return mockSupabase(page, users, who.email);
 }
@@ -51,16 +55,18 @@ test.describe('user: dashboard and top bar', () => {
     await expect(page.getByText('این بخش با فعال شدن ماژول‌ها پر می‌شود.')).toHaveCount(0);
     await expect(page.locator('header button:disabled')).toHaveCount(0);
     await expect(page.locator('header').getByLabel(alerts.bell.none, { exact: true })).toBeVisible();
-    await expect(page.getByRole('link', { name: account.openAccount })).toBeVisible();
+    await expect(page.locator('header').getByRole('link', { name: account.openAccount })).toBeVisible();
     // A disabled feature module is hidden from ordinary people; the enabled one has a tile in the launcher.
     await expect(page.locator('main [data-module]').first()).toBeVisible();
   });
 });
 
 test.describe('user: account, avatar, settings', () => {
-  test('display name is saved only after the server confirmed, and shown in the greeting', async ({ page }) => {
+  test('display name is saved only after the server confirmed, and shown in the greeting', async ({
+    page,
+  }) => {
     const backend = await setup(page, USER.email);
-    await page.goto('/app/account');
+    await page.goto('/app/settings');
     await page.getByLabel(account.profile.displayName, { exact: true }).fill('  آرش  ');
     await page.getByLabel(account.profile.firstName, { exact: true }).fill('آرش');
     await page.getByRole('button', { name: account.save, exact: true }).first().click();
@@ -73,36 +79,52 @@ test.describe('user: account, avatar, settings', () => {
 
   test('a too-long name is refused before any request', async ({ page }) => {
     const backend = await setup(page, USER.email);
-    await page.goto('/app/account');
-    await page.getByLabel(account.profile.firstName, { exact: true }).evaluate((el: HTMLInputElement) => el.removeAttribute('maxlength'));
+    await page.goto('/app/settings');
+    await page
+      .getByLabel(account.profile.firstName, { exact: true })
+      .evaluate((el: HTMLInputElement) => el.removeAttribute('maxlength'));
     await page.getByLabel(account.profile.firstName, { exact: true }).fill('x'.repeat(61));
     await page.getByRole('button', { name: account.save, exact: true }).first().click();
     await expect(page.getByText(account.validation.tooLong)).toBeVisible();
     expect(backend.count('PATCH /rest/v1/profiles')).toBe(0);
   });
 
-  test('avatar: a fox is offered, chosen and removed', async ({ page }) => {
+  test('avatar: a random fox is shown, another one on the next press, chosen and removed', async ({
+    page,
+  }) => {
     const backend = await setup(page, USER.email);
-    await page.goto('/app/account');
-    const list = page.getByRole('list', { name: account.avatar.presets });
-    await expect(list.getByRole('button')).toHaveCount(12);
-    await page.getByRole('button', { name: account.avatar.more }).click();
-    const first = list.getByRole('button').first();
-    await first.click();
+    await page.goto('/app/settings');
+    const random = page.getByRole('button', { name: account.avatar.random });
+    const preview = page.locator('[data-fox-preview]');
+    await expect(preview).toHaveCount(0);
+    await random.click();
+    const first = await preview.getAttribute('data-fox-preview');
+    await random.click();
+    await expect(preview).not.toHaveAttribute('data-fox-preview', first!);
+    const wanted = await preview.getAttribute('data-fox-preview');
+    await page.getByRole('button', { name: account.avatar.choose }).click();
     await expect(page.getByText(account.avatar.result.saved)).toBeVisible();
-    await expect(first).toHaveAttribute('aria-pressed', 'true');
     const id = [...backend.users.values()].find((u) => u.email === USER.email)!.id;
-    expect(backend.profiles.get(id)).toMatchObject({ avatar_type: 'preset', avatar_path: null });
-    expect(String(backend.profiles.get(id)?.avatar_preset)).toMatch(/^fox-[0-9a-z]{8}$/);
+    expect(backend.profiles.get(id)).toMatchObject({
+      avatar_type: 'preset',
+      avatar_preset: wanted,
+      avatar_path: null,
+    });
     await page.getByRole('button', { name: account.avatar.remove }).click();
     await expect.poll(() => backend.profiles.get(id)?.avatar_type).toBeNull();
   });
 
-  test('avatar upload: a script renamed .png is refused; a real picture is stored privately in the own folder', async ({ page }) => {
+  test('avatar upload: a script renamed .png is refused; a real picture is stored privately in the own folder', async ({
+    page,
+  }) => {
     const backend = await setup(page, USER.email);
-    await page.goto('/app/account');
+    await page.goto('/app/settings');
     const input = page.locator('input[type=file]');
-    await input.setInputFiles({ name: 'evil.png', mimeType: 'image/png', buffer: Buffer.from('<script>alert(1)</script>') });
+    await input.setInputFiles({
+      name: 'evil.png',
+      mimeType: 'image/png',
+      buffer: Buffer.from('<script>alert(1)</script>'),
+    });
     await expect(page.getByText(account.avatar.result.NOT_AN_IMAGE)).toBeVisible();
     expect(backend.avatarObjects.size).toBe(0);
 
@@ -124,17 +146,21 @@ test.describe('user: account, avatar, settings', () => {
     await select.selectOption('critical');
     await expect(page.getByText(alerts.settings.saved)).toBeVisible();
     const id = [...backend.users.values()].find((u) => u.email === USER.email)!.id;
-    expect((backend.profiles.get(id)?.preferences as { alerts: { sound: string } }).alerts.sound).toBe('critical');
+    expect((backend.profiles.get(id)?.preferences as { alerts: { sound: string } }).alerts.sound).toBe(
+      'critical',
+    );
     await page.reload();
     await expect(page.getByLabel(alerts.settings.sound, { exact: true })).toHaveValue('critical');
     await page.getByRole('button', { name: alerts.settings.preview }).click();
     await expect(page.getByText(alerts.settings.previewFailed)).toHaveCount(0);
   });
 
-  test('password change asks for a one-time code when the server wants a recent sign-in', async ({ page }) => {
+  test('password change asks for a one-time code when the server wants a recent sign-in', async ({
+    page,
+  }) => {
     const backend = await setup(page, USER.email);
     backend.requireReauth = true;
-    await page.goto('/app/account');
+    await page.goto('/app/settings');
     await page.getByLabel(account.password.new, { exact: true }).fill('another-long-password');
     await page.getByLabel(account.password.confirm, { exact: true }).fill('another-long-password');
     await page.getByRole('button', { name: account.password.submit }).click();
@@ -151,7 +177,7 @@ test.describe('user: account, avatar, settings', () => {
 
   test('a mismatching confirmation is refused before any request', async ({ page }) => {
     const backend = await setup(page, USER.email);
-    await page.goto('/app/account');
+    await page.goto('/app/settings');
     await page.getByLabel(account.password.new, { exact: true }).fill('another-long-password');
     await page.getByLabel(account.password.confirm, { exact: true }).fill('different-long-password');
     await page.getByRole('button', { name: account.password.submit }).click();
@@ -161,15 +187,37 @@ test.describe('user: account, avatar, settings', () => {
 });
 
 test.describe('alerts and announcements', () => {
-  test('the bell counts unread items; marking them read changes the count only after the server answers', async ({ page }) => {
+  test('the bell counts unread items; marking them read changes the count only after the server answers', async ({
+    page,
+  }) => {
     const backend = await setup(page, USER.email);
     const id = [...backend.users.values()].find((u) => u.email === USER.email)!.id;
-    backend.alerts.push({ id: 'a1', user_id: id, severity: 'warning', message_key: 'common:status.updating', params: {}, created_at: new Date().toISOString(), read_at: null, dedupe_key: null });
-    backend.announcements.push({ id: 'n1', severity: 'info', title: { fa: 'اطلاعیهٔ آزمایشی', en: 'Test notice' }, body: { fa: 'متن اطلاعیه', en: 'Body' }, starts_at: new Date(Date.now() - 5000).toISOString(), expires_at: null, archived_at: null, created_at: new Date().toISOString() });
+    backend.alerts.push({
+      id: 'a1',
+      user_id: id,
+      severity: 'warning',
+      message_key: 'common:status.updating',
+      params: {},
+      created_at: new Date().toISOString(),
+      read_at: null,
+      dedupe_key: null,
+    });
+    backend.announcements.push({
+      id: 'n1',
+      severity: 'info',
+      title: { fa: 'اطلاعیهٔ آزمایشی', en: 'Test notice' },
+      body: { fa: 'متن اطلاعیه', en: 'Body' },
+      starts_at: new Date(Date.now() - 5000).toISOString(),
+      expires_at: null,
+      archived_at: null,
+      created_at: new Date().toISOString(),
+    });
     await page.goto('/app/alerts');
     await expect(page.getByText('اطلاعیهٔ آزمایشی')).toBeVisible();
     await expect(page.getByText(common.status.updating).first()).toBeVisible();
-    await expect(page.locator('header').getByLabel(alerts.bell.withCount.replace('{{count}}', '2'), { exact: true })).toBeVisible();
+    await expect(
+      page.locator('header').getByLabel(alerts.bell.withCount.replace('{{count}}', '2'), { exact: true }),
+    ).toBeVisible();
     await page.getByRole('button', { name: alerts.markAllRead }).click();
     await expect(page.locator('header').getByLabel(alerts.bell.none, { exact: true })).toBeVisible();
     expect(backend.alerts[0]!.read_at).not.toBeNull();
@@ -179,7 +227,16 @@ test.describe('alerts and announcements', () => {
   test('an unknown message key shows a neutral sentence, never the raw key or markup', async ({ page }) => {
     const backend = await setup(page, USER.email);
     const id = [...backend.users.values()].find((u) => u.email === USER.email)!.id;
-    backend.alerts.push({ id: 'a1', user_id: id, severity: 'info', message_key: 'nope:missing.key', params: { x: '<b>hi</b>' }, created_at: new Date().toISOString(), read_at: null, dedupe_key: null });
+    backend.alerts.push({
+      id: 'a1',
+      user_id: id,
+      severity: 'info',
+      message_key: 'nope:missing.key',
+      params: { x: '<b>hi</b>' },
+      created_at: new Date().toISOString(),
+      read_at: null,
+      dedupe_key: null,
+    });
     await page.goto('/app/alerts');
     await expect(page.getByText(alerts.unknownMessage)).toBeVisible();
     await expect(page.getByText('nope:missing.key')).toHaveCount(0);
@@ -196,7 +253,9 @@ test.describe('alerts and announcements', () => {
     await expect(page.getByRole('heading', { name: alerts.page.title, level: 1 })).toBeVisible();
   });
 
-  test('admin creates and archives an announcement; a user then sees it, and an ordinary user cannot open the manager', async ({ page }) => {
+  test('admin creates and archives an announcement; a user then sees it, and an ordinary user cannot open the manager', async ({
+    page,
+  }) => {
     const backend = await setup(page, ADMIN.email);
     await page.goto('/admin/alerts');
     await expect(page.getByText(alerts.admin.emptyTitle)).toBeVisible();
@@ -225,7 +284,9 @@ test.describe('alerts and announcements', () => {
 });
 
 test.describe('admin: modules', () => {
-  test('changing a status asks for confirmation for "updating" and "disabled", and saves only what the server confirms', async ({ page }) => {
+  test('changing a status asks for confirmation for "updating" and "disabled", and saves only what the server confirms', async ({
+    page,
+  }) => {
     const backend = await setup(page, ADMIN.email);
     await page.goto('/admin/admin-modules');
     await expect(page.getByRole('heading', { name: adminModules.title, level: 1 })).toBeVisible();
@@ -243,7 +304,11 @@ test.describe('admin: modules', () => {
     await page.getByRole('button', { name: adminModules.confirm.yes }).click();
     await expect(page.locator('[role=status]').filter({ hasText: /./ }).first()).toBeVisible();
     expect(backend.moduleStateUpdates).toHaveLength(1);
-    expect(backend.moduleStateUpdates[0]).toEqual({ status: 'updating', message: { fa: 'در حال به‌روزرسانی', en: 'Updating' }, eta: null });
+    expect(backend.moduleStateUpdates[0]).toEqual({
+      status: 'updating',
+      message: { fa: 'در حال به‌روزرسانی', en: 'Updating' },
+      eta: null,
+    });
     expect(backend.moduleStates.find((m) => m.module_id === 'journal')!.status).toBe('updating');
   });
 
@@ -270,7 +335,9 @@ test.describe('admin: modules', () => {
     expect(backend.moduleStates.find((m) => m.module_id === 'journal')!.status).toBe('disabled');
   });
 
-  test('an ordinary user cannot open the page; ordinary users see a status change after the 60-second refresh', async ({ page }) => {
+  test('an ordinary user cannot open the page; ordinary users see a status change after the 60-second refresh', async ({
+    page,
+  }) => {
     await page.clock.install();
     const backend = await setup(page, USER.email);
     await page.goto('/admin/admin-modules');
@@ -291,16 +358,44 @@ test.describe('admin: overview and statistics', () => {
     await expect(page.getByRole('heading', { name: shell.admin.home.shortcutsTitle })).toBeVisible();
   });
 
-  test('statistics: empty period shows an empty state, real numbers show cards, charts and top pages; no email or IP anywhere', async ({ page }) => {
+  test('statistics: empty period shows an empty state, real numbers show cards, charts and top pages; no email or IP anywhere', async ({
+    page,
+  }) => {
     const backend = await setup(page, ADMIN.email);
-    const totals = { page_views: 0, unique_visitors: 0, registered_users: 3, new_signups: 0, confirmed_signups: 0, active_users: 0, sign_ins: 0 };
-    backend.analyticsSummary = { generated_at: '2026-12-21T10:00:00Z', range_days: 30, bucket: 'day', since: '2026-11-22T00:00:00Z', totals, top_pages: [], series: [] };
+    const totals = {
+      page_views: 0,
+      unique_visitors: 0,
+      registered_users: 3,
+      new_signups: 0,
+      confirmed_signups: 0,
+      active_users: 0,
+      sign_ins: 0,
+    };
+    backend.analyticsSummary = {
+      generated_at: '2026-12-21T10:00:00Z',
+      range_days: 30,
+      bucket: 'day',
+      since: '2026-11-22T00:00:00Z',
+      totals,
+      top_pages: [],
+      series: [],
+    };
     await page.goto('/admin/analytics');
     await expect(page.getByText(analytics.emptyTitle)).toBeVisible();
 
     backend.analyticsSummary = {
-      generated_at: '2026-12-21T10:00:00Z', range_days: 30, bucket: 'day', since: '2026-12-19T00:00:00Z',
-      totals: { ...totals, page_views: 42, unique_visitors: 17, new_signups: 2, sign_ins: 5, active_users: 4 },
+      generated_at: '2026-12-21T10:00:00Z',
+      range_days: 30,
+      bucket: 'day',
+      since: '2026-12-19T00:00:00Z',
+      totals: {
+        ...totals,
+        page_views: 42,
+        unique_visitors: 17,
+        new_signups: 2,
+        sign_ins: 5,
+        active_users: 4,
+      },
       top_pages: [{ path: '/app/journal', views: 30, visitors: 9 }],
       series: [
         { t: '2026-12-19T00:00:00', views: 10, visitors: 5, signups: 1, sign_ins: 2 },
@@ -317,7 +412,9 @@ test.describe('admin: overview and statistics', () => {
     expect(text).not.toMatch(/\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b/);
   });
 
-  test('an ordinary user cannot open statistics, and the server refuses a non-admin call', async ({ page }) => {
+  test('an ordinary user cannot open statistics, and the server refuses a non-admin call', async ({
+    page,
+  }) => {
     await setup(page, USER.email);
     await page.goto('/admin/analytics');
     await expect(page.getByText(common.forbidden.title)).toBeVisible();
@@ -332,7 +429,10 @@ test.describe('admin: overview and statistics', () => {
     await page.goto('/?utm=secret');
     await expect.poll(() => sent.length).toBeGreaterThan(0);
     expect(sent[0]).not.toContain('utm');
-    expect(JSON.parse(sent[0]!)).toEqual({ p_path: '/', p_visitor: expect.stringMatching(/^[0-9a-f-]{36}$/) });
+    expect(JSON.parse(sent[0]!)).toEqual({
+      p_path: '/',
+      p_visitor: expect.stringMatching(/^[0-9a-f-]{36}$/),
+    });
     expect(backend.count('analytics_track_view')).toBeGreaterThan(0);
   });
 
@@ -346,7 +446,9 @@ test.describe('admin: overview and statistics', () => {
 });
 
 test.describe('owner: admin team', () => {
-  test('only the Owner sees the team page; restricting an admin takes the admin powers away on the server and in the menus', async ({ page }) => {
+  test('only the Owner sees the team page; restricting an admin takes the admin powers away on the server and in the menus', async ({
+    page,
+  }) => {
     const backend = await setup(page, OWNER.email);
     await page.goto('/admin/admin-team');
     await expect(page.getByRole('heading', { name: adminTeam.title, level: 1 })).toBeVisible();
@@ -388,7 +490,9 @@ test.describe('Google sign-in', () => {
     await expect(page.getByRole('button', { name: auth.oauth.google })).toHaveCount(0);
   });
 
-  test('the button appears when Google is enabled and starts the real OAuth redirect with a safe return address', async ({ page }) => {
+  test('the button appears when Google is enabled and starts the real OAuth redirect with a safe return address', async ({
+    page,
+  }) => {
     const backend = await setup(page, null, []);
     backend.googleEnabled = true;
     await page.goto('/auth/login');

@@ -92,14 +92,15 @@ export const signOut = (): Promise<void> =>
   });
 
 /** Roles are for showing the right menus only; the real boundary is RLS. A failed read gives no roles. */
-export async function loadRoles(userId: string): Promise<Role[]> {
+/** The person's roles, or null when they could not be read. */
+export async function loadRoles(userId: string): Promise<Role[] | null> {
   let roles: Role[];
   try {
     const { data, error } = await client().from('user_roles').select('role').eq('user_id', userId);
-    if (error || !data) return [];
+    if (error || !data) return null;
     roles = data.map((r) => r.role).filter((r): r is 'admin' | 'owner' => r === 'admin' || r === 'owner');
   } catch {
-    return [];
+    return null;
   }
   // An admin the Owner has restricted keeps the account but not the admin menus. The database enforces it too (has_role).
   // This read is separate on purpose: if it fails the person simply keeps the menus, and the server still refuses every admin write.

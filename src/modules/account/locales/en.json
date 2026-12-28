@@ -1,11 +1,10 @@
 {
   "name": "Account",
-  "menu": "Account",
   "title": "Account",
   "save": "Save",
   "retry": "Try again",
   "loadFailed": "Your profile could not be loaded.",
-  "openAccount": "Open my account",
+  "openAccount": "Open settings",
   "validation": {
     "tooLong": "At most 60 characters.",
     "invalidChars": "This text contains characters that are not allowed.",
@@ -26,7 +25,6 @@
     "title": "Avatar",
     "upload": "Upload a picture",
     "remove": "Remove avatar",
-    "presets": "Foxes offered to you",
     "uploadHint": "PNG, JPEG or WebP, up to 5 MB. The picture is cropped to a square and re-saved at 512 px; location data is removed. It is private to you.",
     "result": {
       "saved": "Avatar updated.",
@@ -36,8 +34,10 @@
       "NOT_AN_IMAGE": "Only PNG, JPEG or WebP pictures are accepted.",
       "UNREADABLE": "This picture could not be read. Choose another one."
     },
-    "more": "Show other foxes",
-    "fox": "Fox {{n}}"
+    "random": "Random",
+    "choose": "Use this fox",
+    "randomHint": "Press Random to see a fox. Each fox belongs to one person only.",
+    "previewHint": "Take it if you like it, or press Random again."
   },
   "email": {
     "title": "Email",
@@ -75,7 +75,7 @@
   "widget": {
     "title": "Your account",
     "noName": "No name yet",
-    "open": "Open account"
+    "open": "Open settings"
   },
   "greeting": {
     "plain": "Welcome",

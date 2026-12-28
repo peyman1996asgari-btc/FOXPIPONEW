@@ -36,7 +36,7 @@ export default function AccountSummaryWidget() {
               </span>
             </div>
           </div>
-          <Link to="/app/account">
+          <Link to="/app/settings">
             <Button variant="secondary">{t('widget.open')}</Button>
           </Link>
         </div>

@@ -5,7 +5,7 @@ export default defineModule({
   contract: 1,
   id: 'sessions',
   kind: 'feature',
-  version: '0.3.0',
+  version: '0.3.1',
   nameKey: 'sessions:name',
   defaultStatus: 'disabled',
   minRole: 'user',

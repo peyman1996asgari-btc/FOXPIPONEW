@@ -1,3 +1,4 @@
+import { nowMs } from '@/shared/time/clock';
 import { bus } from '@/core/events/bus';
 import { dueAlerts, getSnapshot } from './logic/sessions';
 import { readSettings } from './logic/settings';
@@ -8,7 +9,7 @@ export function startSessionAlerts(): () => void {
   const check = () => {
     const settings = readSettings();
     if (!settings.alerts) return;
-    for (const a of dueAlerts(getSnapshot(Date.now(), settings.tz), fired)) {
+    for (const a of dueAlerts(getSnapshot(nowMs(), settings.tz), fired)) {
       bus.emit('alert.requested', {
         messageKey: `sessions:notify.${a.id}.soon_${a.type}`,
         params: { minutes: a.minutes },

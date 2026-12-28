@@ -8,4 +8,6 @@
 
 :global(:root[data-theme='light']) .mark {
   background-image: url('../brand/logo-header.png'), url('../brand/logo-header-shade.png');
+  filter: drop-shadow(0 0 3px var(--logo-night))
+    drop-shadow(0 0 9px color-mix(in srgb, var(--logo-night) 60%, transparent));
 }

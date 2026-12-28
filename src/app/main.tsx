@@ -13,6 +13,7 @@ import '@/shared/styles/themes/light.css';
 import '@/shared/styles/typography.css';
 import '@/shared/styles/base.css';
 import '@/shared/styles/theme.css';
+import { startClockSync } from '@/shared/time/clock';
 import { createI18n } from '@/core/i18n/init';
 import { applySiteSettings, refreshSiteSettings } from '@/core/site/settings';
 import { App } from './App';
@@ -27,6 +28,8 @@ const i18n = createI18n(readStoredLocale(), appResources);
 bindLocale(i18n);
 
 startReveal();
+// All times on the site follow the internet clock, not the device clock.
+startClockSync();
 // The admins' choice of motion and clock: the last known one at once, then the current one.
 applySiteSettings();
 void refreshSiteSettings();

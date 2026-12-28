@@ -38,8 +38,13 @@ export async function applySession(session: Session | null): Promise<void> {
     if (getSession().status !== 'anonymous') writeSession({ status: 'anonymous' });
     return;
   }
-  const roles = await loadRoles(session.user.id);
+  // One retry: without it a passing error at sign-in would hide the panel until the page is reloaded.
+  const loaded = (await loadRoles(session.user.id)) ?? (await loadRoles(session.user.id));
   const current = getSession();
+  const known =
+    current.status === 'authenticated' && current.user.id === session.user.id ? current.roles : null;
+  // A failed read (offline, busy server) must not throw an Owner or Admin out of their panel.
+  const roles = loaded ?? known ?? [];
   if (
     current.status === 'authenticated' &&
     current.user.id === session.user.id &&
@@ -58,6 +63,14 @@ export function startAuthSync(): () => void {
   const stop = subscribeToAuth((event, session) => {
     if (event === 'PASSWORD_RECOVERY') setRecovery(true);
     if (event === 'SIGNED_OUT') setRecovery(false);
+    const current = getSession();
+    // A renewed token of the same person changes nothing in the app.
+    if (
+      event === 'TOKEN_REFRESHED' &&
+      current.status === 'authenticated' &&
+      current.user.id === session?.user.id
+    )
+      return;
     // Supabase advises not to call it again from inside this callback, so the work runs right after it.
     setTimeout(() => void applySession(event === 'SIGNED_OUT' ? null : session), 0);
   });

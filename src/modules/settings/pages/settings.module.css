@@ -1,0 +1,9 @@
+/* One centred column: cards of different heights leave no holes on a wide screen. */
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  inline-size: 100%;
+  max-inline-size: 760px;
+  margin-inline: auto;
+}

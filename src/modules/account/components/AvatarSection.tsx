@@ -1,20 +1,19 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { reportError } from '@/core/errors/report';
 import { useSession } from '@/core/session/store';
-import { FoxArt } from '@/shared/brand/FoxAvatar';
-import { foxChoices, parseFox } from '@/shared/brand/fox';
 import { Icon } from '@/shared/icons';
 import { Button, WidgetCard } from '@/shared/ui';
 import { setProfile, useProfileState } from '../account.store';
-import { removeAvatarObject, saveProfile, takenFoxes, uploadAvatarObject } from '../data/account.repository';
+import { removeAvatarObject, saveProfile, uploadAvatarObject } from '../data/account.repository';
 import { avatarObjectName, checkAvatarFile, encodeAvatar } from '../lib/avatarImage';
 import { Avatar } from './Avatar';
+import { FoxPicker } from './FoxPicker';
 import styles from './account.module.css';
 
 type Result = 'saved' | 'failed' | 'EMPTY' | 'TOO_BIG' | 'NOT_AN_IMAGE' | 'UNREADABLE' | null;
 
-/** Pick one of the foxes offered to this person (each belongs to one person only) or upload a picture (checked, re-encoded and stored privately). */
+/** Draw a random fox (each belongs to one person only) or upload a picture (checked, re-encoded and stored privately). */
 export function AvatarSection() {
   const { t } = useTranslation('account');
   const session = useSession();
@@ -23,22 +22,6 @@ export function AvatarSection() {
   const [result, setResult] = useState<Result>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const userId = session.status === 'authenticated' ? session.user.id : null;
-  const [round, setRound] = useState(0);
-  const [taken, setTaken] = useState<string[]>([]);
-  const offered = userId ? foxChoices(userId, round, 16) : [];
-  const choices = offered.filter((id) => !taken.includes(id)).slice(0, 12);
-
-  useEffect(() => {
-    if (!userId) return;
-    let live = true;
-    takenFoxes(foxChoices(userId, round, 16))
-      .then((list) => live && setTaken(list))
-      .catch((error) => reportError(error, { moduleId: 'account', code: 'FOX_LIST_FAILED' }));
-    return () => {
-      live = false;
-    };
-  }, [userId, round, result]);
-
   const run = async (work: () => Promise<void>) => {
     setBusy(true);
     setResult(null);
@@ -126,9 +109,6 @@ export function AvatarSection() {
             fallbackText={session.status === 'authenticated' ? session.user.email : ''}
           />
           <div className={styles.actions}>
-            <Button variant="secondary" disabled={busy} onClick={() => setRound((n) => n + 1)}>
-              <Icon name="shuffle" size={18} /> {t('avatar.more')}
-            </Button>
             <Button variant="secondary" disabled={busy} onClick={() => fileRef.current?.click()}>
               <Icon name="upload" size={18} /> {t('avatar.upload')}
             </Button>
@@ -153,25 +133,15 @@ export function AvatarSection() {
             }}
           />
         </div>
+        {userId ? (
+          <FoxPicker
+            userId={userId}
+            current={profile.avatarType === 'preset' ? profile.avatarPreset : null}
+            busy={busy}
+            onChoose={(id) => void choosePreset(id)}
+          />
+        ) : null}
         <p className={styles.note}>{t('avatar.uploadHint')}</p>
-        <ul className={styles.grid} aria-label={t('avatar.presets')}>
-          {choices.map((id, i) => (
-            <li key={id}>
-              <button
-                type="button"
-                className={styles.choice}
-                aria-pressed={profile.avatarType === 'preset' && profile.avatarPreset === id}
-                aria-label={t('avatar.fox', { n: i + 1 })}
-                disabled={busy}
-                onClick={() => void choosePreset(id)}
-              >
-                <span className={styles.avatar} style={{ inlineSize: 64, blockSize: 64 }}>
-                  <FoxArt recipe={parseFox(id)!} className={styles.art} />
-                </span>
-              </button>
-            </li>
-          ))}
-        </ul>
         <p role="status" className={result && result !== 'saved' ? styles.error : styles.success}>
           {message}
         </p>

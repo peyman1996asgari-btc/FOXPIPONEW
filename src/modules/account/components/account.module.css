@@ -52,35 +52,15 @@
   gap: var(--space-3);
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
-  gap: var(--space-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.choice {
+.picker {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  inline-size: 100%;
-  min-block-size: var(--target-size);
-  padding: var(--space-1);
-  border: 2px solid transparent;
-  border-radius: var(--radius-md);
-  background: transparent;
-  cursor: pointer;
-}
-
-.choice[aria-pressed='true'] {
-  border-color: var(--color-action-primary);
-}
-
-.choice:focus-visible {
-  outline: var(--focus-ring-width) solid var(--color-action-primary);
-  outline-offset: var(--focus-ring-offset);
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: var(--border-width) solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  text-align: center;
 }
 
 .actions {

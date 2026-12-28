@@ -55,11 +55,11 @@ body::after {
 /* Reveal on scroll. The attribute is set by shared/motion/reveal.ts, so without JavaScript nothing is ever hidden. */
 [data-reveal='pending'] {
   opacity: 0;
-  translate: 0 14px;
+  translate: 0 24px;
 }
 
 [data-reveal='shown'] {
-  animation: reveal calc(360ms / var(--motion-speed, 1)) cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  animation: reveal calc(640ms / var(--motion-speed, 1)) cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
 }
 
 @keyframes reveal {
@@ -93,7 +93,11 @@ input[type='file']::file-selector-button {
   }
 }
 
-/* Light theme: the dark shape under the large fox artwork (same size and place as the picture). */
+/* Light theme: the site's night colour under the large fox (in its exact shape, so the gaps stay dark), fading
+   softly into the page. The artwork itself is not changed. */
 :root[data-theme='light'] img[data-fox] {
   background: url('../brand/logo-hero-shade.png') center / contain no-repeat;
+  filter: drop-shadow(0 0 6px var(--logo-night))
+    drop-shadow(0 0 18px color-mix(in srgb, var(--logo-night) 80%, transparent))
+    drop-shadow(0 0 44px color-mix(in srgb, var(--logo-night) 45%, transparent));
 }

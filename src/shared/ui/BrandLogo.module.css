@@ -189,5 +189,6 @@
 /* Light theme: a dark shape exactly under the fox, so the gaps in the artwork do not show the pale page. */
 :global(:root[data-theme='light']) .logo {
   background-image: url('../brand/logo-header.png'), url('../brand/logo-header-shade.png');
-  filter: none;
+  filter: drop-shadow(0 0 3px var(--logo-night))
+    drop-shadow(0 0 9px color-mix(in srgb, var(--logo-night) 60%, transparent));
 }

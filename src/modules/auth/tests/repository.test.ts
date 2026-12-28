@@ -47,7 +47,7 @@ describe('auth repository', () => {
   test('without Supabase settings every call fails with UNKNOWN instead of crashing', async () => {
     setSupabaseForTests(null);
     await expect(signIn('a@example.test', 'x')).rejects.toMatchObject({ code: 'UNKNOWN' });
-    expect(await loadRoles('u1')).toEqual([]);
+    expect(await loadRoles('u1')).toBeNull();
   });
 
   test('signUp passes the redirect address; resend, reset and update use the right calls', async () => {
@@ -71,14 +71,14 @@ describe('auth repository', () => {
     expect(fake.calls[2]!.args[1]).toEqual({ redirectTo: 'https://x.test/auth/reset-password' });
   });
 
-  test('roles: only admin and owner are kept; the user id is asked for; failure gives no roles', async () => {
+  test('roles: only admin and owner are kept; the user id is asked for; a failed read is told apart from no roles', async () => {
     const fake = fakeSupabase();
     fake.state.roles = ['admin', 'bogus', 'owner'];
     setSupabaseForTests(fake.client);
     expect(await loadRoles('u1')).toEqual(['admin', 'owner']);
     expect(fake.calls[0]).toEqual({ method: 'from.select.eq', args: ['user_roles', 'user_id', 'u1'] });
     fake.state.rolesError = { code: '42501' };
-    expect(await loadRoles('u1')).toEqual([]);
+    expect(await loadRoles('u1')).toBeNull();
   });
 
   test('a restricted admin loses the admin role; an owner never does; a failed check keeps the roles', async () => {

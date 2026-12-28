@@ -1,3 +1,4 @@
+import { now, nowMs } from '../time/clock';
 /**
  * The single live price source of the app (ported from 0.17.4.3 price-hub). One scheduler polls only the symbols
  * somebody is showing, pauses in hidden tabs, and never presents an old or daily reference value as live.
@@ -104,28 +105,28 @@ export function parseGold(data: unknown, now: number): Raw {
 async function crypto(pair: 'BTC' | 'ETH'): Promise<Raw> {
   try {
     const data = await getJson(`https://api.coinbase.com/v2/prices/${pair}-USD/spot`);
-    return { price: positive(field(field(data, 'data'), 'amount')), at: Date.now() };
+    return { price: positive(field(field(data, 'data'), 'amount')), at: nowMs() };
   } catch {
     const data = await getJson(`https://api.binance.com/api/v3/ticker/price?symbol=${pair}USDT`);
-    return { price: positive(field(data, 'price')), at: Date.now() };
+    return { price: positive(field(data, 'price')), at: nowMs() };
   }
 }
 
 const PROVIDERS: Record<SymbolId, () => Promise<Raw>> = {
-  XAUUSD: async () => parseGold(await getJson('https://xaus.com/api/v1/spot?compact=1'), Date.now()),
+  XAUUSD: async () => parseGold(await getJson('https://xaus.com/api/v1/spot?compact=1'), nowMs()),
   BTCUSD: () => crypto('BTC'),
   ETHUSD: () => crypto('ETH'),
   EURUSD: async () => {
     const data = await getJson('https://api.frankfurter.app/latest?from=EUR&to=USD');
     const at = Date.parse(`${String(field(data, 'date'))}T16:00:00Z`);
-    return { price: positive(field(field(data, 'rates'), 'USD')), at: Number.isFinite(at) ? at : Date.now() };
+    return { price: positive(field(field(data, 'rates'), 'USD')), at: Number.isFinite(at) ? at : nowMs() };
   },
 };
 
 const BASE_KEY = 'pxbase.foxpipo';
 
 function dayOpen(symbol: SymbolId, price: number): number {
-  const day = new Date().toISOString().slice(0, 10);
+  const day = now().toISOString().slice(0, 10);
   try {
     const all = JSON.parse(localStorage.getItem(BASE_KEY) ?? '{}') as Record<
       string,
@@ -162,11 +163,11 @@ function publish(symbol: SymbolId, next: Quote) {
 export async function refreshQuote(symbol: SymbolId): Promise<void> {
   if (busy.has(symbol)) return;
   busy.add(symbol);
-  tried.set(symbol, Date.now());
+  tried.set(symbol, nowMs());
   try {
     const raw = await PROVIDERS[symbol]();
     const info = SYMBOL_INFO[symbol];
-    const old = raw.stale || Date.now() - raw.at > info.staleMs;
+    const old = raw.stale || nowMs() - raw.at > info.staleMs;
     const open = dayOpen(symbol, raw.price);
     publish(symbol, {
       symbol,
@@ -187,7 +188,7 @@ function tick(force = false) {
   if (typeof document !== 'undefined' && document.hidden) return;
   for (const [symbol, set] of listeners) {
     if (set.size === 0) continue;
-    if (force || Date.now() - (tried.get(symbol) ?? 0) >= SYMBOL_INFO[symbol].intervalMs)
+    if (force || nowMs() - (tried.get(symbol) ?? 0) >= SYMBOL_INFO[symbol].intervalMs)
       void refreshQuote(symbol);
   }
 }
@@ -207,7 +208,7 @@ export function subscribeQuote(symbol: SymbolId, listener: () => void): () => vo
     timer = setInterval(() => tick(), 5_000);
     document.addEventListener('visibilitychange', onVisible);
   }
-  if (Date.now() - (tried.get(symbol) ?? 0) >= SYMBOL_INFO[symbol].intervalMs) void refreshQuote(symbol);
+  if (nowMs() - (tried.get(symbol) ?? 0) >= SYMBOL_INFO[symbol].intervalMs) void refreshQuote(symbol);
   return () => {
     set.delete(listener);
     if ([...listeners.values()].every((s) => s.size === 0) && timer) {

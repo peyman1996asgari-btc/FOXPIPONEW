@@ -32,7 +32,7 @@ export default function AlertsPage() {
         <Button variant="ghost" onClick={() => void refreshAlerts()}>
           {t('refresh')}
         </Button>
-        <Link to="/app/account">
+        <Link to="/app/settings">
           <Button variant="ghost">{t('page.settings')}</Button>
         </Link>
         {isAdmin ? (
