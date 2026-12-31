@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { BrandLogo, Credit } from '@/shared/ui';
 import { APP_RELEASE } from '@/shared/version';
+import { SocialLinks } from '../SocialLinks';
 import styles from './PublicFooter.module.css';
 
 const PRODUCT_LINKS = ['principles', 'features', 'how'] as const;
@@ -49,6 +50,8 @@ export function PublicFooter() {
             </ul>
           </nav>
         </div>
+
+        <SocialLinks />
 
         <p className={styles.notice}>{t('public.footer.notice')}</p>
         <p className={styles.rights}>

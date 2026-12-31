@@ -1,20 +1,19 @@
 import { useTranslation } from 'react-i18next';
-import { useSiteSettings } from '@/core/site/settings';
+import { useFocus } from '@/shared/market/focus';
 import { Panel } from '@/shared/ui';
 import { PageLayout } from '@/shared/layout';
 import { ClassicCards } from '../components/ClassicCards';
-import { SessionPreferences } from '../components/SessionPreferences';
+import { EconomicCalendar } from '../components/EconomicCalendar';
 import { SessionView } from '../components/SessionView';
 import { EDUCATION } from '../logic/education';
-import { clockLabel } from '../logic/time';
 import { useSnapshot } from '../logic/useSnapshot';
 import styles from '../components/sessions.module.css';
 
 export default function SessionsPage() {
   const { t } = useTranslation('sessions');
   const { snapshot, settings } = useSnapshot();
-  const { focus, tz } = settings;
-  const { clockStyle } = useSiteSettings();
+  const { tz } = settings;
+  const focus = useFocus();
   const groups = [...new Set(EDUCATION.map((e) => e.group))];
 
   return (
@@ -25,40 +24,10 @@ export default function SessionsPage() {
           <SessionView snapshot={snapshot} tz={tz} />
         </Panel>
 
-        {clockStyle === 'classic' ? (
-          <>
-            {snapshot.overlap ? (
-              <p>{t(`overlapText.${snapshot.overlap.londonNewYork ? 'ldnny' : 'other'}.${focus}`)}</p>
-            ) : null}
-            <ClassicCards snapshot={snapshot} tz={tz} focus={focus} />
-          </>
-        ) : (
-          <Panel tone="sessions" title={t('behavior')}>
-            {snapshot.overlap ? (
-              <p>{t(`overlapText.${snapshot.overlap.londonNewYork ? 'ldnny' : 'other'}.${focus}`)}</p>
-            ) : null}
-            <ul className={styles.cards}>
-              {snapshot.sessions.map((s) => (
-                <li key={s.id}>
-                  <h3>
-                    {t(`names.${s.id}`)} ({t(s.open ? 'open' : 'closed')})
-                  </h3>
-                  <p>
-                    {t('hours')}:{' '}
-                    <bdi dir="ltr">
-                      {clockLabel(s.start, tz)} - {clockLabel(s.end, tz)}
-                    </bdi>
-                  </p>
-                  <p>{t(`behaviorText.${s.id}.${focus}`)}</p>
-                </li>
-              ))}
-            </ul>
-          </Panel>
-        )}
-
-        <Panel tone="sessions" title={t('settings')}>
-          <SessionPreferences />
-        </Panel>
+        {snapshot.overlap ? (
+          <p>{t(`overlapText.${snapshot.overlap.londonNewYork ? 'ldnny' : 'other'}.${focus}`)}</p>
+        ) : null}
+        <ClassicCards snapshot={snapshot} tz={tz} focus={focus} />
 
         <Panel tone="education" title={t('learn')}>
           {groups.map((group) => (
@@ -76,6 +45,8 @@ export default function SessionsPage() {
           ))}
           <p className={styles.muted}>{t('edu.disclaimer')}</p>
         </Panel>
+
+        <EconomicCalendar now={snapshot.now} tz={tz} />
       </div>
     </PageLayout>
   );

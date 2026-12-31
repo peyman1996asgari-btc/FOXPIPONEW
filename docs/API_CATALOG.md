@@ -50,3 +50,10 @@
 | content | table | banners | 20261227100000_content__home_social_settings.sql |
 | content | table | site_settings | 20261227100000_content__home_social_settings.sql |
 | content | function | account_taken_foxes | 20261227100000_content__home_social_settings.sql |
+| content | table | site_social | 20261229100000_content__site_config_social.sql |
+| sessions | table | econ_events | 20261229101000_sessions__economic_calendar.sql |
+| sessions | table | econ_config | 20261229101000_sessions__economic_calendar.sql |
+| sessions | function | econ_number | 20261229101000_sessions__economic_calendar.sql |
+| sessions | function | econ_ingest | 20261229101000_sessions__economic_calendar.sql |
+| sessions | function | econ_refresh | 20261229101000_sessions__economic_calendar.sql |
+| sessions | function | econ_refresh_now | 20261229101000_sessions__economic_calendar.sql |

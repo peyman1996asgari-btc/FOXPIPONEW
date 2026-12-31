@@ -1,0 +1,121 @@
+/* A road with three stops: it runs downwards on a phone and across the page on a wide screen. */
+.road {
+  display: grid;
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  --node: 64px;
+
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--node) minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+
+/* The piece of road to the next stop. */
+.step:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  inset-block: var(--node) calc(var(--space-5) * -1);
+  inset-inline-start: calc(var(--node) / 2 - 2px);
+  inline-size: 4px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(var(--color-grad-1), var(--color-grad-2), var(--color-grad-3));
+  opacity: 0.6;
+}
+
+.node {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: var(--node);
+  block-size: var(--node);
+  border-radius: var(--radius-pill);
+  background: linear-gradient(140deg, var(--color-grad-1), var(--color-grad-2), var(--color-grad-3));
+  box-shadow:
+    var(--shadow-glow),
+    0 0 0 6px var(--color-bg-surface);
+  color: var(--color-on-gradient);
+}
+
+.number {
+  position: absolute;
+  inset-block-end: -4px;
+  inset-inline-end: -4px;
+  display: grid;
+  place-items: center;
+  inline-size: 26px;
+  block-size: 26px;
+  border: var(--border-width) solid var(--color-card-line);
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-elevated);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-caption);
+  font-weight: 800;
+}
+
+.card {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  background: var(--color-card);
+  border: var(--border-width) solid var(--color-card-line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.text {
+  color: var(--color-text-secondary);
+}
+
+/* The stops arrive one after another. */
+.step:nth-child(2) {
+  animation-delay: 420ms;
+}
+
+.step:nth-child(3) {
+  animation-delay: 840ms;
+}
+
+@media (width >= 900px) {
+  .road {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+
+  .step {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    align-content: start;
+    text-align: center;
+  }
+
+  .step:nth-child(2) {
+    padding-block-start: var(--space-7);
+  }
+
+  /* From the middle of one stop to the middle of the next, climbing or falling with the offset stop. */
+  .step:not(:last-child)::before {
+    inset-block: calc(var(--node) / 2 - 2px) auto;
+    inset-inline-start: calc(50% + var(--node) / 2);
+    inline-size: calc(100% - var(--node) + var(--space-5));
+    block-size: var(--space-7);
+    background: none;
+    border-block-start: 4px dashed var(--color-grad-2);
+    border-inline-end: 4px dashed var(--color-grad-2);
+    border-radius: 0;
+    border-start-end-radius: var(--radius-lg);
+  }
+
+  .step:nth-child(2)::before {
+    inset-block-start: calc(var(--node) / 2 - 2px);
+    border-block: 0 4px dashed var(--color-grad-2);
+    border-radius: 0;
+    border-end-end-radius: var(--radius-lg);
+  }
+}

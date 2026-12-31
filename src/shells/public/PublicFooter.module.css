@@ -84,7 +84,8 @@
   }
 
   .notice,
-  .rights {
+  .rights,
+  .inner > nav {
     grid-column: 1 / -1;
   }
 }

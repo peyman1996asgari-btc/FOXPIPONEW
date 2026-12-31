@@ -7,7 +7,7 @@
   "closed": "Closed",
   "opensIn": "Opens in",
   "closesIn": "Closes in",
-  "weekend": "The market is closed",
+  "weekend": "The forex market is closed",
   "openNow": "Open markets",
   "overlap": "Overlap",
   "liquidity": "Liquidity",
@@ -17,10 +17,6 @@
   "behavior": "Typical behaviour",
   "settings": "Settings",
   "timezone": "Time zone",
-  "focus": "Market focus",
-  "focusAll": "All",
-  "focusGold": "Gold",
-  "focusCrypto": "Crypto",
   "alerts": "Session open and close alerts",
   "alertsHint": "15 and 5 minutes before, while the site is open.",
   "rules": "Personal trading rule",
@@ -29,7 +25,7 @@
   "first": "Skip the first minutes",
   "last": "Skip the last minutes",
   "rule_ok": "By your rule, you may trade now.",
-  "rule_closed": "The market is closed.",
+  "rule_closed": "No session is open right now.",
   "rule_session": "The open session is not one you allow.",
   "rule_early": "The session has only just opened; wait.",
   "rule_late": "The session is ending; do not open a new trade.",
@@ -46,40 +42,40 @@
   "behaviorText": {
     "sydney": {
       "all": "The market day begins; liquidity is low and moves are usually calm.",
-      "gold": "Gold usually stays in a narrow range; quick opportunities are limited.",
-      "crypto": "Crypto trades 24/7; volume is low and moves often depend on weekend gaps or Asian news."
+      "crypto": "Crypto trades 24/7; volume is low and moves often depend on weekend gaps or Asian news.",
+      "forex": "Forex volume is thin; gold and the major pairs usually sit in a narrow range."
     },
     "tokyo": {
       "all": "Asian session; mostly range and consolidation.",
-      "gold": "The Asian range forms; its high and low become references for London.",
-      "crypto": "Asian volume rises; moves are often smoother than in the very quiet hours."
+      "crypto": "Asian volume rises; moves are often smoother than in the very quiet hours.",
+      "forex": "The Asian range forms; yen and Australian dollar pairs are more active, and its high and low become references for London."
     },
     "frankfurt": {
       "all": "European activity starts; volume and volatility rise.",
-      "gold": "Possible break of the Asian range and liquidity sweeps above/below it.",
-      "crypto": "Crypto volume usually rises as Europe opens."
+      "crypto": "Crypto volume usually rises as Europe opens.",
+      "forex": "Possible break of the Asian range and a sweep of liquidity above or below it."
     },
     "london": {
       "all": "The largest forex centre; high liquidity.",
-      "gold": "Gold's biggest daily moves often form in this session; breaks or fakeouts of the Asian range.",
-      "crypto": "Crypto volume in European hours is usually higher than during the Asian night."
+      "crypto": "Crypto volume in European hours is usually higher than during the Asian night.",
+      "forex": "The largest daily moves in gold and European pairs often form here; watch for fake breaks of the Asian range."
     },
     "newyork": {
       "all": "US market; major US news creates volatility.",
-      "gold": "Trend continuation or reversal after London; US economic data can cause sharp moves.",
-      "crypto": "The US stock open and its news can lift crypto volume and volatility."
+      "crypto": "The US stock open and its news can lift crypto volume and volatility.",
+      "forex": "Continuation or reversal after London; US data can cause sharp moves."
     }
   },
   "overlapText": {
     "ldnny": {
       "all": "The most volatile and most liquid part of the day.",
-      "gold": "Usually the strongest gold moves; watch the minutes around US news.",
-      "crypto": "Volume and volatility are usually high."
+      "crypto": "Volume and volatility are usually high.",
+      "forex": "Usually the strongest moves in gold and dollar pairs; watch the minutes around US news."
     },
     "other": {
       "all": "Several sessions overlap; liquidity is higher than with a single session.",
-      "gold": "Gold liquidity and volatility usually rise.",
-      "crypto": "Volume usually increases."
+      "crypto": "Volume usually increases.",
+      "forex": "Forex liquidity and volatility usually rise."
     }
   },
   "liqLevels": {
@@ -145,5 +141,229 @@
   "dialCloses": "{{name}} closes",
   "dialLabel": "24-hour session clock, now {{time}}",
   "deviceAhead": "Your device clock is about {{minutes}} minutes ahead. The times on this page come from the internet.",
-  "deviceBehind": "Your device clock is about {{minutes}} minutes behind. The times on this page come from the internet."
+  "deviceBehind": "Your device clock is about {{minutes}} minutes behind. The times on this page come from the internet.",
+  "quickSettings": "Market clock settings",
+  "cryptoAlways": "Crypto trades around the clock",
+  "noSession": "No session is open right now",
+  "clockDesign": "Clock design",
+  "timelineDesign": "Timeline design",
+  "clocks": {
+    "classic": "Classic",
+    "orbit": "Orbit",
+    "watch": "Wrist watch",
+    "radar": "Radar",
+    "digital": "Digital"
+  },
+  "timelines": {
+    "bands": "Bands",
+    "blocks": "Blocks",
+    "heat": "Liquidity map",
+    "list": "List"
+  },
+  "newsAvoid": "Minutes to stay out around very important news",
+  "rule_news": "You are close to a very important release ({{name}}).",
+  "closedForex": "The forex market is closed",
+  "reopens": "Opens: {{when}}",
+  "untilOpen": "Time until it opens",
+  "cryptoStillOpen": "The crypto market is still open.",
+  "activeNow": "Active markets",
+  "none": "None",
+  "heatHint": "The stronger the cell, the higher the usual liquidity.",
+  "board": {
+    "title": "Market now",
+    "crypto": "Crypto",
+    "news": "Important releases ahead",
+    "more": "Market clock and economic calendar"
+  },
+  "news": {
+    "title": "Economic calendar",
+    "day": "Day",
+    "days": {
+      "-1": "Yesterday",
+      "0": "Today",
+      "1": "Tomorrow",
+      "week": "Week ahead"
+    },
+    "importance": "Importance",
+    "level": {
+      "1": "Normal",
+      "2": "Important",
+      "3": "Very important"
+    },
+    "currency": "Currency",
+    "allCurrencies": "All currencies",
+    "actual": "Actual",
+    "forecast": "Forecast",
+    "previous": "Previous",
+    "nextBig": "Next very important release",
+    "in": "Released in",
+    "whatIs": "What is it?",
+    "ifHigher": "If higher than forecast",
+    "ifLower": "If lower than forecast",
+    "usually": "Usually:",
+    "dir": {
+      "up": "stronger",
+      "down": "weaker"
+    },
+    "asset": {
+      "XAUUSD": "Gold",
+      "BTCUSD": "Bitcoin",
+      "EURUSD": "EURUSD"
+    },
+    "surprise": {
+      "above": "Came in above forecast",
+      "below": "Came in below forecast",
+      "inline": "In line with forecast"
+    },
+    "editorNote": "Editor's note",
+    "openThen": "Sessions open at that time",
+    "disclaimer": "These notes describe the usual reaction, not a market forecast. Not trading advice.",
+    "watch": "Notify me",
+    "unwatch": "Stop notifying me",
+    "addToCalendar": "Add to my calendar",
+    "exportList": "Export list to calendar",
+    "empty": "Nothing matches these filters.",
+    "failed": "The calendar could not be read.",
+    "source": "Market data by",
+    "soon": "Release coming up",
+    "resultOut": "Result published",
+    "notifyLevels": "News alerts",
+    "kb": {
+      "rate": {
+        "what": "The interest rate set by the central bank, its main policy tool.",
+        "higher": "A rate above the forecast usually strengthens that currency.",
+        "lower": "A rate below the forecast usually weakens that currency."
+      },
+      "speech": {
+        "what": "A speech, minutes or statement by officials; markets look for hints about future rates.",
+        "higher": "There is no forecast figure. A hawkish (anti-inflation) tone usually lifts the currency; a dovish one weighs on it.",
+        "lower": "—"
+      },
+      "cpi": {
+        "what": "Consumer price inflation: how much prices of goods and services changed.",
+        "higher": "Hotter inflation raises the odds of higher rates, which usually lifts the currency.",
+        "lower": "Cooler inflation eases rate pressure, which usually weighs on the currency."
+      },
+      "ppi": {
+        "what": "Producer price inflation; it often moves before consumer inflation.",
+        "higher": "A higher figure signals price pressure and usually supports the currency.",
+        "lower": "A lower figure usually weighs on the currency."
+      },
+      "claims": {
+        "what": "Weekly claims for unemployment benefits.",
+        "higher": "More claims mean a weaker labour market; usually negative for the currency.",
+        "lower": "Fewer claims mean a stronger labour market; usually positive for the currency."
+      },
+      "unemployment": {
+        "what": "The share of the labour force without work.",
+        "higher": "Higher unemployment signals weakness and usually weighs on the currency.",
+        "lower": "Lower unemployment usually supports the currency."
+      },
+      "jolts": {
+        "what": "The number of open job vacancies.",
+        "higher": "More openings mean strong demand for workers; usually positive.",
+        "lower": "Fewer openings point to a cooling labour market."
+      },
+      "jobs": {
+        "what": "The change in employment (such as US NFP), one of the most volatile releases.",
+        "higher": "More jobs than forecast usually strengthens the currency.",
+        "lower": "Fewer jobs than forecast usually weakens the currency."
+      },
+      "wages": {
+        "what": "Wage growth, which feeds future inflation.",
+        "higher": "Faster wage growth usually supports the currency.",
+        "lower": "Slower wage growth usually weighs on it."
+      },
+      "gdp": {
+        "what": "Gross domestic product: the growth of the whole economy.",
+        "higher": "Stronger growth usually strengthens the currency.",
+        "lower": "Weaker growth usually weakens it."
+      },
+      "pmi": {
+        "what": "Purchasing managers' index; above 50 means expansion, below 50 contraction.",
+        "higher": "A higher reading shows stronger activity; usually positive.",
+        "lower": "A lower reading is usually negative."
+      },
+      "retail": {
+        "what": "Retail sales, a view of household spending.",
+        "higher": "Stronger sales are usually positive for the currency.",
+        "lower": "Weaker sales are usually negative."
+      },
+      "confidence": {
+        "what": "Consumer or business confidence.",
+        "higher": "More optimism is usually positive for the currency.",
+        "lower": "More pessimism is usually negative."
+      },
+      "trade": {
+        "what": "Trade balance or current account: money flowing in and out through trade.",
+        "higher": "A better balance than forecast is usually positive.",
+        "lower": "A worse balance is usually negative."
+      },
+      "housing": {
+        "what": "Housing data: permits and home sales.",
+        "higher": "A stronger figure shows an active economy; usually positive.",
+        "lower": "A weaker figure is usually negative."
+      },
+      "production": {
+        "what": "Industrial output and goods orders.",
+        "higher": "A higher figure is usually positive.",
+        "lower": "A lower figure is usually negative."
+      },
+      "oil": {
+        "what": "Oil or gas inventories.",
+        "higher": "Higher stocks usually pressure energy prices; the currency effect is not clear-cut.",
+        "lower": "Lower stocks usually support energy prices; the currency effect is not clear-cut."
+      },
+      "holiday": {
+        "what": "A public holiday: banks in this country are closed.",
+        "higher": "Holidays usually bring thinner liquidity and wider spreads.",
+        "lower": "—"
+      },
+      "other": {
+        "what": "A supporting economic figure.",
+        "higher": "No clear direction can be claimed; the reaction depends on the moment.",
+        "lower": "No clear direction can be claimed."
+      }
+    },
+    "notify": {
+      "soon": "{{currency}}: \"{{title}}\" is released in {{minutes}} minutes.",
+      "result": "{{currency}}: \"{{title}}\" is out. Actual {{actual}}, forecast {{forecast}}."
+    }
+  },
+  "admin": {
+    "menu": "Economic calendar",
+    "title": "Economic calendar settings",
+    "intro": "The calendar is downloaded from a free service every 5 minutes. Your corrections survive the next download.",
+    "enabled": "Calendar on",
+    "provider": "Data source",
+    "currencies": "Currencies (comma separated)",
+    "resultMinutes": "Minutes a result stays highlighted",
+    "beforeMinutes": "Minutes of notice before a release",
+    "save": "Save",
+    "saved": "Saved.",
+    "refresh": "Download now",
+    "refreshed": "{{count}} rows downloaded.",
+    "refreshFailed": "The data source could not be read.",
+    "lastRun": "Last download",
+    "never": "Not yet",
+    "lastError": "Last download error",
+    "events": "Releases from today to a week ahead",
+    "search": "Search",
+    "hide": "Hide",
+    "show": "Show",
+    "hidden": "Hidden",
+    "edit": "Edit",
+    "remove": "Delete",
+    "level": "Importance",
+    "noteFa": "Persian note",
+    "noteEn": "English note",
+    "actual": "Actual",
+    "add": "Add a release by hand",
+    "name": "Title",
+    "at": "Time (your device time)",
+    "currency": "Currency (three letters)",
+    "added": "Release added.",
+    "invalid": "Enter a title, a time and a three-letter currency.",
+    "notReady": "The calendar tables do not exist in the database yet. Run the SQL files of release 0.18.0.4."
+  }
 }

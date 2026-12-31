@@ -1,4 +1,6 @@
 import { z } from 'zod';
+import { SOUND_IDS } from '../lib/sounds';
+import type { SoundId } from '../lib/sounds';
 
 export const SEVERITIES = ['info', 'warning', 'critical'] as const;
 export type Severity = (typeof SEVERITIES)[number];
@@ -33,12 +35,23 @@ export const SOUND_MODES = ['off', 'critical', 'all'] as const;
 export type SoundMode = (typeof SOUND_MODES)[number];
 
 /** Saved in profiles.preferences.alerts. Missing or broken values fall back to the conservative defaults: no sound, badge on. */
+const soundId = z.enum(SOUND_IDS).optional().catch(undefined);
 export const alertPrefsSchema = z.object({
   sound: z.enum(SOUND_MODES).catch('off'),
   badge: z.boolean().catch(true),
+  /** The sound for every alert, and the ones that replace it for normal and for important alerts. */
+  general: soundId,
+  normal: soundId,
+  important: soundId,
 });
 export type AlertPrefs = z.infer<typeof alertPrefsSchema>;
 export const DEFAULT_ALERT_PREFS: AlertPrefs = { sound: 'off', badge: true };
+
+/** Important means warning or critical. With nothing chosen, critical alerts keep their lower sound. */
+export const soundFor = (prefs: AlertPrefs, severity: Severity): SoundId =>
+  (severity === 'info' ? prefs.normal : prefs.important) ??
+  prefs.general ??
+  (severity === 'critical' ? 'deep' : 'chime');
 
 export const parseAlertPrefs = (preferences: unknown): AlertPrefs => {
   const raw =

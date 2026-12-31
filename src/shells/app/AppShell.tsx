@@ -1,6 +1,9 @@
 import { Outlet } from 'react-router';
 import { useTranslation } from 'react-i18next';
+import { Slot } from '@/core/modules';
 import { AppFrame } from '@/shared/layout';
+import { SocialLinks } from '../SocialLinks';
+import styles from './AppShell.module.css';
 import { useShellNav } from '../useShellNav';
 import { TopbarEnd } from '../TopbarEnd';
 
@@ -26,6 +29,10 @@ export function AppShell() {
       }}
     >
       <Outlet />
+      <div className={styles.bottom}>
+        <Slot id="app.bottom" />
+        <SocialLinks />
+      </div>
     </AppFrame>
   );
 }

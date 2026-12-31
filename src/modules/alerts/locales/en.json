@@ -8,10 +8,24 @@
   "refresh": "Refresh",
   "loadFailed": "The alerts could not be loaded.",
   "unknownMessage": "A notification from the app",
-  "severity": { "info": "Info", "warning": "Warning", "critical": "Critical" },
-  "kind": { "alert": "Alert", "announcement": "Announcement" },
-  "bell": { "none": "Alerts", "withCount": "Alerts, {{count}} unread" },
-  "widget": { "title": "Alerts", "empty": "No unread alerts.", "openAll": "See all alerts" },
+  "severity": {
+    "info": "Info",
+    "warning": "Warning",
+    "critical": "Critical"
+  },
+  "kind": {
+    "alert": "Alert",
+    "announcement": "Announcement"
+  },
+  "bell": {
+    "none": "Alerts",
+    "withCount": "Alerts, {{count}} unread"
+  },
+  "widget": {
+    "title": "Alerts",
+    "empty": "No unread alerts.",
+    "openAll": "See all alerts"
+  },
   "page": {
     "title": "Alerts",
     "emptyTitle": "No alerts yet",
@@ -23,13 +37,40 @@
     "title": "Alerts and sound",
     "sound": "Alert sound",
     "soundHint": "Sound is off by default. It plays only while the app is open and after you have used the page.",
-    "soundModes": { "off": "Off", "critical": "Critical alerts only", "all": "All alerts" },
+    "soundModes": {
+      "off": "Off",
+      "critical": "Critical alerts only",
+      "all": "All alerts"
+    },
     "preview": "Play a preview",
     "previewFailed": "This browser could not play the sound.",
     "badge": "Show the unread count on the bell",
     "badgeHint": "The count appears on the bell in the top bar.",
     "saved": "Saved.",
-    "failed": "Could not save. Nothing was changed."
+    "failed": "Could not save. Nothing was changed.",
+    "sounds": {
+      "chime": "Soft chime",
+      "deep": "Low two-note",
+      "drop": "Water drop",
+      "bell": "Bell",
+      "marimba": "Marimba",
+      "harp": "Harp",
+      "ping": "Ping",
+      "bubble": "Bubbles",
+      "wood": "Wood knock",
+      "digital": "Digital",
+      "gong": "Gong",
+      "bird": "Bird",
+      "success": "Success",
+      "radar": "Radar",
+      "alarm": "Alarm"
+    },
+    "soundFor": {
+      "general": "General sound",
+      "normal": "Sound for normal alerts",
+      "important": "Sound for important alerts"
+    },
+    "sameAsGeneral": "Same as the general sound"
   },
   "admin": {
     "title": "Announcements",
@@ -55,6 +96,11 @@
     "startsHint": "Leave empty to start now.",
     "expiresHint": "Leave empty for no end.",
     "plainText": "Plain text only. Links and formatting are not supported.",
-    "status": { "live": "Live", "scheduled": "Scheduled", "expired": "Ended", "archived": "Archived" }
+    "status": {
+      "live": "Live",
+      "scheduled": "Scheduled",
+      "expired": "Ended",
+      "archived": "Archived"
+    }
   }
 }

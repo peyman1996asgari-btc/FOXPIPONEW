@@ -1,9 +1,11 @@
 // The rules around calcTrade, ported from v0.17.4.3 js/logic/run.js: second entry, daily cap and safety warnings.
 import Decimal from 'decimal.js';
 import { parseNumber } from '@/shared/format/number';
+import { CONTRACT_SIZE } from '@/shared/market/contract';
 import { calcTrade } from './calc';
 
 export const DEFAULTS = {
+  sym: 'XAUUSD',
   acc: 'std' as 'std' | 'cent',
   bal: '1000',
   cs: '100',
@@ -27,6 +29,20 @@ export const DEFAULTS = {
   du: '0',
 };
 export type Form = typeof DEFAULTS;
+
+/** A usual spread of each symbol, in its own price units. */
+export const SPREADS: Record<string, string> = { XAUUSD: '0.3', EURUSD: '0.0001', BTCUSD: '20', ETHUSD: '1.5' };
+
+/** What changes when another symbol is chosen: its contract size, and the spread unless the person typed one. */
+export function symbolFields(symbol: string, form: Form): Pick<Form, 'sym' | 'cs' | 'spr'> {
+  const units = CONTRACT_SIZE[symbol] ?? 100;
+  const typed = !Object.values(SPREADS).includes(form.spr);
+  return {
+    sym: symbol,
+    cs: String(form.acc === 'cent' ? new Decimal(units).div(100).toNumber() : units),
+    spr: typed ? form.spr : (SPREADS[symbol] ?? form.spr),
+  };
+}
 export type Leg = Extract<ReturnType<typeof calcTrade>, { lots: number }> & {
   entry: number;
   riskPct: number;

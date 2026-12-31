@@ -25,6 +25,20 @@ export default function HeroBanner() {
   const shown = wrap(index, count);
   const rtl = lang === 'fa';
   const holding = drag !== null || focused;
+  const hero = useRef<HTMLElement>(null);
+  const ready = count > 0;
+
+  // Some phone browsers take a sideways swipe for themselves and cancel the pointer. Once the finger is clearly
+  // moving sideways the banner keeps it; up and down still scrolls the page.
+  useEffect(() => {
+    const el = hero.current;
+    if (!el) return;
+    const keep = (e: TouchEvent) => {
+      if (dragged.current && e.cancelable) e.preventDefault();
+    };
+    el.addEventListener('touchmove', keep, { passive: false });
+    return () => el.removeEventListener('touchmove', keep);
+  }, [ready]);
 
   useEffect(() => {
     if (holding || count < 2) return;
@@ -72,6 +86,7 @@ export default function HeroBanner() {
 
   return (
     <section
+      ref={hero}
       className={styles.hero}
       aria-label={t('label')}
       aria-roledescription={t('carousel')}

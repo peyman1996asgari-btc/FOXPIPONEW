@@ -150,11 +150,137 @@
   opacity: 1;
 }
 
-.nowLine {
+.plot {
+  position: relative;
+}
+
+/* Sits exactly over the tracks, beside the names. */
+.nowLayer {
   position: absolute;
   inset-block: 0;
-  inline-size: 2px;
-  background: var(--color-text-primary);
+  inset-inline: calc(var(--label) + var(--space-2)) 0;
+  pointer-events: none;
+}
+
+.nowLine {
+  position: absolute;
+  inset-block: -6px -2px;
+  inline-size: 3px;
+  margin-inline-start: -1px;
+  border-radius: var(--radius-pill);
+  background: var(--color-success);
+  box-shadow: 0 0 8px var(--color-success);
+}
+
+.nowLine b {
+  position: absolute;
+  inset-block-end: 100%;
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-success);
+  color: #04150c;
+  font-size: var(--font-size-caption);
+  white-space: nowrap;
+}
+
+.activeNow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-5);
+}
+
+.activeChip {
+  padding-inline: var(--space-3);
+  border: 2px solid var(--color-success);
+  border-radius: var(--radius-pill);
+}
+
+.activeChip::before {
+  content: '';
+  display: inline-block;
+  inline-size: 8px;
+  block-size: 8px;
+  margin-inline-end: var(--space-2);
+  border-radius: 50%;
+  background: var(--color-success);
+}
+
+.live .track {
+  outline: 1px solid var(--hue);
+}
+
+.cells {
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  gap: 2px;
+  block-size: 16px;
+}
+
+.cells i {
+  border-radius: 3px;
+  background: var(--color-bg-canvas);
+}
+
+.cells i.on {
+  background: var(--hue);
+  opacity: 0.45;
+}
+
+.live .cells i.on {
+  opacity: 1;
+}
+
+.cells i.nowCell {
+  outline: 2px solid var(--color-success);
+}
+
+.heat {
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  align-items: end;
+  gap: 2px;
+  block-size: 140px;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.heat li {
+  border-radius: 4px 4px 0 0;
+  background: var(--color-mod-sessions);
+}
+
+.heat li.nowBar {
+  background: var(--color-success);
+  box-shadow: 0 0 10px var(--color-success);
+}
+
+.agenda {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.agenda li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-3);
+  border: var(--border-width) solid var(--color-card-line);
+  border-inline-start: 4px solid var(--hue);
+  border-radius: var(--radius-md);
+}
+
+.agenda li.agendaOpen {
+  border-color: var(--color-success);
+  border-inline-start-color: var(--hue);
 }
 
 .axis {
@@ -166,6 +292,10 @@
   font-family: var(--font-family-latin);
   font-size: var(--font-size-caption);
   font-variant-numeric: tabular-nums;
+}
+
+.timeline[data-design='heat'] .axis {
+  margin-inline-start: 0;
 }
 
 .srOnly {
@@ -234,4 +364,37 @@
   display: inline-flex;
   align-items: center;
   min-block-size: var(--target-size);
+}
+
+.preferences {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.adminList {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.adminList li {
+  padding: var(--space-3);
+  border: var(--border-width) solid var(--color-card-line);
+  border-radius: var(--radius-md);
+  overflow-wrap: anywhere;
+}
+
+.adminList p {
+  margin: 0;
+}
+
+.adminActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block-start: var(--space-2);
 }

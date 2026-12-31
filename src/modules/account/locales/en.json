@@ -9,7 +9,7 @@
     "tooLong": "At most 60 characters.",
     "invalidChars": "This text contains characters that are not allowed.",
     "passwordShort": "The password must be at least 10 characters.",
-    "passwordLong": "The password must be at most 72 characters.",
+    "passwordLong": "The password is too long; use a shorter one.",
     "passwordMismatch": "The two passwords are not the same."
   },
   "profile": {
@@ -55,7 +55,7 @@
     "title": "Change password",
     "new": "New password",
     "confirm": "Repeat the new password",
-    "hint": "10 to 72 characters.",
+    "hint": "At least 10 characters; upper and lower case letters and numbers make it stronger.",
     "show": "Show password",
     "hide": "Hide password",
     "code": "Code from your email",
@@ -71,11 +71,6 @@
       "codeSent": "We sent a one-time code to your email. Enter it below and press the button again.",
       "codeWrong": "The code is not correct or has expired. Check your email and try again."
     }
-  },
-  "widget": {
-    "title": "Your account",
-    "noName": "No name yet",
-    "open": "Open settings"
   },
   "greeting": {
     "plain": "Welcome",

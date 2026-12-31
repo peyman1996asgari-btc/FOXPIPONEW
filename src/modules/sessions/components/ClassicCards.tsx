@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { cx } from '@/shared/ui';
 import type { SessionId, SessionState, Snapshot } from '../logic/sessions';
 import { clockLabel, duration } from '../logic/time';
-import { Level } from './ClassicDial';
+import { Level } from './dialParts';
 import { MARKS } from './marks';
 import styles from './classic.module.css';
 

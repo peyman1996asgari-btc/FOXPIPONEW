@@ -49,15 +49,20 @@ export function Feed({
     </p>
   );
 
-  const card = (a: Article, big: boolean) => {
+  const card = (a: Article, big: boolean, copy = 0, repeat = false) => {
     const cover = coverOf(a);
     const text = localize(a);
     return (
-      <li key={a.id} className={big ? styles.featured : styles.card}>
+      <li
+        key={`${copy}:${a.id}`}
+        className={big ? styles.featured : styles.card}
+        aria-hidden={repeat || undefined}
+        data-repeat={repeat || undefined}
+      >
         {cover ? <img className={styles.cover} src={cover} alt="" loading={big ? 'eager' : 'lazy'} /> : null}
         <div className={styles.cardBody}>
           <h3>
-            <Link className={styles.link} to={`${base}/${a.slug}`}>
+            <Link className={styles.link} to={`${base}/${a.slug}`} tabIndex={repeat ? -1 : undefined}>
               {text.title}
             </Link>
           </h3>
@@ -79,7 +84,11 @@ export function Feed({
     <div className={styles.homeFeed}>
       <ul className={styles.feed}>{card(featured, true)}</ul>
       {home.rail.length ? (
-        <ArticleRail label={t('more')}>{home.rail.map((a) => card(a, false))}</ArticleRail>
+        <ArticleRail
+          label={t('more')}
+          count={home.rail.length}
+          renderSet={(copy, repeat) => home.rail.map((a) => card(a, false, copy, repeat))}
+        />
       ) : null}
     </div>
   );

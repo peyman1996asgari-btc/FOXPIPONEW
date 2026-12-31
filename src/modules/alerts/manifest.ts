@@ -5,7 +5,7 @@ export default defineModule({
   contract: 1,
   id: 'alerts',
   kind: 'system',
-  version: '0.1.1',
+  version: '0.2.0',
   nameKey: 'alerts:name',
   defaultStatus: 'enabled',
   minRole: 'user',

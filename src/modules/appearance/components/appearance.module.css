@@ -1,0 +1,50 @@
+.form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  align-items: end;
+  gap: var(--space-3);
+  min-inline-size: 0;
+  margin: 0;
+  padding: var(--space-3);
+  border: var(--border-width) solid var(--color-card-line);
+  border-radius: var(--radius-md);
+}
+
+.row legend {
+  padding-inline: var(--space-2);
+  font-weight: 700;
+}
+
+.checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  min-inline-size: 0;
+  margin: 0;
+  padding: var(--space-3);
+  border: var(--border-width) solid var(--color-card-line);
+  border-radius: var(--radius-md);
+}
+
+.checks legend {
+  padding-inline: var(--space-2);
+  font-weight: 700;
+}
+
+.checks label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: var(--target-size);
+}
+
+.hint {
+  margin: 0;
+  color: var(--color-text-secondary);
+}

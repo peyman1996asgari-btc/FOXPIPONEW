@@ -46,5 +46,11 @@
     "RATE_LIMITED": "Too many requests. Try again in a moment.",
     "NETWORK": "Could not reach the network. Try again.",
     "UNKNOWN": "Something went wrong. Try again."
+  },
+  "market": {
+    "label": "Market",
+    "all": "All",
+    "forex": "Forex",
+    "crypto": "Crypto"
   }
 }

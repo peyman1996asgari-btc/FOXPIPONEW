@@ -1,12 +1,17 @@
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { formatNumber } from '@/shared/format/number';
+import { inFocus, useFocus } from '@/shared/market/focus';
+import { FocusChip } from '@/shared/market/FocusChip';
+import { SYMBOLS, SYMBOL_INFO } from '@/shared/market/quotes';
+import type { SymbolId } from '@/shared/market/quotes';
 import { useQuote } from '@/shared/market/useQuote';
 import { PageLayout } from '@/shared/layout';
 import { Button, Notice, Panel, Segmented, Stats, Switch, TextField } from '@/shared/ui';
 import { Ladder } from '../components/Ladder';
 import { useSettings } from '../components/useSettings';
 import styles from '../components/calculator.module.css';
-import { buildPlan } from '../logic/plan';
+import { buildPlan, symbolFields } from '../logic/plan';
 import type { Form } from '../logic/plan';
 
 type TextKey = { [K in keyof Form]: Form[K] extends string ? K : never }[keyof Form];
@@ -15,8 +20,26 @@ type TextKey = { [K in keyof Form]: Form[K] extends string ? K : never }[keyof F
 export default function CalculatorPage() {
   const { t } = useTranslation('calculator');
   const { form, set } = useSettings();
-  const gold = useQuote('XAUUSD');
+  const focus = useFocus();
+  const symbols = SYMBOLS.filter((s) => inFocus(s, focus));
+  const symbol: SymbolId = symbols.find((s) => s === form.sym) ?? symbols[0]!;
+  const digits = SYMBOL_INFO[symbol].decimals;
+  const quote = useQuote(symbol);
   const plan = buildPlan(form);
+
+  const choose = (next: SymbolId) => {
+    const fields = symbolFields(next, form);
+    set('sym', fields.sym);
+    set('cs', fields.cs);
+    set('spr', fields.spr);
+    set('e1', '');
+    set('sl', '');
+    set('e2', '');
+  };
+  // The followed market changed and no longer has the chosen symbol.
+  useEffect(() => {
+    if (symbol !== form.sym) choose(symbol);
+  }, [symbol, form.sym]);
   const usd = (n: number) => `${formatNumber(n)} $`;
 
   const field = (key: TextKey, label: string) => (
@@ -49,18 +72,29 @@ export default function CalculatorPage() {
     <PageLayout title={t('name')} width="full">
       <div className={styles.layout}>
         <div className={styles.column}>
-          <Panel title={t('live.title')} tone="prices">
+          <Panel title={t('live.title', { symbol: SYMBOL_INFO[symbol].label })} tone="prices">
+            <div className={styles.live}>
+              <FocusChip />
+              {symbols.length > 1 ? (
+                <Segmented
+                  label={t('live.symbol')}
+                  value={symbol}
+                  options={symbols.map((s) => ({ value: s, label: SYMBOL_INFO[s].label }))}
+                  onChange={choose}
+                />
+              ) : null}
+            </div>
             <div className={styles.live}>
               <span>
                 <bdi dir="ltr" className={styles.price}>
-                  {gold.price === null ? '—' : formatNumber(gold.price)}
+                  {quote.price === null ? '—' : formatNumber(quote.price, digits)}
                 </bdi>{' '}
-                {t(`live.${gold.status}`)}
+                {t(`live.${quote.status}`)}
               </span>
               <Button
                 variant="secondary"
-                disabled={gold.price === null}
-                onClick={() => set('e1', gold.price!.toFixed(2))}
+                disabled={quote.price === null}
+                onClick={() => set('e1', quote.price!.toFixed(digits))}
               >
                 {t('live.use')}
               </Button>
@@ -115,7 +149,7 @@ export default function CalculatorPage() {
               ]}
               onChange={(v) => {
                 set('acc', v);
-                set('cs', v === 'cent' ? '1' : '100');
+                set('cs', symbolFields(symbol, { ...form, acc: v }).cs);
               }}
             />
             <div className={styles.fields}>
@@ -164,12 +198,12 @@ export default function CalculatorPage() {
                       label: t('result.riskPct'),
                       value: `${formatNumber((first.actual / plan.balance) * 100)}%`,
                     },
-                    { key: 'dist', label: t('result.distance'), value: usd(first.dist) },
-                    { key: 'tp', label: t('levels.tp'), value: formatNumber(first.tp), tone: 'good' },
+                    { key: 'dist', label: t('result.distance'), value: `${formatNumber(first.dist, digits)} $` },
+                    { key: 'tp', label: t('levels.tp'), value: formatNumber(first.tp, digits), tone: 'good' },
                     { key: 'margin', label: t('result.margin'), value: usd(first.margin) },
                   ]}
                 />
-                <Ladder legs={plan.legs} sl={plan.sl} />
+                <Ladder legs={plan.legs} sl={plan.sl} digits={digits} />
               </Panel>
               {plan.legs[1] ? (
                 <Panel title={t('result.second')} tone="lab">
@@ -180,7 +214,7 @@ export default function CalculatorPage() {
                       {
                         key: 'tp',
                         label: t('levels.tp'),
-                        value: formatNumber(plan.legs[1].tp),
+                        value: formatNumber(plan.legs[1].tp, digits),
                         tone: 'good',
                       },
                       {

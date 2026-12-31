@@ -1,15 +1,7 @@
-.publicWidth {
-  inline-size: 100%;
-  max-inline-size: 1200px;
-  margin-inline: auto;
-  padding-inline: var(--space-4);
-}
-
 .home {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
-  padding-block: var(--space-6);
 }
 
 .homeHead {
@@ -41,27 +33,36 @@
   gap: var(--space-4);
 }
 
-/* One row. Few cards share the whole width; more than fit can be scrolled. */
+/* One row that drifts and loops; a finger scrolls it natively. */
 .rail {
-  display: grid;
-  grid-auto-columns: minmax(min(260px, 80%), 1fr);
-  grid-auto-flow: column;
+  display: flex;
   gap: var(--space-4);
   margin: 0;
   padding: 0 0 var(--space-4);
   overflow-x: auto;
   list-style: none;
-  scroll-snap-type: x mandatory;
+  cursor: grab;
+  overscroll-behavior-x: contain;
   scrollbar-width: none;
+  touch-action: pan-x pan-y;
+  -webkit-touch-callout: none;
+}
+
+.rail::-webkit-scrollbar {
+  display: none;
 }
 
 .rail > li {
-  scroll-snap-align: start;
+  flex: 0 0 min(260px, 78%);
+}
+
+/* With motion switched off there is one set, and a few cards share the width. */
+.still > li {
+  flex-grow: 1;
 }
 
 .rail.dragging {
   cursor: grabbing;
-  scroll-snap-type: none;
   user-select: none;
 }
 

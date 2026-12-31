@@ -49,6 +49,10 @@ export interface Snapshot {
   next: { id: SessionId; type: 'open' | 'close'; msLeft: number } | null;
   /** 0 (closed) to 5. */
   liquidity: number;
+  /** No session is open and the next one is hours away: the weekend or a holiday. */
+  marketClosed: boolean;
+  /** When the next session opens. */
+  reopensAt: number;
   /** Where "now" falls on the displayed day, percent. */
   nowAt: number;
   rule: RuleCode;
@@ -56,17 +60,30 @@ export interface Snapshot {
 
 const MIN = 60_000;
 
-/** Trading instances from two days before to four days after, which always covers a weekend. */
+/** The foreign exchange market stands still on Christmas and New Year, from 17:00 New York the day before. */
+const HOLIDAYS = [
+  { mo: 12, d: 25 },
+  { mo: 1, d: 1 },
+];
+
+export function isHoliday(at: number): boolean {
+  const ny = parts(at, 'America/New_York');
+  // From 17:00 New York the trading day is already the next calendar day.
+  const trading = addDays(ny.y, ny.mo, ny.d, ny.h >= 17 ? 1 : 0);
+  return HOLIDAYS.some((h) => h.mo === trading.mo && h.d === trading.d);
+}
+
+/** Trading instances from two days before to six days after, which covers a weekend next to a holiday. */
 function instances(def: Definition, now: number) {
   const local = parts(now, def.tz);
   const out: { start: number; end: number }[] = [];
-  for (let k = -2; k <= 4; k++) {
+  for (let k = -2; k <= 6; k++) {
     const day = addDays(local.y, local.mo, local.d, k);
     if (day.wd === 0 || day.wd === 6) continue;
-    out.push({
-      start: zonedToUtc(day.y, day.mo, day.d, def.from, 0, def.tz),
-      end: zonedToUtc(day.y, day.mo, day.d, def.to, 0, def.tz),
-    });
+    const start = zonedToUtc(day.y, day.mo, day.d, def.from, 0, def.tz);
+    const end = zonedToUtc(day.y, day.mo, day.d, def.to, 0, def.tz);
+    // A session that would mostly fall inside a holiday does not trade.
+    if (!isHoliday((start + end) / 2)) out.push({ start, end });
   }
   return out;
 }
@@ -126,6 +143,8 @@ export function getSnapshot(now: number, tz: string, rules?: Rules): Snapshot {
         : null,
     next: { id: soonest.id, type: soonest.open ? 'close' : 'open', msLeft: soonest.msLeft },
     liquidity: open.length > 1 ? Math.min(5, strongest + 1) : strongest,
+    marketClosed: !open.length && soonest.msLeft > 120 * MIN,
+    reopensAt: now + soonest.msLeft,
     nowAt: percent(now),
     rule: checkRule(rules, open, now),
   };

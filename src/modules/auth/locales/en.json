@@ -11,7 +11,7 @@
     "required": "Please fill in this field.",
     "emailInvalid": "The email is not valid.",
     "passwordShort": "The password must be at least 10 characters.",
-    "passwordLong": "The password must be at most 72 characters.",
+    "passwordLong": "The password is too long; use a shorter one.",
     "passwordMismatch": "The two passwords are not the same."
   },
   "login": {
@@ -26,7 +26,7 @@
     "text": "Create an account with your email and a password. We will send you a confirmation email.",
     "submit": "Sign up",
     "haveAccount": "Have an account? Sign in",
-    "passwordHint": "10 to 72 characters. No special mix is required."
+    "passwordHint": "At least 10 characters; upper and lower case letters and numbers make it stronger."
   },
   "verify": {
     "title": "Check your email",

@@ -20,7 +20,7 @@
   "stopOptional": "Stop loss (optional)",
   "targetOptional": "Take profit (optional)",
   "openTrade": "Open trade",
-  "close": "Close at current price",
+  "close": "Quick close",
   "noPrice": "No fresh price is available.",
   "net": "Net result",
   "count": "Trades",
@@ -35,5 +35,15 @@
     "number": "Enter a valid number.",
     "stop": "A stop goes below the price for a buy and above it for a sell.",
     "target": "A target goes above the price for a buy and below it for a sell."
+  },
+  "confirmTitle": "Close this position? Price:",
+  "confirmYes": "Yes, close it",
+  "confirmNo": "Keep it",
+  "totalFloating": "Open profit and loss",
+  "unpriced": "Without a price: {{count}}",
+  "age": {
+    "days": "Open for {{days}} d {{hours}} h",
+    "hours": "Open for {{hours}} h {{minutes}} min",
+    "minutes": "Open for {{minutes}} min"
   }
 }

@@ -2,13 +2,14 @@
   "name": "Trading Lab",
   "menu": "Calculator",
   "live": {
-    "title": "Gold price (XAU/USD)",
+    "title": "{{symbol}} price",
     "use": "Use as entry price",
     "waiting": "Loading…",
     "live": "Live",
     "delayed": "Delayed",
     "stale": "Price is old",
-    "error": "Not received; type the price"
+    "error": "Not received; type the price",
+    "symbol": "Symbol"
   },
   "trade": {
     "title": "Trade",

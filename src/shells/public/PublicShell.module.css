@@ -7,3 +7,14 @@
 .main {
   flex: 1;
 }
+
+.bottom {
+  inline-size: 100%;
+  max-inline-size: var(--content-max-public);
+  margin-inline: auto;
+  padding-inline: var(--space-4);
+}
+
+.bottom:not(:empty) {
+  padding-block: var(--space-5);
+}

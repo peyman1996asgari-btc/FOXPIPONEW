@@ -4,6 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { toAppError } from '@/core/api/errors';
 import { reportError } from '@/core/errors/report';
 import { formatNumber, parseNumber } from '@/shared/format/number';
+import { inFocus, useFocus } from '@/shared/market/focus';
+import { FocusChip } from '@/shared/market/FocusChip';
 import { SYMBOLS, SYMBOL_INFO } from '@/shared/market/quotes';
 import type { SymbolId } from '@/shared/market/quotes';
 import { useQuote } from '@/shared/market/useQuote';
@@ -16,7 +18,10 @@ import styles from './paper.module.css';
 export function NewTradeForm() {
   const { t } = useTranslation('paper-trading');
   const common = useTranslation('common').t;
-  const [symbol, setSymbol] = useState<SymbolId>('XAUUSD');
+  const focus = useFocus();
+  const symbols = SYMBOLS.filter((s) => inFocus(s, focus));
+  const [chosen, setSymbol] = useState<SymbolId>('XAUUSD');
+  const symbol = symbols.includes(chosen) ? chosen : symbols[0]!;
   const [direction, setDirection] = useState<'buy' | 'sell'>('buy');
   const [volume, setVolume] = useState('0.10');
   const [stop, setStop] = useState('');
@@ -57,11 +62,14 @@ export function NewTradeForm() {
 
   return (
     <form className={styles.form} onSubmit={(e) => void submit(e)} noValidate>
+      <div>
+        <FocusChip />
+      </div>
       <div className={styles.fields}>
         <Select
           label={t('symbol')}
           value={symbol}
-          options={SYMBOLS.map((s) => ({ value: s, label: SYMBOL_INFO[s].label }))}
+          options={symbols.map((s) => ({ value: s, label: SYMBOL_INFO[s].label }))}
           onChange={(e) => setSymbol(e.target.value as SymbolId)}
         />
         <Segmented

@@ -4,7 +4,7 @@ export default defineModule({
   contract: 1,
   id: 'calculator',
   kind: 'feature',
-  version: '0.2.0',
+  version: '0.3.0',
   nameKey: 'calculator:name',
   defaultStatus: 'disabled',
   minRole: 'user',

@@ -1,4 +1,4 @@
-/* The dial keeps its night face in both themes, like the instrument it was in 0.17.4.3. */
+/* The dials keep their night face in both themes, like the instrument of 0.17.4.3. */
 .view {
   display: flex;
   flex-direction: column;
@@ -321,4 +321,305 @@
   display: block;
   block-size: 100%;
   background: var(--hue);
+}
+
+/* Depth under every design: a glow behind, a shadow below. */
+.stage {
+  position: relative;
+  display: grid;
+  gap: var(--space-4);
+}
+
+.stage .dial {
+  max-inline-size: min(440px, calc(100% - 16px));
+  isolation: isolate;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 6px #151d38,
+    0 0 0 7px #3a4a80,
+    0 26px 46px -18px #000c,
+    0 0 60px -10px #4b8dff55;
+}
+
+.stage .dial.live {
+  box-shadow:
+    0 0 0 6px #151d38,
+    0 0 0 7px #3a4a80,
+    0 26px 46px -18px #000c,
+    0 0 60px -10px #20c99777;
+}
+
+.cities {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cities li {
+  display: grid;
+  justify-items: center;
+  padding: var(--space-2);
+  border: var(--border-width) solid var(--color-card-line);
+  border-block-start: 3px solid var(--hue);
+  border-radius: var(--radius-md);
+  background: var(--color-card);
+  box-shadow: var(--shadow-card);
+  font-size: var(--font-size-caption);
+}
+
+.cities bdi {
+  font-family: var(--font-family-latin);
+  font-size: var(--font-size-h3);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.cities li.cityOpen {
+  border-color: var(--color-success);
+  border-block-start-color: var(--hue);
+}
+
+.cities .cityState {
+  color: var(--color-text-secondary);
+}
+
+.cities .cityOpen .cityState {
+  color: var(--color-success-text);
+  font-weight: 700;
+}
+
+.planet circle {
+  fill: var(--hue);
+}
+
+.planet .halo {
+  opacity: 0.25;
+}
+
+.newsMark {
+  cursor: pointer;
+}
+
+.newsMark circle {
+  fill: #ffb020;
+  stroke: #0b1020;
+  stroke-width: 1.5;
+}
+
+.newsMark.newsHigh circle {
+  fill: #ff4d5e;
+}
+
+.newsMark circle.newsHit {
+  fill: transparent;
+  stroke: none;
+}
+
+.newsMark text {
+  fill: #fff;
+  font-size: 8.5px;
+  font-weight: 800;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.orbit {
+  fill: none;
+  stroke: #202a4d;
+  stroke-dasharray: 2 5;
+}
+
+.trail {
+  fill: none;
+  stroke: var(--hue);
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.4;
+}
+
+.open .trail {
+  opacity: 0.9;
+}
+
+.planet text {
+  fill: #06101f;
+  font-family: var(--font-family-latin);
+  font-size: 9px;
+  font-weight: 800;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.needle .faint {
+  opacity: 0.35;
+}
+
+.bezel {
+  fill: none;
+  stroke: #3a4a80;
+  stroke-width: 6;
+}
+
+.numeral {
+  fill: #93a1cc;
+  font-family: var(--font-family-latin);
+  font-size: 13px;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.numeral.major {
+  fill: #fff;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.hourHand,
+.minuteHand,
+.secondHand {
+  stroke: #fff;
+  stroke-linecap: round;
+}
+
+.hourHand {
+  stroke-width: 7;
+}
+
+.minuteHand {
+  stroke-width: 4;
+}
+
+.secondHand {
+  stroke: #ff4d5e;
+  stroke-width: 1.6;
+}
+
+.pin {
+  fill: #ff4d5e;
+}
+
+/* The watch keeps its face free for the hands: the countdown sits under it. */
+.stage .dial.watch {
+  aspect-ratio: auto;
+  border-radius: var(--radius-lg);
+  box-shadow: none;
+}
+
+.watch .svg {
+  aspect-ratio: 1;
+  block-size: auto;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 6px #151d38,
+    0 26px 46px -18px #000c;
+}
+
+.below {
+  margin-block-start: var(--space-4);
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background: #0b1020;
+}
+
+.below .center {
+  position: static;
+  inline-size: auto;
+  aspect-ratio: auto;
+  transform: none;
+}
+
+.sector {
+  fill: var(--hue);
+  opacity: 0.12;
+  stroke: var(--hue);
+  stroke-width: 1;
+}
+
+.open .sector {
+  opacity: 0.5;
+}
+
+.sector.soon {
+  opacity: 0.28;
+}
+
+.sectorName {
+  fill: #e6ecff;
+  font-size: 11px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.sweep path {
+  fill: #2fe0ac;
+  opacity: 0.18;
+  pointer-events: none;
+}
+
+.sweep {
+  transform-origin: 180px 180px;
+}
+
+:root:not([data-motion='off']) .sweep {
+  animation: sweep 6s linear infinite;
+}
+
+@keyframes sweep {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* "Closed" must be impossible to miss. */
+.closed {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  border: 2px solid var(--color-danger-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-danger-surface);
+  text-align: center;
+}
+
+.closed p {
+  margin: 0;
+}
+
+.closedIcon {
+  color: var(--color-danger-text);
+}
+
+.closedTitle {
+  color: var(--color-danger-text);
+  font-size: var(--font-size-h2);
+  font-weight: 900;
+}
+
+.closedWhen {
+  font-size: var(--font-size-h3);
+}
+
+.closedCount {
+  font-weight: 700;
+}
+
+.closedNote {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-caption);
+}
+
+.topRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.spacer {
+  inline-size: var(--target-size);
 }

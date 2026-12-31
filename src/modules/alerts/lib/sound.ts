@@ -1,4 +1,6 @@
 import type { Severity, SoundMode } from '../data/alerts.schemas';
+import { SOUNDS } from './sounds';
+import type { SoundId } from './sounds';
 
 // Sound is generated with WebAudio (no audio file) and plays only after the person has touched the page at least once,
 // which is also what browsers require. The default setting is "off".
@@ -44,28 +46,33 @@ function audio(): AudioContext | null {
   return context;
 }
 
-/** One soft two-note chime. Critical alerts use a lower, longer one. Returns false when nothing could be played. */
-export function playChime(severity: Severity, { force = false }: { force?: boolean } = {}): boolean {
+/** Plays one alert sound. Returns false when nothing could be played. */
+export function playChime(
+  severity: Severity,
+  { force = false, sound }: { force?: boolean; sound?: SoundId } = {},
+): boolean {
   if (!activated && !force) return false;
   const ctx = audio();
   if (!ctx) return false;
   try {
     if (ctx.state === 'suspended') void ctx.resume();
-    const notes = severity === 'critical' ? [440, 330] : [660, 880];
-    const length = severity === 'critical' ? 0.28 : 0.18;
-    notes.forEach((freq, i) => {
-      const start = ctx.currentTime + i * length;
+    for (const note of SOUNDS[sound ?? (severity === 'critical' ? 'deep' : 'chime')]) {
+      const start = ctx.currentTime + note.at;
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.value = freq;
+      osc.type = note.wave ?? 'sine';
+      osc.frequency.value = note.freq;
+      if (note.to) {
+        osc.frequency.setValueAtTime(note.freq, start);
+        osc.frequency.exponentialRampToValueAtTime(note.to, start + note.length);
+      }
       gain.gain.setValueAtTime(0.0001, start);
-      gain.gain.exponentialRampToValueAtTime(0.08, start + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.0001, start + length);
+      gain.gain.exponentialRampToValueAtTime(note.gain ?? 0.08, start + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + note.length);
       osc.connect(gain).connect(ctx.destination);
       osc.start(start);
-      osc.stop(start + length + 0.02);
-    });
+      osc.stop(start + note.length + 0.02);
+    }
     return true;
   } catch {
     return false;

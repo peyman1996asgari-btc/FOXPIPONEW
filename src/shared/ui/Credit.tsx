@@ -4,7 +4,7 @@ import styles from './Credit.module.css';
 export function Credit() {
   return (
     <p className={styles.credit} dir="ltr">
-      bitpey
+      BITPEY
     </p>
   );
 }

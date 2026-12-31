@@ -4,7 +4,7 @@ export default defineModule({
   contract: 1,
   id: 'appearance',
   kind: 'system',
-  version: '0.1.0',
+  version: '0.2.0',
   nameKey: 'appearance:name',
   defaultStatus: 'enabled',
   minRole: 'admin',
@@ -12,5 +12,5 @@ export default defineModule({
   menu: { labelKey: 'appearance:menu', icon: 'sliders', order: 32, shell: 'admin' },
   emits: [],
   listens: [],
-  api: { tables: ['site_settings'], rpc: [], functions: [] },
+  api: { tables: ['site_settings', 'site_social'], rpc: [], functions: [] },
 });

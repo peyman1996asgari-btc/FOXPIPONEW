@@ -67,3 +67,18 @@ describe('sessions', () => {
     expect(keys(fa)).toEqual(keys(en));
   });
 });
+
+describe('closed market', () => {
+  it('says the forex market is closed on the weekend and when it reopens', () => {
+    const s = snap('2026-12-12T12:00:00Z');
+    expect(s.marketClosed).toBe(true);
+    expect(s.reopensAt).toBeGreaterThan(at('2026-12-13T00:00:00Z'));
+    expect(snap('2026-12-07T10:00:00Z').marketClosed).toBe(false);
+  });
+
+  it('keeps the market closed on Christmas', () => {
+    const s = snap('2026-12-25T12:00:00Z');
+    expect(s.active).toEqual([]);
+    expect(s.marketClosed).toBe(true);
+  });
+});

@@ -4,7 +4,7 @@ import type { Leg } from '../logic/plan';
 import styles from './calculator.module.css';
 
 /** Stop, entries and target drawn to scale, the higher price on top. */
-export function Ladder({ legs, sl }: { legs: Leg[]; sl: number }) {
+export function Ladder({ legs, sl, digits }: { legs: Leg[]; sl: number; digits: number }) {
   const { t } = useTranslation('calculator');
   const levels = [
     { key: 'tp', label: t('levels.tp'), price: legs[0]!.tp, kind: styles.tp },
@@ -25,7 +25,7 @@ export function Ladder({ legs, sl }: { legs: Leg[]; sl: number }) {
         return (
           <li key={level.key} className={level.kind} style={{ marginBlockStart: `${gap * 160}px` }}>
             <span>{level.label}</span>
-            <bdi dir="ltr">{formatNumber(level.price)}</bdi>
+            <bdi dir="ltr">{formatNumber(level.price, digits)}</bdi>
           </li>
         );
       })}

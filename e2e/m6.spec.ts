@@ -49,7 +49,8 @@ test.describe('user: dashboard and top bar', () => {
     await setup(page, USER.email);
     await page.goto('/app');
     await expect(page.getByRole('heading', { name: shell.app.home.title, level: 1 })).toBeVisible();
-    await expect(page.getByText(account.widget.title)).toBeVisible();
+    // The account card left the dashboard in 0.18.0.4: it is in Settings.
+    await expect(page.locator('main').getByText('حساب شما')).toHaveCount(0);
     await expect(page.getByText(shell.app.home.quickTitle)).toBeVisible();
     // The old placeholder text and the two disabled buttons are gone.
     await expect(page.getByText('این بخش با فعال شدن ماژول‌ها پر می‌شود.')).toHaveCount(0);
@@ -151,7 +152,7 @@ test.describe('user: account, avatar, settings', () => {
     );
     await page.reload();
     await expect(page.getByLabel(alerts.settings.sound, { exact: true })).toHaveValue('critical');
-    await page.getByRole('button', { name: alerts.settings.preview }).click();
+    await page.getByRole('button', { name: `${alerts.settings.preview}: ${alerts.settings.soundFor.general}` }).click();
     await expect(page.getByText(alerts.settings.previewFailed)).toHaveCount(0);
   });
 

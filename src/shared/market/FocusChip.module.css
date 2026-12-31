@@ -1,0 +1,29 @@
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-inline: var(--space-3);
+  border: var(--border-width) solid var(--color-card-line);
+  border-radius: var(--radius-pill);
+  background: var(--color-card);
+  font-size: var(--font-size-caption);
+}
+
+.label {
+  color: var(--color-text-secondary);
+}
+
+.select {
+  min-block-size: var(--target-size);
+  border: 0;
+  background: transparent;
+  color: var(--color-text-primary);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.select option {
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+}

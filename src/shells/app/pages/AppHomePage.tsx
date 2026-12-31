@@ -15,6 +15,8 @@ export function AppHomePage() {
     <PageLayout title={t('app.home.title')} width="full">
       <div className={styles.stack}>
         <Slot id="home.top" />
+        <Slot id="home.priority" />
+        <Slot id="home.board" />
         <section className={styles.launcher} aria-labelledby="home-sections">
           <h2 id="home-sections" className={styles.heading}>
             {t('app.home.quickTitle')}
@@ -35,7 +37,6 @@ export function AppHomePage() {
             </ul>
           )}
         </section>
-        <Slot id="home.main" />
         <ResponsiveGrid>
           {widgets.map((entry) => (
             <WidgetEntry key={entry.key} entry={entry} />

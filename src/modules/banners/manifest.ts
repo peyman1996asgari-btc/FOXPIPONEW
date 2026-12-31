@@ -4,7 +4,7 @@ export default defineModule({
   contract: 1,
   id: 'banners',
   kind: 'feature',
-  version: '0.2.0',
+  version: '0.2.1',
   nameKey: 'banners:name',
   defaultStatus: 'disabled',
   minRole: 'user',

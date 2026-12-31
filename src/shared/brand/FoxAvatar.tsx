@@ -1,240 +1,194 @@
 import { useId } from 'react';
 import type { FoxRecipe } from './fox';
 
+// Pipo's faces are the drawings of the character sheets; color, background and accessories are added over them.
 // Artwork colors are part of the drawing itself (like the logo), so they do not follow the theme.
+const FILES = import.meta.glob<string>('./pipo/*.webp', { eager: true, query: '?url', import: 'default' });
+const FACES = Object.keys(FILES)
+  .sort()
+  .map((key) => FILES[key]!);
+
+type Point = [number, number];
+/** Where the eyes and the top of the head sit in each face (256 units). */
+const ANCHORS: [Point, Point, Point][] = [
+  [[102, 124], [168, 124], [134, 56]],
+  [[115, 123], [173, 120], [129, 61]],
+  [[111, 105], [180, 101], [121, 49]],
+  [[113, 109], [180, 99], [115, 55]],
+  [[113, 108], [172, 108], [133, 49]],
+  [[112, 126], [182, 119], [112, 50]],
+  [[119, 133], [175, 138], [143, 62]],
+  [[124, 134], [176, 135], [120, 59]],
+  [[108, 151], [186, 158], [136, 55]],
+  [[123, 136], [184, 126], [129, 59]],
+  [[116, 139], [179, 137], [128, 61]],
+  [[116, 149], [187, 156], [132, 65]],
+  [[123, 124], [183, 127], [135, 54]],
+  [[112, 143], [175, 147], [132, 62]],
+  [[114, 114], [180, 122], [131, 59]],
+  [[117, 148], [191, 153], [132, 59]],
+];
+
 const FUR = [
-  ['#ff8a4c', '#e0511f'],
-  ['#ff6f7d', '#d9304c'],
-  ['#4fa8ff', '#1f63d6'],
-  ['#9b7bff', '#5a37cf'],
-  ['#ffc24d', '#d98a0b'],
-  ['#42d6c0', '#10897a'],
-  ['#c9d2ea', '#7f8cb4'],
-  ['#ff86c8', '#c93a8d'],
-  ['#6fdd7a', '#1f9a4c'],
-  ['#4a5580', '#1f2747'],
+  'none',
+  'hue-rotate(-24deg) saturate(1.15)',
+  'hue-rotate(300deg)',
+  'hue-rotate(245deg)',
+  'hue-rotate(190deg)',
+  'hue-rotate(135deg)',
+  'grayscale(1) brightness(1.12)',
+  'saturate(0.35) brightness(0.72) hue-rotate(200deg)',
 ];
-const BACK = [
-  ['#1b2250', '#0b0e22'],
-  ['#3b1d5e', '#140a2b'],
-  ['#0d4a5c', '#061c26'],
-  ['#5c1f3a', '#230a17'],
-  ['#163f2d', '#07170f'],
-  ['#4a3410', '#1b1204'],
-  ['#24346e', '#0d1333'],
-  ['#2b2b38', '#0d0d13'],
-  ['#0f3a7a', '#05152f'],
-  ['#5b2a12', '#210d05'],
-  ['#3d4a8a', '#171d3d'],
-  ['#1f5560', '#0a2126'],
+const BACK: [string, string][] = [
+  ['#2a3575', '#0b0e22'],
+  ['#5b2f8f', '#140a2b'],
+  ['#137085', '#061c26'],
+  ['#8a2f57', '#230a17'],
+  ['#23664a', '#07170f'],
+  ['#7a5618', '#1b1204'],
+  ['#3a55b5', '#0d1333'],
+  ['#4a4a62', '#0d0d13'],
+  ['#1761c4', '#05152f'],
+  ['#93451c', '#210d05'],
+  ['#8fd3ff', '#3668c9'],
+  ['#ffd9a8', '#e0703f'],
 ];
-const EYE = ['#ffd45a', '#63e6ff', '#7dff9b', '#ff9a4d', '#c9a2ff', '#ffffff'];
+const GOLD = '#ffc93c';
+const GOLD_DARK = '#b87f08';
 const DARK = '#14162b';
-const CREAM = '#fff4ea';
 
-const EARS = [
-  ['M18 44 22 8 44 30Z', 'M82 44 78 8 56 30Z', 'M23 36 25 17 37 30Z', 'M77 36 75 17 63 30Z'],
-  ['M14 46 12 14 42 30Z', 'M86 46 88 14 58 30Z', 'M19 39 18 22 34 31Z', 'M81 39 82 22 66 31Z'],
-  [
-    'M18 44Q16 12 30 9Q42 18 44 30Z',
-    'M82 44Q84 12 70 9Q58 18 56 30Z',
-    'M24 35Q23 19 30 17Q36 22 37 30Z',
-    'M76 35Q77 19 70 17Q64 22 63 30Z',
-  ],
-];
+/** `d` is the distance between the eyes; accessories are drawn around the point between them. */
+function Wear({ kind, face }: { kind: number; face: number }) {
+  const [left, right, top] = ANCHORS[face] ?? ANCHORS[0]!;
+  const d = Math.hypot(right[0] - left[0], right[1] - left[1]);
+  const angle = (Math.atan2(right[1] - left[1], right[0] - left[0]) * 180) / Math.PI;
+  const mid: Point = [(left[0] + right[0]) / 2, (left[1] + right[1]) / 2];
+  const onEyes = `translate(${mid[0]} ${mid[1]}) rotate(${angle}) scale(${d})`;
+  const onHead = `translate(${top[0]} ${top[1]}) rotate(${angle}) scale(${d})`;
 
-function Eyes({ kind, color }: { kind: number; color: string }) {
-  const at = [36, 64];
-  return (
-    <>
-      {at.map((x, i) => {
-        const tilt = i === 0 ? 10 : -10;
-        if (kind === 3)
-          return (
-            <path
-              key={x}
-              d={`M${x - 7} 53q7-8 14 0`}
-              stroke={color}
-              strokeWidth="3.4"
-              fill="none"
-              strokeLinecap="round"
-            />
-          );
-        const wink = kind === 4 && i === 1;
-        if (wink)
-          return (
-            <path
-              key={x}
-              d={`M${x - 7} 51q7 6 14 0`}
-              stroke={color}
-              strokeWidth="3.4"
-              fill="none"
-              strokeLinecap="round"
-            />
-          );
-        return (
-          <g key={x} transform={`rotate(${kind === 2 ? tilt : 0} ${x} 52)`}>
-            <ellipse
+  if (kind === 1 || kind === 2)
+    return (
+      <g transform={onEyes} strokeLinecap="round">
+        {[-0.5, 0.5].map((x) => (
+          <g key={x}>
+            <circle
               cx={x}
-              cy="52"
-              rx={kind === 1 ? 6.5 : 7.5}
-              ry={kind === 1 ? 8 : kind === 2 ? 4 : 5.5}
-              fill={color}
+              cy="0"
+              r="0.38"
+              fill={kind === 2 ? DARK : '#bfe6ff'}
+              fillOpacity={kind === 2 ? 0.94 : 0.22}
+              stroke={kind === 2 ? GOLD : DARK}
+              strokeWidth="0.07"
             />
-            <ellipse
-              cx={x}
-              cy="52"
-              rx={kind === 5 ? 1.6 : 3}
-              ry={kind === 2 ? 3.4 : kind === 5 ? 5 : 4}
-              fill={DARK}
+            <path
+              d={`M${x - 0.2} -0.12q0.1-0.14 0.26-0.16`}
+              stroke="#fff"
+              strokeOpacity="0.8"
+              strokeWidth="0.06"
+              fill="none"
             />
-            <circle cx={x + 2} cy="50" r="1.3" fill="#fff" />
           </g>
-        );
-      })}
-    </>
-  );
-}
-
-function Brows({ kind }: { kind: number }) {
-  if (kind === 0) return null;
-  const d = ['M28 42q8-4 15 0M57 42q8-4 15 0', 'M29 40 44 45M71 40 56 45', 'M29 44q7-8 15-4M56 40q8-4 15 4'][
-    kind - 1
-  ];
-  return <path d={d} stroke={DARK} strokeWidth="2.6" fill="none" strokeLinecap="round" opacity="0.75" />;
-}
-
-function Mark({ kind }: { kind: number }) {
-  if (kind === 1) return <path d="M50 24 55 36 50 46 45 36Z" fill={CREAM} />;
-  if (kind === 2)
-    return <path d="M50 26 58 34 50 42 42 34Z" fill="none" stroke="#ffd45a" strokeWidth="2.4" />;
+        ))}
+        <path
+          d="M-0.14-0.04q0.14-0.12 0.28 0M-0.88-0.08-1.2-0.2M0.88-0.08 1.2-0.2"
+          stroke={kind === 2 ? GOLD : DARK}
+          strokeWidth="0.07"
+          fill="none"
+        />
+      </g>
+    );
   if (kind === 3)
     return (
-      <path
-        d="M24 62l9 3M23 68l9 1M76 62l-9 3M77 68l-9 1"
-        stroke={CREAM}
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
+      <g transform={onHead}>
+        <path
+          d="M-0.52 0.16-0.62-0.52-0.3-0.22 0-0.68 0.3-0.22 0.62-0.52 0.52 0.16Q0 0 -0.52 0.16Z"
+          fill={GOLD}
+          stroke={GOLD_DARK}
+          strokeWidth="0.05"
+          strokeLinejoin="round"
+        />
+        <circle cx="0" cy="-0.12" r="0.09" fill="#e5484d" />
+        <circle cx="-0.3" cy="-0.02" r="0.06" fill="#4fa8ff" />
+        <circle cx="0.3" cy="-0.02" r="0.06" fill="#4fa8ff" />
+      </g>
     );
-  if (kind === 4) return <path d="m53 24-9 14h7l-5 12 13-17h-8l6-9Z" fill="#ffe27a" />;
+  if (kind === 4)
+    return (
+      <g transform={onHead}>
+        <path d="M-0.6 0.22Q-0.62-0.44 0-0.46Q0.62-0.44 0.6 0.22Q0 0 -0.6 0.22Z" fill="#2f6bff" />
+        <path d="M0.2 0.08Q0.72-0.02 1.08 0.3Q0.66 0.34 0.34 0.22Z" fill="#1b46b8" />
+        <circle cx="0" cy="-0.46" r="0.08" fill="#1b46b8" />
+        <circle cx="0" cy="-0.14" r="0.13" fill="#fff" />
+      </g>
+    );
+  if (kind === 5)
+    return (
+      <g transform={onHead}>
+        <ellipse cx="0" cy="0.08" rx="0.66" ry="0.13" fill={DARK} />
+        <path d="M-0.36 0.08-0.4-0.62Q0-0.74 0.4-0.62L0.36 0.08Q0 0.18 -0.36 0.08Z" fill={DARK} />
+        <path d="M-0.37-0.14Q0-0.05 0.37-0.14L0.36 0.02Q0 0.12 -0.36 0.02Z" fill="#e5484d" />
+      </g>
+    );
+  if (kind === 6)
+    return (
+      <g transform={onEyes}>
+        <path
+          d="M-1.22 0.06C-1.34-1.72 1.34-1.72 1.22 0.06"
+          fill="none"
+          stroke={DARK}
+          strokeWidth="0.16"
+          strokeLinecap="round"
+        />
+        {[-1.22, 1.22].map((x) => (
+          <g key={x}>
+            <rect x={x - 0.17} y="-0.24" width="0.34" height="0.6" rx="0.15" fill="#2f6bff" />
+            <rect x={x - 0.07} y="-0.12" width="0.14" height="0.36" rx="0.07" fill="#9fd0ff" />
+          </g>
+        ))}
+      </g>
+    );
+  if (kind === 7)
+    return (
+      <g transform={onHead}>
+        <g transform="translate(-0.62 0.2)">
+          {[0, 72, 144, 216, 288].map((a) => (
+            <ellipse key={a} cx="0" cy="-0.17" rx="0.12" ry="0.18" fill="#ff86c8" transform={`rotate(${a})`} />
+          ))}
+          <circle r="0.11" fill={GOLD} />
+        </g>
+      </g>
+    );
+  if (kind === 8) {
+    const y = Math.min(mid[1] + d * 1.55, 232);
+    return (
+      <g transform={`translate(${mid[0]} ${y}) scale(${d})`}>
+        <path d="M0 0-0.48-0.26V0.26ZM0 0 0.48-0.26V0.26Z" fill="#e5484d" stroke="#8f1d28" strokeWidth="0.04" />
+        <rect x="-0.11" y="-0.13" width="0.22" height="0.26" rx="0.06" fill="#ff6a70" />
+      </g>
+    );
+  }
   return null;
 }
 
-function Wear({ kind }: { kind: number }) {
-  switch (kind) {
-    case 1: // glasses
-      return (
-        <g fill="none" stroke="#e9ecff" strokeWidth="2.4">
-          <circle cx="36" cy="52" r="11" />
-          <circle cx="64" cy="52" r="11" />
-          <path d="M47 51q3-3 6 0" />
-        </g>
-      );
-    case 2: // headphones
-      return (
-        <g>
-          <path d="M15 56Q14 18 50 17Q86 18 85 56" fill="none" stroke="#2f8cff" strokeWidth="5" />
-          <rect x="8" y="50" width="12" height="20" rx="6" fill="#2f8cff" />
-          <rect x="80" y="50" width="12" height="20" rx="6" fill="#2f8cff" />
-        </g>
-      );
-    case 3: // cap
-      return (
-        <g>
-          <path d="M26 32Q50 6 74 32Z" fill="#e0445a" />
-          <path d="M50 32h36q-4 8-20 5Z" fill="#b92c43" />
-          <circle cx="50" cy="19" r="3" fill="#fff4ea" />
-        </g>
-      );
-    case 4: // crown
-      return (
-        <path
-          d="M34 28 34 11 43 20 50 8 57 20 66 11 66 28Z"
-          fill="#ffc94a"
-          stroke="#a86a00"
-          strokeWidth="1.2"
-        />
-      );
-    case 5: // bow tie
-      return <path d="M50 90 34 83v14l16-7 16 7V83Z" fill="#ff5a6e" />;
-    case 6: // scarf
-      return <path d="M24 82q26 14 52 0l3 9q-29 16-58 0Zm42 9 9 9-10 1-5-9Z" fill="#2ecc71" />;
-    case 7: // visor
-      return (
-        <rect
-          x="22"
-          y="45"
-          width="56"
-          height="13"
-          rx="6.5"
-          fill="#63e6ff"
-          opacity="0.55"
-          stroke="#e9ffff"
-          strokeWidth="1.5"
-        />
-      );
-    case 8: // earring
-      return (
-        <g fill="none" stroke="#ffd45a" strokeWidth="2.4">
-          <circle cx="19" cy="42" r="5" />
-          <circle cx="80" cy="26" r="2" fill="#ffd45a" />
-        </g>
-      );
-    default:
-      return null;
-  }
-}
-
-/** One fox, drawn from its recipe. */
 export function FoxArt({ recipe, className }: { recipe: FoxRecipe; className?: string }) {
   const id = useId();
-  const [light, deep] = FUR[recipe.fur]!;
-  const [back1, back2] = BACK[recipe.back]!;
-  const [earL, earR, inL, inR] = EARS[recipe.ears]!;
+  const [from, to] = BACK[recipe.back]!;
   return (
-    <svg viewBox="0 0 100 100" className={className} aria-hidden="true" focusable="false">
+    <svg className={className} viewBox="0 0 256 256" aria-hidden="true" focusable="false">
       <defs>
-        <radialGradient id={`${id}b`} cx="50%" cy="35%" r="75%">
-          <stop offset="0" stopColor={back1} />
-          <stop offset="1" stopColor={back2} />
+        <radialGradient id={id} cx="0.5" cy="0.3" r="0.85">
+          <stop offset="0" stopColor={from} />
+          <stop offset="1" stopColor={to} />
         </radialGradient>
-        <linearGradient id={`${id}f`} x1="0" y1="0" x2="0.4" y2="1">
-          <stop offset="0" stopColor={light} />
-          <stop offset="1" stopColor={deep} />
-        </linearGradient>
       </defs>
-      <rect width="100" height="100" fill={`url(#${id}b)`} />
-      <path d={earL} fill={`url(#${id}f)`} />
-      <path d={earR} fill={`url(#${id}f)`} />
-      <path d={inL} fill={CREAM} opacity="0.85" />
-      <path d={inR} fill={CREAM} opacity="0.85" />
-      <path
-        d="M50 23C68 23 80 34 83 52L94 66 78 68C72 82 60 90 50 93 40 90 28 82 22 68L6 66 17 52C20 34 32 23 50 23Z"
-        fill={`url(#${id}f)`}
+      <rect width="256" height="256" fill={`url(#${id})`} />
+      <image
+        href={FACES[recipe.face]}
+        width="256"
+        height="256"
+        style={recipe.color ? { filter: FUR[recipe.color] } : undefined}
       />
-      <path
-        d="M17 58 6 66l16 2c6 14 18 22 28 25-4-13-9-24-20-29-4-3-9-5-13-6ZM83 58l11 8-16 2c-6 14-18 22-28 25 4-13 9-24 20-29 4-3 9-5 13-6Z"
-        fill={CREAM}
-      />
-      <Mark kind={recipe.mark} />
-      <Eyes kind={recipe.eyes} color={EYE[recipe.eyes]!} />
-      <Brows kind={recipe.brows} />
-      <path d="M44 70q6-4 12 0-2 7-6 7t-6-7Z" fill={DARK} />
-      {recipe.mouth === 0 ? (
-        <path
-          d="M50 77v4q-4 4-8 1m8-1q4 4 8 1"
-          stroke={DARK}
-          strokeWidth="2"
-          fill="none"
-          strokeLinecap="round"
-        />
-      ) : recipe.mouth === 1 ? (
-        <path d="M41 80q9 11 18 0Z" fill={DARK} />
-      ) : (
-        <path d="M50 77v4m-7 2q9 2 15-4" stroke={DARK} strokeWidth="2" fill="none" strokeLinecap="round" />
-      )}
-      <Wear kind={recipe.wear} />
+      <Wear kind={recipe.wear} face={recipe.face} />
     </svg>
   );
 }

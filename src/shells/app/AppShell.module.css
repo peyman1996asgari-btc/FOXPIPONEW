@@ -1,0 +1,10 @@
+.bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  margin-block-start: var(--space-6);
+}
+
+.bottom:not(:has(*)) {
+  display: none;
+}

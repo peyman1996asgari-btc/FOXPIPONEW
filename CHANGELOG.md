@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.18.0.4
+
+- Database: `20261229100000_content__site_config_social.sql` and `20261229101000_sessions__economic_calendar.sql` (run by hand, in this order; the second uses the `http` and `pg_cron` extensions). New npm dependency: `simple-icons`. Details in `docs/RELEASE_0.18.0.4.md`.
+  - Home: new order (banner, introduction, tools, live boards, way of working as a roadmap, articles above the footer); credit in capitals.
+  - Articles move continuously and can be swiped; banners swipe on phones.
+  - Social links with their own icons, chosen by the Owner. Pipo avatars from the character sheets.
+  - Dashboard: open-trades board with quick close and a second confirmation; account card removed; "market now" board.
+  - Forex beside crypto, with a market focus choice (default: all).
+  - Sessions: five clock and four timeline designs, settings gear, clear "now" line, holiday and weekend notice, economic calendar with alerts, admin page.
+  - Alerts: 15 sounds, separate choices for normal and important alerts. Password hints no longer mention a maximum.
+  - Modules: `sessions` 0.4.0, `appearance` 0.2.0, `articles` 0.4.0, `account` 0.4.0, `paper-trading` 0.3.0, `calculator` 0.3.0, `prices` 0.3.0, `alerts` 0.2.0, `banners` 0.2.1.
+
 ## 0.18.0.3
 
 - No database change and no new dependency. Details in `docs/RELEASE_0.18.0.3.md`.

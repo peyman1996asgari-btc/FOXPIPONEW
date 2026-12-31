@@ -58,7 +58,7 @@ test('a new alert after the first load makes a sound only when the setting allow
   expect(chime).not.toHaveBeenCalled(); // info does not ring in "critical"
   repo.listAlerts.mockResolvedValue([row('3', 'critical'), row('2'), row('1')]);
   await refreshAlerts();
-  expect(chime).toHaveBeenCalledWith('critical');
+  expect(chime).toHaveBeenCalledWith('critical', { sound: 'deep' });
 });
 
 test('with sound off nothing ever rings', async () => {

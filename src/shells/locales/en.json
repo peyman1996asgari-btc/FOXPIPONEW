@@ -65,7 +65,7 @@
         },
         "prices": {
           "title": "Prices",
-          "text": "Gold, Bitcoin, Ethereum and the euro, with how fresh each price is."
+          "text": "Forex (gold and euro) and crypto (Bitcoin and Ethereum) prices, with how fresh each one is."
         },
         "articles": {
           "title": "Articles",
@@ -101,7 +101,8 @@
           "title": "Improve",
           "text": "Refine your rules and move forward with discipline."
         }
-      }
+      },
+      "numberLocale": "en-US"
     },
     "cta": {
       "title": "Ready for the first step?",
@@ -187,5 +188,13 @@
       "title": "This area is coming soon",
       "text": "Full management is built in later versions."
     }
+  },
+  "social": {
+    "title": "Follow us",
+    "telegram": "Telegram channel",
+    "instagram": "Instagram",
+    "youtube": "YouTube",
+    "discord": "Discord",
+    "x": "X"
   }
 }

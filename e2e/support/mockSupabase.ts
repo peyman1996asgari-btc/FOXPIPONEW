@@ -20,6 +20,21 @@ const b64 = (value: object) => Buffer.from(JSON.stringify(value)).toString('base
 const jwt = (sub: string) =>
   `${b64({ alg: 'HS256', typ: 'JWT' })}.${b64({ sub, role: 'authenticated', exp: 4102444800 })}.sig`;
 
+const eventDefaults = {
+  exact_time: true, country: 'US', currency: 'USD', importance: 3, kind: 'indicator', unit: 'percent',
+  multiplier: '', actual: null, forecast: 0.3, previous: 0.2, hidden: false, importance_override: null,
+  note_fa: null, note_en: null, source: 'biquote',
+};
+
+/** One calendar row, `minutes` from now. */
+export const econEvent = (id: string, name: string, minutes: number, patch: Record<string, unknown> = {}) => ({
+  ...eventDefaults,
+  id,
+  name,
+  at: new Date(Date.now() + minutes * 60_000).toISOString(),
+  ...patch,
+});
+
 export class MockBackend {
   users = new Map<string, StoredUser>();
   /** What GET /rest/v1/module_state answers. The real table is readable by everyone; the tests change it to act as an admin. */
@@ -32,6 +47,16 @@ export class MockBackend {
   announcements: Record<string, unknown>[] = [];
   announcementReads: { user_id: string; announcement_id: string }[] = [];
   restricted = new Set<string>();
+  /** site_settings row, site_social rows and the economic calendar tables. */
+  siteSettings: Record<string, unknown> = { id: true, motion_enabled: true, motion_speed: 1, clock_style: 'classic', config: {} };
+  social: { platform: string; url: string; visible: boolean }[] = ['telegram', 'instagram', 'youtube', 'discord', 'x'].map(
+    (platform) => ({ platform, url: '', visible: false }),
+  );
+  econEvents: Record<string, unknown>[] = [];
+  econConfig: Record<string, unknown> = {
+    enabled: true, source: 'biquote', currencies: ['USD', 'EUR'], result_minutes: 60, before_minutes: 60,
+    last_run: null, last_count: null, last_error: null,
+  };
   moduleStateUpdates: Record<string, unknown>[] = [];
   /** journal_entries rows, including user_id. */
   journal: Record<string, unknown>[] = [];
@@ -149,6 +174,44 @@ export class MockBackend {
     };
 
     switch (key) {
+      case 'GET /rest/v1/site_settings':
+        return void (await json(200, [this.siteSettings])), true;
+      case 'PATCH /rest/v1/site_settings': {
+        if (!this.isAdmin(me)) return void (await ok([])), true;
+        Object.assign(this.siteSettings, body);
+        return void (await ok([this.siteSettings])), true;
+      }
+      // Like the policies: everyone reads what is shown, only the Owner sees and changes the rest.
+      case 'GET /rest/v1/site_social': {
+        const owner = !!me?.roles?.includes('owner');
+        return void (await json(200, this.social.filter((l) => owner || (l.visible && l.url !== '')))), true;
+      }
+      case 'PATCH /rest/v1/site_social': {
+        const row = this.social.find((l) => l.platform === eq('platform'));
+        if (!row || !me?.roles?.includes('owner')) return void (await ok([])), true;
+        Object.assign(row, body);
+        return void (await ok([row])), true;
+      }
+      case 'GET /rest/v1/econ_config':
+        return void (await json(200, [this.econConfig])), true;
+      case 'PATCH /rest/v1/econ_config': {
+        if (!this.isAdmin(me)) return void (await ok([])), true;
+        Object.assign(this.econConfig, body);
+        return void (await ok([this.econConfig])), true;
+      }
+      case 'GET /rest/v1/econ_events':
+        return void (await json(200, this.econEvents)), true;
+      case 'PATCH /rest/v1/econ_events': {
+        const row = this.econEvents.find((e) => e.id === eq('id'));
+        if (!row || !this.isAdmin(me)) return void (await ok([])), true;
+        Object.assign(row, body);
+        return void (await ok([row])), true;
+      }
+      case 'POST /rest/v1/econ_events': {
+        if (!this.isAdmin(me)) return void (await forbidden()), true;
+        this.econEvents.push({ ...eventDefaults, ...body });
+        return void (await ok([])), true;
+      }
       case 'GET /auth/v1/settings':
         return void (await json(200, { external: { google: this.googleEnabled, email: true } })), true;
       case 'GET /auth/v1/reauthenticate':

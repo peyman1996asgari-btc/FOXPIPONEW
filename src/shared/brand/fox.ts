@@ -1,35 +1,31 @@
-// Fox avatars. The id is the recipe: "fox-" plus one number per trait, so the same id always draws the same fox and a
-// different id always differs in at least one visible trait. The database lets only one person hold an id.
+// Pipo avatars. The id is the recipe: "fox-" plus one digit per trait, so the same id always draws the same Pipo and a
+// different id always differs in at least one visible trait. The database lets only one person hold an id. The prefix
+// and length are the ones the database already accepts, and ids chosen before 0.18.0.4 still draw a Pipo.
 
 /** How many choices each trait has, in the order they are written into the id. */
 export const FOX_TRAITS = {
-  fur: 10,
+  /** The expression, one of the drawings from Pipo's character sheets. */
+  face: 16,
+  color: 8,
   back: 12,
-  eyes: 6,
-  brows: 4,
-  mark: 5,
   wear: 9,
-  mouth: 3,
-  ears: 3,
 } as const;
 export type FoxTrait = keyof typeof FOX_TRAITS;
 export type FoxRecipe = Record<FoxTrait, number>;
 
 const KEYS = Object.keys(FOX_TRAITS) as FoxTrait[];
 const BASE = 36;
+/** No trait of any version had more choices than this. */
+const HIGHEST = 16;
 
 export const foxId = (recipe: FoxRecipe): string =>
-  `fox-${KEYS.map((k) => recipe[k].toString(BASE)).join('')}`;
+  `fox-${KEYS.map((k) => recipe[k].toString(BASE)).join('')}0000`;
 
 /** The recipe of an id, or null when it is not a fox id. */
 export function parseFox(id: string | null | undefined): FoxRecipe | null {
-  if (!id || !/^fox-[0-9a-z]{8}$/.test(id)) return null;
+  if (!id || !/^fox-[0-9a-f]{8}$/.test(id)) return null;
   const out = {} as FoxRecipe;
-  for (const [i, k] of KEYS.entries()) {
-    const value = parseInt(id[4 + i]!, BASE);
-    if (value >= FOX_TRAITS[k]) return null;
-    out[k] = value;
-  }
+  for (const [i, k] of KEYS.entries()) out[k] = parseInt(id[4 + i]!, HIGHEST) % FOX_TRAITS[k];
   return out;
 }
 

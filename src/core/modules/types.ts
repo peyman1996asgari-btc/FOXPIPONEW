@@ -8,7 +8,16 @@ export type ModuleStatus = 'enabled' | 'disabled' | 'updating';
 export type ShellId = 'public' | 'auth' | 'app' | 'admin';
 export type WidgetSize = 'sm' | 'md' | 'lg';
 export type SlotId =
-  'topbar.end' | 'home.top' | 'home.main' | 'public.top' | 'public.main' | 'app.root' | 'settings.sections';
+  | 'topbar.end'
+  | 'home.top'
+  | 'home.priority'
+  | 'home.board'
+  | 'app.bottom'
+  | 'public.top'
+  | 'public.boards'
+  | 'public.bottom'
+  | 'app.root'
+  | 'settings.sections';
 
 /** A text in both languages, as stored in module_state.message. */
 export interface Localized {

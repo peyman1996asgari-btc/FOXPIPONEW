@@ -10,7 +10,7 @@ import {
   markAnnouncementsRead,
   saveAlertPrefs,
 } from './data/alerts.repository';
-import { DEFAULT_ALERT_PREFS } from './data/alerts.schemas';
+import { DEFAULT_ALERT_PREFS, soundFor } from './data/alerts.schemas';
 import type { AlertPrefs } from './data/alerts.schemas';
 import { buildFeed, unreadCount } from './lib/feed';
 import type { FeedItem } from './lib/feed';
@@ -96,7 +96,7 @@ export function refreshAlerts(): Promise<void> {
       loadedAt = Date.now();
       publish({ phase: 'ready', items, unread: unreadCount(items), prefs, loadedOnce: true });
       const loud = fresh.find((i) => shouldPlay(prefs.sound, i.severity));
-      if (loud) playChime(loud.severity);
+      if (loud) playChime(loud.severity, { sound: soundFor(prefs, loud.severity) });
     } catch (error) {
       if (userId !== me) return;
       reportError(error, { moduleId: 'alerts', code: 'ALERTS_LOAD_FAILED' });
