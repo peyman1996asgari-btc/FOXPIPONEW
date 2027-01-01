@@ -14,16 +14,6 @@
     radial-gradient(35% 35% at 50% 100%, var(--ambient-coral), transparent 70%);
 }
 
-.mesh {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  opacity: var(--mesh-opacity-public);
-  background-image: radial-gradient(var(--color-mesh) 1px, transparent 1px);
-  background-size: var(--space-5) var(--space-5);
-  mask-image: radial-gradient(70% 70% at 50% 40%, black 30%, transparent 100%);
-}
-
 .inner {
   display: grid;
   gap: var(--space-6);
@@ -92,6 +82,19 @@
   filter: drop-shadow(var(--shadow-glow));
 }
 
+/* A clip in place of the logo. A black-background recording gets a dark stage in both themes. */
+.clip {
+  position: relative;
+  max-inline-size: 92%;
+  max-block-size: 92%;
+  border-radius: var(--radius-md);
+}
+
+.cinema {
+  overflow: hidden;
+  background: var(--color-cinema);
+}
+
 .curve {
   position: absolute;
   inset-inline: 0;
@@ -103,6 +106,10 @@
   stroke-width: 2.5;
   stroke-linecap: round;
   opacity: 0.8;
+}
+
+.cinema .curve {
+  display: none;
 }
 
 .float {

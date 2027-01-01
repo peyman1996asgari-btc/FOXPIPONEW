@@ -5,7 +5,7 @@ export default defineModule({
   contract: 1,
   id: 'account',
   kind: 'system',
-  version: '0.4.0',
+  version: '0.5.0',
   nameKey: 'account:name',
   defaultStatus: 'enabled',
   minRole: 'user',

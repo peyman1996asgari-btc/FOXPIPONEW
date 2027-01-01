@@ -11,6 +11,7 @@ import {
 } from '@/core/modules';
 import { ErrorState } from '@/shared/ui';
 import { AppRoutes } from './router';
+import { ScrollToTop } from './ScrollToTop';
 
 function RootFallback({ reset }: { reset: () => void }) {
   const { t } = useTranslation('common');
@@ -33,6 +34,7 @@ export function App() {
     <ErrorBoundary scope="root" fallback={(reset) => <RootFallback reset={reset} />}>
       <RegistryProvider registry={registryResult.registry}>
         <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
+          <ScrollToTop />
           <ModuleStateSync />
           <ModuleActivator />
           <Slot id="app.root" />

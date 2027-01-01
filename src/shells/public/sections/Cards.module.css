@@ -18,6 +18,22 @@
   box-shadow: var(--shadow-card);
 }
 
+/* The fox of a tool, above its text. The box keeps its height so cards do not jump while the clip loads. */
+.media {
+  display: grid;
+  place-items: end center;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: radial-gradient(70% 80% at 50% 100%, var(--ambient-blue), transparent 75%);
+}
+
+.clip {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+}
+
 .icon {
   display: grid;
   place-items: center;

@@ -20,10 +20,10 @@ export function fitSize(width: number, height: number, edge: number) {
 
 export interface EncodedImage {
   blob: Blob;
-  ext: 'webp' | 'jpg';
+  ext: 'webp' | 'jpg' | 'png';
 }
 
-export async function encodeImage(file: File, edge = 1600): Promise<EncodedImage> {
+export async function encodeImage(file: File, edge = 1600, transparent = false): Promise<EncodedImage> {
   const bitmap = await createImageBitmap(file);
   try {
     const { width, height } = fitSize(bitmap.width, bitmap.height, edge);
@@ -36,9 +36,10 @@ export async function encodeImage(file: File, edge = 1600): Promise<EncodedImage
     const toBlob = (type: string) => new Promise<Blob | null>((done) => canvas.toBlob(done, type, 0.85));
     let blob = await toBlob('image/webp');
     if (blob && blob.type === 'image/webp' && blob.size <= MAX_OUTPUT) return { blob, ext: 'webp' };
-    blob = await toBlob('image/jpeg');
+    // JPEG has no transparency, so icons fall back to PNG.
+    blob = await toBlob(transparent ? 'image/png' : 'image/jpeg');
     if (!blob || blob.size > MAX_OUTPUT) throw new Error('encode');
-    return { blob, ext: 'jpg' };
+    return { blob, ext: transparent ? 'png' : 'jpg' };
   } finally {
     bitmap.close();
   }

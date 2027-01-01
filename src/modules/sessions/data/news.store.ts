@@ -1,6 +1,7 @@
 /** The releases around now, shared by the clock, the calendar, the board and the alerts. */
 import { useSyncExternalStore } from 'react';
 import { reportError } from '@/core/errors/report';
+import { autoRefresh } from '@/shared/time/autoRefresh';
 import { nowMs } from '@/shared/time/clock';
 import type { EconEvent, Windows } from '../logic/news';
 import { listEvents, readConfig } from './econ.repository';
@@ -14,12 +15,16 @@ export interface NewsState {
 
 const REFRESH_MS = 60_000;
 const DAY = 86_400_000;
-const INITIAL: NewsState = { phase: 'loading', events: [], windows: { beforeMinutes: 60, resultMinutes: 60 } };
+const INITIAL: NewsState = {
+  phase: 'loading',
+  events: [],
+  windows: { beforeMinutes: 60, resultMinutes: 60 },
+};
 
 let state = INITIAL;
 let loadedAt = 0;
 let inflight: Promise<void> | null = null;
-let timer: ReturnType<typeof setInterval> | undefined;
+let stop: (() => void) | undefined;
 const listeners = new Set<() => void>();
 
 const publish = (next: NewsState) => {
@@ -52,17 +57,15 @@ export function loadNews(force = false): Promise<void> {
 
 export function subscribeNews(listener: () => void): () => void {
   listeners.add(listener);
-  if (!timer) {
-    timer = setInterval(() => {
-      if (!document.hidden) void loadNews(true);
-    }, REFRESH_MS);
+  if (!stop) {
+    stop = autoRefresh(() => void loadNews(true), REFRESH_MS);
     void loadNews();
   }
   return () => {
     listeners.delete(listener);
-    if (!listeners.size && timer) {
-      clearInterval(timer);
-      timer = undefined;
+    if (!listeners.size) {
+      stop?.();
+      stop = undefined;
     }
   };
 }
@@ -73,7 +76,7 @@ export function resetNews(): void {
   state = INITIAL;
   loadedAt = 0;
   inflight = null;
-  if (timer) clearInterval(timer);
-  timer = undefined;
+  stop?.();
+  stop = undefined;
   listeners.clear();
 }

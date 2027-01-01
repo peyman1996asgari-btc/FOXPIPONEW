@@ -1,6 +1,5 @@
 import { useTranslation } from 'react-i18next';
 import { useSiteSettings } from '@/core/site/settings';
-import { FocusChip } from '@/shared/market/FocusChip';
 import { Select, Switch, TextField } from '@/shared/ui';
 import { SESSION_IDS } from '../logic/sessions';
 import { saveSettings, useSettings } from '../logic/settings';
@@ -12,7 +11,7 @@ const minutes = (value: string) => Math.min(240, Math.max(0, Math.round(Number(v
 const toggle = <T,>(list: T[], item: T, on: boolean): T[] =>
   on ? [...list.filter((x) => x !== item), item] : list.filter((x) => x !== item);
 
-/** Designs, market focus, alerts and the personal trading rule. Behind the gear and in Settings. */
+/** Designs, alerts and the personal trading rule. Behind the gear and in Settings. */
 export function SessionPreferences() {
   const { t } = useTranslation('sessions');
   const settings = useSettings();
@@ -23,9 +22,6 @@ export function SessionPreferences() {
     saveSettings({ rules: { ...rules, ...patch } });
   return (
     <div className={styles.preferences}>
-      <div>
-        <FocusChip />
-      </div>
       <div className={styles.settings}>
         <Select
           label={t('clockDesign')}

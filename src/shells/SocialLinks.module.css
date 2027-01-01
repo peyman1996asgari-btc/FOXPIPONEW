@@ -14,7 +14,7 @@
 
 .link {
   display: block;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-pill);
   perspective: 300px;
 }
 
@@ -25,8 +25,9 @@
 
 .tile {
   display: block;
-  inline-size: 48px;
-  block-size: 52px;
+  inline-size: 56px;
+  block-size: 61px;
+  object-fit: contain;
   filter: drop-shadow(0 6px 8px color-mix(in srgb, var(--color-text-primary) 22%, transparent));
   transform-style: preserve-3d;
 }
@@ -44,6 +45,6 @@
 
 @media (hover: hover) and (pointer: fine) {
   .link:hover .tile {
-    transform: translateY(-4px) rotateX(10deg) rotateY(-12deg);
+    transform: translateY(-5px) rotateX(14deg) rotateY(-22deg) scale(1.08);
   }
 }

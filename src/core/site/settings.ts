@@ -89,7 +89,10 @@ async function loadExtras(): Promise<Pick<SiteSettings, 'config' | 'social'>> {
   ]);
   const links = cacheSchema.shape.social.safeParse(social.data);
   return {
-    config: config.error || !config.data ? before.config : parseConfig((config.data as { config?: unknown }).config),
+    config:
+      config.error || !config.data
+        ? before.config
+        : parseConfig((config.data as { config?: unknown }).config),
     social:
       social.error || !links.success ? before.social : links.data.filter((l) => l.visible && l.url !== ''),
   };

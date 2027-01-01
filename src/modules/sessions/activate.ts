@@ -35,7 +35,11 @@ export function startSessionAlerts(): () => void {
           forecast: formatValue(event, event.forecast),
         },
         severity:
-          type === 'result' && event.importance === 3 ? 'critical' : event.importance > 1 ? 'warning' : 'info',
+          type === 'result' && event.importance === 3
+            ? 'critical'
+            : event.importance > 1
+              ? 'warning'
+              : 'info',
         sourceModule: 'sessions',
         dedupeKey: n.key,
       });

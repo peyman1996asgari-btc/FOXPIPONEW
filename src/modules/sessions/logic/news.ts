@@ -29,7 +29,11 @@ const MIN = 60_000;
  * that currency: +1 supportive, -1 negative, 0 no direction can be claimed. The first match wins.
  */
 const KINDS: ReadonlyArray<{ key: string; match: RegExp; polarity: -1 | 0 | 1 }> = [
-  { key: 'rate', match: /interest rate|rate decision|cash rate|funds rate|refinancing rate|bank rate/i, polarity: 1 },
+  {
+    key: 'rate',
+    match: /interest rate|rate decision|cash rate|funds rate|refinancing rate|bank rate/i,
+    polarity: 1,
+  },
   { key: 'speech', match: /speak|speech|testif|press conference|minutes|statement/i, polarity: 0 },
   { key: 'cpi', match: /\bcpi\b|consumer price|inflation|\bpce\b/i, polarity: 1 },
   { key: 'ppi', match: /\bppi\b|producer price/i, polarity: 1 },
@@ -44,7 +48,11 @@ const KINDS: ReadonlyArray<{ key: string; match: RegExp; polarity: -1 | 0 | 1 }>
   { key: 'confidence', match: /confidence|sentiment|\bzew\b|\bifo\b/i, polarity: 1 },
   { key: 'trade', match: /trade balance|current account/i, polarity: 1 },
   { key: 'housing', match: /housing|home sales|building permits/i, polarity: 1 },
-  { key: 'production', match: /durable|industrial production|manufacturing production|factory orders/i, polarity: 1 },
+  {
+    key: 'production',
+    match: /durable|industrial production|manufacturing production|factory orders/i,
+    polarity: 1,
+  },
   { key: 'oil', match: /crude|oil inventor|natural gas storage/i, polarity: 0 },
 ];
 

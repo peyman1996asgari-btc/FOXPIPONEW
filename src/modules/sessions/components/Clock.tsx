@@ -1,5 +1,4 @@
 import { useTranslation } from 'react-i18next';
-import { useFocus } from '@/shared/market/focus';
 import type { Snapshot } from '../logic/sessions';
 import { clockLabel, duration, gmtLabel } from '../logic/time';
 import styles from './sessions.module.css';
@@ -8,7 +7,6 @@ import styles from './sessions.module.css';
 export function Clock({ snapshot, tz }: { snapshot: Snapshot; tz: string }) {
   const { t } = useTranslation('sessions');
   const { next, active, overlap, liquidity } = snapshot;
-  const focus = useFocus();
   return (
     <div className={styles.clock}>
       <div className={styles.head}>
@@ -17,9 +15,7 @@ export function Clock({ snapshot, tz }: { snapshot: Snapshot; tz: string }) {
           <small dir="ltr">{gmtLabel(tz, snapshot.now)}</small>
         </p>
         <p className={styles.status}>
-          {active.length
-            ? active.map((id) => t(`names.${id}`)).join('، ')
-            : t(focus === 'crypto' ? 'cryptoAlways' : 'weekend')}
+          {active.length ? active.map((id) => t(`names.${id}`)).join('، ') : t('weekend')}
         </p>
       </div>
       <dl className={styles.facts}>
@@ -45,7 +41,7 @@ export function Clock({ snapshot, tz }: { snapshot: Snapshot; tz: string }) {
           <dt>{t('liquidity')}</dt>
           <dd>
             <meter className={styles.meter} min={0} max={5} value={liquidity} />
-            <span>{focus === 'crypto' && !liquidity ? '24/7' : t(`liqLevels.l${liquidity}`)}</span>
+            <span>{t(`liqLevels.l${liquidity}`)}</span>
           </dd>
         </div>
       </dl>

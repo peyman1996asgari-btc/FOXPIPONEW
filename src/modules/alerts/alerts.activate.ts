@@ -1,5 +1,6 @@
 import { bus } from '@/core/events/bus';
 import { reportError } from '@/core/errors/report';
+import { unsubscribeDevice } from '@/shared/pwa/push';
 import { getSession } from '@/core/session/store';
 import { refreshAlerts, resetAlerts } from './alerts.store';
 import { insertAlert } from './data/alerts.repository';
@@ -28,7 +29,11 @@ export function startAlerts(): () => void {
       .then(() => refreshAlerts())
       .catch((error) => reportError(error, { moduleId: 'alerts', code: 'ALERT_WRITE_FAILED' }));
   });
+  let signedIn = false;
   const stopSession = bus.on('session.changed', ({ userId }) => {
+    // Signing out ends this device's notifications: a shared phone must not keep receiving them.
+    if (userId === null && signedIn) void unsubscribeDevice().catch(() => undefined);
+    signedIn = userId !== null;
     if (userId === null) resetAlerts();
   });
   return () => {

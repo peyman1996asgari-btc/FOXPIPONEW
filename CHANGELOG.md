@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.18.0.5
+
+- Database: `20261231100000_content__site_media.sql` and `20261231101000_alerts__push.sql` (run by hand, in this order). New Edge Function `push-send` (see `docs/PUSH_SETUP.md`). Details in `docs/RELEASE_0.18.0.5.md`.
+  - Home: articles only where chosen; particle background; per-tool videos; new desktop roadmap.
+  - New pages open at the top. Icons, tones and social icons can be chosen or uploaded.
+  - Forex-only sessions and redesigned market board; paper trades can be edited, with suggestions.
+  - Quick access cubes from 0.17; contact page; welcome toast; automatic refresh.
+  - Installable app and phone notifications.
+
 ## 0.18.0.4
 
 - Database: `20261229100000_content__site_config_social.sql` and `20261229101000_sessions__economic_calendar.sql` (run by hand, in this order; the second uses the `http` and `pg_cron` extensions). New npm dependency: `simple-icons`. Details in `docs/RELEASE_0.18.0.4.md`.

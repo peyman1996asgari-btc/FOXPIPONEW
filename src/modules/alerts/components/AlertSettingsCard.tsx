@@ -8,6 +8,7 @@ import type { SoundMode } from '../data/alerts.schemas';
 import { armSound, playChime } from '../lib/sound';
 import { SOUND_IDS } from '../lib/sounds';
 import type { SoundId } from '../lib/sounds';
+import { PushCard } from './PushCard';
 import styles from './alerts.module.css';
 
 /** Alert settings for the settings page (slot settings.sections). Sound is off by default and never plays before the person touches the page. */
@@ -38,57 +39,63 @@ export default function AlertSettingsCard() {
   };
 
   return (
-    <WidgetCard title={t('settings.title')} size="lg">
-      <div className={styles.stack}>
-        <Select
-          label={t('settings.sound')}
-          hint={t('settings.soundHint')}
-          value={prefs.sound}
-          disabled={saving}
-          options={SOUND_MODES.map((m) => ({ value: m, label: t(`settings.soundModes.${m}`) }))}
-          onChange={(e) => void save({ ...prefs, sound: e.target.value as SoundMode })}
-        />
-        {(['general', 'normal', 'important'] as const).map((kind) => (
-          <div key={kind} className={styles.soundRow}>
-            <Select
-              label={t(`settings.soundFor.${kind}`)}
-              value={prefs[kind] ?? (kind === 'general' ? 'chime' : '')}
-              disabled={saving}
-              options={[
-                ...(kind === 'general' ? [] : [{ value: '', label: t('settings.sameAsGeneral') }]),
-                ...SOUND_IDS.map((id) => ({ value: id, label: t(`settings.sounds.${id}`) })),
-              ]}
-              onChange={(e) => {
-                const picked = (e.target.value || undefined) as SoundId | undefined;
-                preview(picked ?? soundFor({ ...prefs, [kind]: undefined }, kind === 'important' ? 'critical' : 'info'));
-                void save({ ...prefs, [kind]: picked });
-              }}
-            />
-            <Button
-              variant="secondary"
-              onClick={() => preview(soundFor(prefs, kind === 'important' ? 'critical' : 'info'))}
-              aria-label={`${t('settings.preview')}: ${t(`settings.soundFor.${kind}`)}`}
-            >
-              {t('settings.preview')}
-            </Button>
-          </div>
-        ))}
-        {previewFailed ? (
-          <p className={styles.error} role="alert">
-            {t('settings.previewFailed')}
+    <>
+      <PushCard />
+      <WidgetCard title={t('settings.title')} size="lg">
+        <div className={styles.stack}>
+          <Select
+            label={t('settings.sound')}
+            hint={t('settings.soundHint')}
+            value={prefs.sound}
+            disabled={saving}
+            options={SOUND_MODES.map((m) => ({ value: m, label: t(`settings.soundModes.${m}`) }))}
+            onChange={(e) => void save({ ...prefs, sound: e.target.value as SoundMode })}
+          />
+          {(['general', 'normal', 'important'] as const).map((kind) => (
+            <div key={kind} className={styles.soundRow}>
+              <Select
+                label={t(`settings.soundFor.${kind}`)}
+                value={prefs[kind] ?? (kind === 'general' ? 'chime' : '')}
+                disabled={saving}
+                options={[
+                  ...(kind === 'general' ? [] : [{ value: '', label: t('settings.sameAsGeneral') }]),
+                  ...SOUND_IDS.map((id) => ({ value: id, label: t(`settings.sounds.${id}`) })),
+                ]}
+                onChange={(e) => {
+                  const picked = (e.target.value || undefined) as SoundId | undefined;
+                  preview(
+                    picked ??
+                      soundFor({ ...prefs, [kind]: undefined }, kind === 'important' ? 'critical' : 'info'),
+                  );
+                  void save({ ...prefs, [kind]: picked });
+                }}
+              />
+              <Button
+                variant="secondary"
+                onClick={() => preview(soundFor(prefs, kind === 'important' ? 'critical' : 'info'))}
+                aria-label={`${t('settings.preview')}: ${t(`settings.soundFor.${kind}`)}`}
+              >
+                {t('settings.preview')}
+              </Button>
+            </div>
+          ))}
+          {previewFailed ? (
+            <p className={styles.error} role="alert">
+              {t('settings.previewFailed')}
+            </p>
+          ) : null}
+          <Switch
+            label={t('settings.badge')}
+            hint={t('settings.badgeHint')}
+            checked={prefs.badge}
+            disabled={saving}
+            onChange={(e) => void save({ ...prefs, badge: e.target.checked })}
+          />
+          <p role="status" className={message === 'failed' ? styles.error : styles.success}>
+            {message ? t(`settings.${message}`) : ''}
           </p>
-        ) : null}
-        <Switch
-          label={t('settings.badge')}
-          hint={t('settings.badgeHint')}
-          checked={prefs.badge}
-          disabled={saving}
-          onChange={(e) => void save({ ...prefs, badge: e.target.checked })}
-        />
-        <p role="status" className={message === 'failed' ? styles.error : styles.success}>
-          {message ? t(`settings.${message}`) : ''}
-        </p>
-      </div>
-    </WidgetCard>
+        </div>
+      </WidgetCard>
+    </>
   );
 }

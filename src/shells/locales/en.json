@@ -45,7 +45,6 @@
     },
     "features": {
       "title": "The FOXPIPO tools",
-      "subtitle": "Six tools for measured decisions; each opens in your account after full testing.",
       "items": {
         "calculator": {
           "title": "Trade lab",
@@ -146,12 +145,19 @@
       "welcome": "Welcome",
       "welcomeName": "Welcome, {{name}}",
       "quickTitle": "Quick access",
-      "quickEmpty": "No sections are open yet. Tools appear here one by one, after full testing.",
-      "openNow": "Open"
+      "openNow": "Open",
+      "extra": {
+        "calendar": "Calendar",
+        "contact": "Contact us"
+      }
     },
     "comingSoon": {
       "title": "This area is coming soon",
       "text": "We are working on it and will release it after full testing."
+    },
+    "contact": {
+      "title": "Contact us",
+      "updating": "Being updated"
     }
   },
   "admin": {

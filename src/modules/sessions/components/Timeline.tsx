@@ -158,7 +158,15 @@ function Rows({ snapshot, tz }: { snapshot: Snapshot; tz: string }) {
 }
 
 /** The displayed day in the chosen design. Time always runs left to right, in both languages. */
-export function Timeline({ snapshot, tz, design }: { snapshot: Snapshot; tz: string; design: TimelineDesign }) {
+export function Timeline({
+  snapshot,
+  tz,
+  design,
+}: {
+  snapshot: Snapshot;
+  tz: string;
+  design: TimelineDesign;
+}) {
   const { t } = useTranslation('sessions');
   return (
     <figure className={styles.timeline} dir="ltr" aria-label={t('timeline')} data-design={design}>

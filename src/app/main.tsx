@@ -1,3 +1,5 @@
+import { startPwa } from '@/shared/pwa/install';
+import { autoRefresh } from '@/shared/time/autoRefresh';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { startReveal } from '@/shared/motion/reveal';
@@ -33,6 +35,8 @@ startClockSync();
 // The admins' choice of motion and clock: the last known one at once, then the current one.
 applySiteSettings();
 void refreshSiteSettings();
+startPwa();
+autoRefresh(() => void refreshSiteSettings(), 60_000);
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

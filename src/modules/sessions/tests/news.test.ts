@@ -100,7 +100,9 @@ describe('economic news', () => {
   it('follows the chosen levels and the watch list', () => {
     const minor = event({ importance: 1 });
     expect(dueNewsAlerts([minor], NOW, windows, choice, new Set())).toEqual([]);
-    expect(dueNewsAlerts([minor], NOW, windows, { levels: [3], watched: ['bq:1'] }, new Set())).toHaveLength(1);
+    expect(dueNewsAlerts([minor], NOW, windows, { levels: [3], watched: ['bq:1'] }, new Set())).toHaveLength(
+      1,
+    );
   });
 
   it('formats figures, days and the calendar file', () => {

@@ -43,7 +43,9 @@ test('no autoplay: nothing plays before the first interaction, and the preview (
 test('there are many sounds to choose from, and important alerts can have their own', () => {
   expect(SOUND_IDS.length).toBeGreaterThanOrEqual(10);
   for (const id of SOUND_IDS) expect(SOUNDS[id].length).toBeGreaterThan(0);
-  const prefs = parseAlertPrefs({ alerts: { sound: 'all', badge: true, general: 'drop', important: 'gong' } });
+  const prefs = parseAlertPrefs({
+    alerts: { sound: 'all', badge: true, general: 'drop', important: 'gong' },
+  });
   expect(soundFor(prefs, 'info')).toBe('drop');
   expect(soundFor(prefs, 'warning')).toBe('gong');
   expect(soundFor(prefs, 'critical')).toBe('gong');

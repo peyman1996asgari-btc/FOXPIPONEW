@@ -62,5 +62,79 @@
     "youtube": "YouTube",
     "discord": "Discord",
     "x": "X"
+  },
+  "media": {
+    "iconsTitle": "Menu and quick access icons",
+    "iconFormat": "Icon format: PNG or WebP, square, transparent background. Recommended 512×512 pixels (at least 128), at most 2 MB. SVG and JPG are not accepted (JPG has no transparency). Press “Save” after choosing.",
+    "menuLook": "Menu icon style",
+    "looks": {
+      "gradient": "Gradient",
+      "gloss": "Glossy 3D",
+      "glass": "Glass",
+      "flat": "Flat"
+    },
+    "quick": "Quick access cubes",
+    "speed": "Drift speed",
+    "speeds": {
+      "still": "Still",
+      "slow": "Slow",
+      "normal": "Normal",
+      "fast": "Fast"
+    },
+    "reverse": "Drift the other way (right to left)",
+    "spin": "Spinning cubes",
+    "fox": "Fox Pipo appears on a quick swipe",
+    "entries": {
+      "home": "Home",
+      "calendar": "Economic calendar",
+      "contact": "Contact us"
+    },
+    "reset": "Back to default",
+    "tone": "Colour",
+    "toneDefault": "Default colour",
+    "tones": {
+      "blue": "Blue",
+      "green": "Green",
+      "gold": "Gold",
+      "coral": "Coral",
+      "violet": "Violet",
+      "cyan": "Cyan"
+    },
+    "uploadIcon": "Upload my own icon",
+    "uploading": "Uploading…",
+    "library": "Pick from the icon library",
+    "socialTitle": "Social network icons (admins and Owner)",
+    "socialHint": "Without an upload the site draws its own 3D icon. The format is the same as for icons.",
+    "builtIn": "The site’s 3D icon",
+    "videoTitle": "Fox Pipo videos",
+    "videoFormat": "Video format: MP4 (H.264) or WebM, no sound needed, at most 4 MB, preferably 5–10 seconds, recommended 864×480. A plain green (chroma key) background is removed automatically.",
+    "hero": "Picture at the top of the home page",
+    "show": "Show",
+    "logo": "Logo (default)",
+    "none": "No video",
+    "uploaded": "Uploaded video",
+    "uploadVideo": "Upload my own video",
+    "clips": {
+      "journal": "Fox Pipo: journal",
+      "education": "Fox Pipo: education",
+      "analysis": "Fox Pipo: peeking",
+      "mission": "Fox Pipo: introduction (black background)"
+    },
+    "problems": {
+      "ICON_TYPE": "The icon must be PNG or WebP.",
+      "ICON_BIG": "The icon must be smaller than 2 MB.",
+      "VIDEO_TYPE": "The video must be MP4 or WebM.",
+      "VIDEO_BIG": "The video must be smaller than 4 MB."
+    }
+  },
+  "articles": {
+    "title": "Where articles appear",
+    "places": "Show the article row at the end of these pages",
+    "place": {
+      "home": "Public home page",
+      "dashboard": "Dashboard",
+      "public": "Other public pages",
+      "app": "Other app pages"
+    }
   }
 }

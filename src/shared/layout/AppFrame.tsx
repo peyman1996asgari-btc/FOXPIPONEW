@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { Link, NavLink } from 'react-router';
 import type { IconName } from '@/shared/icons';
+import type { IconLook, IconTone } from '@/shared/ui';
 import { BrandLogo, BrandMark, Credit, IconButton, IconTile, Sheet, cx } from '@/shared/ui';
 import styles from './AppFrame.module.css';
 
@@ -10,6 +11,9 @@ export interface NavItem {
   to: string;
   label: string;
   icon: IconName;
+  /** An uploaded picture and a colour chosen by the admins. */
+  image?: string;
+  tone?: IconTone;
   /** Match the exact path only (use for the home item). */
   end?: boolean;
   /** Small status text next to the label (for example "Updating"). */
@@ -47,6 +51,7 @@ export interface AppFrameProps {
   topbarEnd: ReactNode;
   labels: AppFrameLabels;
   children: ReactNode;
+  iconLook?: IconLook;
 }
 
 const COLLAPSE_KEY = 'sidebar.foxpipo';
@@ -72,7 +77,16 @@ function saveCollapsed(value: boolean): void {
 const linkClass = ({ isActive }: { isActive: boolean }) => cx(styles.link, isActive && styles.active);
 
 /** Shell frame shared by the app and admin shells: sidebar, rail, top bar, bottom navigation and menu sheet. */
-export function AppFrame({ variant, title, homeTo, nav, topbarEnd, labels, children }: AppFrameProps) {
+export function AppFrame({
+  variant,
+  title,
+  homeTo,
+  nav,
+  topbarEnd,
+  labels,
+  children,
+  iconLook,
+}: AppFrameProps) {
   const [collapsed, setCollapsed] = useState<boolean>(() => variant === 'app' && readCollapsed());
   const [sheetOpen, setSheetOpen] = useState(false);
   const isApp = variant === 'app';
@@ -112,7 +126,7 @@ export function AppFrame({ variant, title, homeTo, nav, topbarEnd, labels, child
               title={item.label}
               {...warming(item)}
             >
-              <IconTile name={item.icon} size="sm" />
+              <IconTile name={item.icon} image={item.image} tone={item.tone} look={iconLook} size="sm" />
               <span className={styles.sidebarLabel}>{item.label}</span>
               {item.badge ? <span className={styles.badge}>{item.badge}</span> : null}
             </NavLink>
@@ -163,14 +177,14 @@ export function AppFrame({ variant, title, homeTo, nav, topbarEnd, labels, child
               className={styles.bottomItem}
               {...warming(item)}
             >
-              <IconTile name={item.icon} size="sm" />
+              <IconTile name={item.icon} image={item.image} tone={item.tone} look={iconLook} size="sm" />
               <span>{item.label}</span>
               {item.badge ? <span className={styles.dot} title={item.badge} /> : null}
             </NavLink>
           ))}
           {hasMore ? (
             <button type="button" className={styles.bottomItem} onClick={() => setSheetOpen(true)}>
-              <IconTile name="modules" size="sm" />
+              <IconTile name="modules" look={iconLook} size="sm" />
               <span>{labels.more}</span>
             </button>
           ) : null}
@@ -189,7 +203,7 @@ export function AppFrame({ variant, title, homeTo, nav, topbarEnd, labels, child
               onClick={closeSheet}
               {...warming(item)}
             >
-              <IconTile name={item.icon} size="sm" />
+              <IconTile name={item.icon} image={item.image} tone={item.tone} look={iconLook} size="sm" />
               <span>{item.label}</span>
               {item.badge ? <span className={styles.badge}>{item.badge}</span> : null}
             </NavLink>

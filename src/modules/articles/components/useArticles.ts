@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { reportError } from '@/core/errors/report';
 import { useSession } from '@/core/session/store';
+import { autoRefresh } from '@/shared/time/autoRefresh';
 import { listArticles, listStats } from '../data/articles.repository';
 import type { Article, ArticleStat } from '../data/articles.repository';
 
@@ -22,6 +23,7 @@ export function useArticles() {
     ...(cache.get(key) ?? EMPTY),
   }));
   const [attempt, setAttempt] = useState(0);
+  useEffect(() => autoRefresh(() => setAttempt((n) => n + 1), 60_000), []);
   useEffect(() => {
     if (session.status === 'loading') return;
     let current = true;

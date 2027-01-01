@@ -1,15 +1,13 @@
 import { useTranslation } from 'react-i18next';
-import { useFocus } from '@/shared/market/focus';
 import { Icon } from '@/shared/icons';
 import type { Snapshot } from '../logic/sessions';
 import { clockLabel, duration } from '../logic/time';
 import styles from './classic.module.css';
 
-/** "Closed" concerns foreign exchange only: somebody who follows crypto is never told the market is closed. */
+/** Shown while the foreign exchange market is closed (weekend or holiday). The session clock is forex only. */
 export function MarketClosed({ snapshot, tz }: { snapshot: Snapshot; tz: string }) {
   const { t, i18n } = useTranslation('sessions');
-  const focus = useFocus();
-  if (!snapshot.marketClosed || focus === 'crypto') return null;
+  if (!snapshot.marketClosed) return null;
   const day = new Intl.DateTimeFormat(i18n.language === 'en' ? 'en-GB' : 'fa-IR-u-ca-gregory-nu-latn', {
     timeZone: tz,
     weekday: 'long',
@@ -28,7 +26,6 @@ export function MarketClosed({ snapshot, tz }: { snapshot: Snapshot; tz: string 
       <p className={styles.closedCount}>
         <bdi dir="ltr">{duration(snapshot.reopensAt - snapshot.now)}</bdi> {t('untilOpen')}
       </p>
-      {focus === 'all' ? <p className={styles.closedNote}>{t('cryptoStillOpen')}</p> : null}
     </div>
   );
 }

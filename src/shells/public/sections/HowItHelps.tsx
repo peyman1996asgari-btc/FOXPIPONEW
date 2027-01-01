@@ -20,7 +20,9 @@ export function HowItHelps() {
           <li key={step.id} data-reveal="" className={styles.step}>
             <span className={styles.node}>
               <Icon name={step.icon} />
-              <span className={styles.number}>{(index + 1).toLocaleString(t('public.how.numberLocale'))}</span>
+              <span className={styles.number}>
+                {(index + 1).toLocaleString(t('public.how.numberLocale'))}
+              </span>
             </span>
             <div className={styles.card}>
               <h3>{t(`public.how.steps.${step.id}.title`)}</h3>

@@ -8,3 +8,8 @@
 .top:not(:empty) {
   padding-block-start: var(--space-4);
 }
+
+.stage {
+  position: relative;
+  isolation: isolate;
+}

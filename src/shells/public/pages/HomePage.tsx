@@ -1,5 +1,6 @@
 import { Slot } from '@/core/modules';
 import { useSiteSettings } from '@/core/site/settings';
+import { ParticleField } from '@/shared/motion/ParticleField';
 import { CtaClose } from '../sections/CtaClose';
 import { Features } from '../sections/Features';
 import { Hero } from '../sections/Hero';
@@ -15,10 +16,14 @@ export function HomePage() {
   return (
     <>
       <IntroSlot />
-      <div className={styles.top}>
-        <Slot id="public.top" />
+      {/* Banners and the hero share one field of light particles. */}
+      <div className={styles.stage}>
+        <ParticleField />
+        <div className={styles.top}>
+          <Slot id="public.top" />
+        </div>
+        <Hero />
       </div>
-      <Hero />
       <Features />
       {config.boards.day ? <ProductPreview /> : null}
       <div className={styles.top}>

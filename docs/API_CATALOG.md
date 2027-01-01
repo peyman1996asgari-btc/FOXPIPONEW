@@ -57,3 +57,9 @@
 | sessions | function | econ_ingest | 20261229101000_sessions__economic_calendar.sql |
 | sessions | function | econ_refresh | 20261229101000_sessions__economic_calendar.sql |
 | sessions | function | econ_refresh_now | 20261229101000_sessions__economic_calendar.sql |
+| alerts | table | push_settings | 20261231101000_alerts__push.sql |
+| alerts | table | push_secrets | 20261231101000_alerts__push.sql |
+| alerts | table | push_subscriptions | 20261231101000_alerts__push.sql |
+| alerts | function | push_subscribe | 20261231101000_alerts__push.sql |
+| alerts | table | push_sent | 20261231101000_alerts__push.sql |
+| alerts | function | push_tick | 20261231101000_alerts__push.sql |

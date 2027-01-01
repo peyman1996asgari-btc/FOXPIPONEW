@@ -22,9 +22,41 @@ const HUES: Partial<Record<IconName, string>> = {
   user: 'violet',
 };
 
-export function IconTile({ name, size = 'md' }: { name: IconName; size?: 'sm' | 'md' | 'lg' }) {
+export type IconTone = 'blue' | 'green' | 'gold' | 'coral' | 'violet' | 'cyan';
+export type IconLook = 'gradient' | 'gloss' | 'glass' | 'flat';
+
+export const toneOf = (name: IconName): IconTone => (HUES[name] ?? 'blue') as IconTone;
+
+/** `image` is a picture the admins uploaded; it then replaces the drawn tile entirely. */
+export function IconTile({
+  name,
+  size = 'md',
+  image,
+  tone,
+  look = 'gradient',
+}: {
+  name: IconName;
+  size?: 'sm' | 'md' | 'lg';
+  image?: string;
+  tone?: IconTone;
+  look?: IconLook;
+}) {
+  if (image)
+    return (
+      <span className={cx(styles.tile, styles[size], styles.picture)} aria-hidden="true">
+        <img src={image} alt="" />
+      </span>
+    );
   return (
-    <span className={cx(styles.tile, styles[size], styles[HUES[name] ?? 'blue'])} aria-hidden="true">
+    <span
+      className={cx(
+        styles.tile,
+        styles[size],
+        styles[tone ?? toneOf(name)],
+        look !== 'gradient' && styles[look],
+      )}
+      aria-hidden="true"
+    >
       <Icon name={name} size={size === 'lg' ? 28 : size === 'md' ? 24 : 18} />
     </span>
   );

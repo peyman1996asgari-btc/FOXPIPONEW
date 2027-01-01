@@ -107,6 +107,57 @@
   white-space: nowrap;
 }
 
+/* The welcome: floats under the top bar, then leaves. The line at its foot shows the time left. */
 .greeting {
-  margin-block-end: var(--space-4);
+  position: fixed;
+  inset-block-start: 76px;
+  inset-inline: var(--space-4);
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  max-inline-size: 420px;
+  margin-inline: auto;
+  overflow: hidden;
+  padding: var(--space-2) var(--space-4);
+  border: var(--border-width) solid var(--color-border-accent);
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-elevated);
+  box-shadow: var(--shadow-card);
+  font-weight: 800;
+}
+
+.greeting p {
+  margin: 0;
+}
+
+.greetingTime {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: var(--space-5);
+  block-size: 3px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--color-grad-1), var(--color-grad-2), var(--color-grad-3));
+}
+
+:global(:root:not([data-motion='off'])) .greeting {
+  animation: greet-in 0.4s ease-out;
+}
+
+:global(:root:not([data-motion='off'])) .greetingTime {
+  animation: greet-time 10s linear forwards;
+}
+
+@keyframes greet-in {
+  from {
+    opacity: 0;
+    translate: 0 -16px;
+  }
+}
+
+@keyframes greet-time {
+  to {
+    inset-inline-start: 100%;
+  }
 }

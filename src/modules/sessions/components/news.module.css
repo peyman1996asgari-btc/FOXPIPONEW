@@ -323,18 +323,141 @@
 }
 
 .markets {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: var(--space-3);
 }
 
-.markets li {
+/* A session card: quiet while closed; a thick border that fades along its sides while open. */
+.market {
+  position: relative;
+  isolation: isolate;
   display: grid;
-  padding: var(--space-3);
-  border: var(--border-width) solid var(--color-card-line);
-  border-radius: var(--radius-md);
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  padding: var(--space-4);
+  border: 2px solid transparent;
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(var(--color-bg-surface), var(--color-bg-surface)) padding-box,
+    linear-gradient(160deg, var(--color-card-line), transparent 70%) border-box;
 }
 
-.markets li.marketOpen {
+.marketOpen {
+  border-width: 4px;
+  background:
+    linear-gradient(
+        165deg,
+        color-mix(in srgb, var(--color-success) 14%, var(--color-bg-elevated)),
+        var(--color-bg-surface) 70%
+      )
+      padding-box,
+    linear-gradient(
+        160deg,
+        var(--color-success),
+        var(--color-cyan) 40%,
+        color-mix(in srgb, var(--color-success) 6%, transparent) 90%
+      )
+      border-box;
+  box-shadow:
+    0 10px 28px color-mix(in srgb, var(--color-success) 24%, transparent),
+    inset 0 1px 0 rgb(255 255 255 / 10%);
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  grid-row: span 1;
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: var(--radius-md);
+  background: var(--color-bg-elevated);
+  box-shadow: inset 0 -3px 8px rgb(0 0 0 / 20%);
+  font-size: 20px;
+}
+
+.market strong {
+  font-size: var(--font-size-h3);
+}
+
+.pill {
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-elevated);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-caption);
+  font-weight: 700;
+}
+
+.marketOpen .pill {
+  background: color-mix(in srgb, var(--color-success) 22%, transparent);
+  color: var(--color-success-text);
+}
+
+.when,
+.hours {
+  grid-column: 1 / -1;
+}
+
+.hours {
+  color: var(--color-text-secondary);
+  font-family: var(--font-family-latin);
+  font-size: var(--font-size-caption);
+  text-align: start;
+}
+
+.progress {
+  grid-column: 1 / -1;
+  block-size: 6px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-elevated);
+}
+
+.progress span {
+  display: block;
+  block-size: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--color-success), var(--color-cyan));
+}
+
+.status {
+  padding: var(--space-1) var(--space-3);
+  border: var(--border-width) solid var(--color-card-line);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-caption);
+  font-weight: 700;
+}
+
+.statusOn {
   border-color: var(--color-success);
+  color: var(--color-success-text);
+}
+
+:global(:root:not([data-motion='off'])) .marketOpen .mark {
+  animation: beat calc(2.4s / var(--motion-speed, 1)) ease-in-out infinite;
+}
+
+@keyframes beat {
+  50% {
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-success) 16%, transparent);
+  }
+}
+
+.clamp {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+.gate {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: var(--border-width) solid var(--color-border-accent);
+  border-radius: var(--radius-md);
 }
 
 .boardTimeline summary {

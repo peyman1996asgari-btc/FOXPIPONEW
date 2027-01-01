@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { Button, Dialog, cx } from '@/shared/ui';
+import { Button, ButtonLink, Dialog, cx } from '@/shared/ui';
 import { dayRange, formatValue, kindOf, phaseOf, surpriseOf, toIcs, usualEffect } from '../logic/news';
 import type { EconEvent } from '../logic/news';
 import { getSnapshot } from '../logic/sessions';
@@ -10,7 +10,11 @@ import styles from './news.module.css';
 export function Importance({ level }: { level: number }) {
   const { t } = useTranslation('sessions');
   return (
-    <span className={cx(styles.importance, styles[`level${level}`])} role="img" aria-label={t(`news.level.${level}`)}>
+    <span
+      className={cx(styles.importance, styles[`level${level}`])}
+      role="img"
+      aria-label={t(`news.level.${level}`)}
+    >
       {[1, 2, 3].map((i) => (
         <i key={i} className={i <= level ? styles.on : undefined} />
       ))}
@@ -24,21 +28,28 @@ export function NewsChip({
   now,
   tz,
   onOpen,
+  brief = false,
 }: {
   event: EconEvent;
   now: number;
   tz: string;
   onOpen: (event: EconEvent) => void;
+  /** Visitors: the published figure stays behind the account. */
+  brief?: boolean;
 }) {
   const { t } = useTranslation('sessions');
   return (
-    <button type="button" className={cx(styles.chip, styles[`level${event.importance}`])} onClick={() => onOpen(event)}>
+    <button
+      type="button"
+      className={cx(styles.chip, styles[`level${event.importance}`])}
+      onClick={() => onOpen(event)}
+    >
       <Importance level={event.importance} />
       <bdi dir="ltr" className={styles.chipName}>
         {event.currency} · {event.name}
       </bdi>
       <span className={styles.chipWhen}>
-        {event.actual !== null ? (
+        {event.actual !== null && !brief ? (
           <>
             {t('news.actual')}: <bdi dir="ltr">{formatValue(event, event.actual)}</bdi>
           </>
@@ -59,6 +70,38 @@ function download(event: EconEvent) {
   a.download = `${event.currency}-event.ics`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+/** What a visitor sees: what the release is, in a few lines, and the way to the rest. */
+function Brief({ event, now, tz }: { event: EconEvent; now: number; tz: string }) {
+  const { t } = useTranslation('sessions');
+  const { key } = kindOf(event);
+  return (
+    <div className={styles.details}>
+      <p className={styles.meta}>
+        <Importance level={event.importance} />
+        <span>{t(`news.level.${event.importance}`)}</span>
+        {event.exactTime ? <bdi dir="ltr">{clockLabel(event.at, tz)}</bdi> : null}
+      </p>
+      {phaseOf(event, now) === 'upcoming' && event.exactTime ? (
+        <p className={styles.countdown}>
+          {t('news.in')} <bdi dir="ltr">{duration(event.at - now)}</bdi>
+        </p>
+      ) : null}
+      <p className={styles.clamp}>{t(`news.kb.${key}.what`)}</p>
+      <div className={styles.gate}>
+        <p>{t('news.guest.text')}</p>
+        <div className={styles.actions}>
+          <ButtonLink to="/auth/register" variant="brand">
+            {t('news.guest.register')}
+          </ButtonLink>
+          <ButtonLink to="/auth/login" variant="secondary">
+            {t('news.guest.login')}
+          </ButtonLink>
+        </div>
+      </div>
+    </div>
+  );
 }
 
 function Body({ event, now, tz }: { event: EconEvent; now: number; tz: string }) {
@@ -174,11 +217,13 @@ export function NewsDetails({
   now,
   tz,
   onClose,
+  brief = false,
 }: {
   event: EconEvent | null;
   now: number;
   tz: string;
   onClose: () => void;
+  brief?: boolean;
 }) {
   const common = useTranslation('common').t;
   return (
@@ -188,7 +233,11 @@ export function NewsDetails({
       title={event ? `${event.currency} · ${event.name}` : ''}
       closeLabel={common('actions.close')}
     >
-      {event ? <Body event={event} now={now} tz={tz} /> : null}
+      {!event ? null : brief ? (
+        <Brief event={event} now={now} tz={tz} />
+      ) : (
+        <Body event={event} now={now} tz={tz} />
+      )}
     </Dialog>
   );
 }

@@ -2,6 +2,7 @@ import { Outlet } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { Slot } from '@/core/modules';
 import { AppFrame } from '@/shared/layout';
+import { useSiteSettings } from '@/core/site/settings';
 import { SocialLinks } from '../SocialLinks';
 import styles from './AppShell.module.css';
 import { useShellNav } from '../useShellNav';
@@ -11,12 +12,14 @@ import { TopbarEnd } from '../TopbarEnd';
 export function AppShell() {
   const { t } = useTranslation('shell');
   const nav = useShellNav('app');
+  const { config } = useSiteSettings();
   return (
     <AppFrame
       variant="app"
       title={t('app.title')}
       homeTo="/app"
       nav={nav}
+      iconLook={config.menuLook}
       topbarEnd={<TopbarEnd />}
       labels={{
         skip: t('app.skip'),

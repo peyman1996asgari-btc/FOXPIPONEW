@@ -2,6 +2,8 @@ import { useTranslation } from 'react-i18next';
 import { IconTile } from '@/shared/ui';
 import type { IconName } from '@/shared/icons';
 import { useSiteSettings } from '@/core/site/settings';
+import { resolveClip, toolVideo } from '@/core/site/media';
+import { FoxClip } from '@/shared/media/FoxClip';
 import type { ToolId } from '@/core/site/config';
 import { Section } from './Section';
 import styles from './Cards.module.css';
@@ -21,15 +23,23 @@ export function Features() {
   const { config } = useSiteSettings();
   const lang = i18n.language.startsWith('en') ? 'en' : 'fa';
   return (
-    <Section id="features" title={t('public.features.title')} subtitle={t('public.features.subtitle')}>
+    <Section id="features" title={t('public.features.title')}>
       <ul className={`${styles.grid} ${styles.three}`}>
-        {ITEMS.map((item) => (
-          <li key={item.id} data-reveal="" className={styles.card}>
-            <IconTile name={item.icon} size="lg" />
-            <h3>{config.tools[item.id]?.[lang] || t(`public.features.items.${item.id}.title`)}</h3>
-            <p className={styles.text}>{t(`public.features.items.${item.id}.text`)}</p>
-          </li>
-        ))}
+        {ITEMS.map((item) => {
+          const clip = resolveClip(toolVideo(config, item.id));
+          return (
+            <li key={item.id} data-reveal="" className={styles.card} data-tool={item.id}>
+              {clip ? (
+                <span className={styles.media}>
+                  <FoxClip {...clip} className={styles.clip} />
+                </span>
+              ) : null}
+              <IconTile name={item.icon} size="lg" />
+              <h3>{config.tools[item.id]?.[lang] || t(`public.features.items.${item.id}.title`)}</h3>
+              <p className={styles.text}>{t(`public.features.items.${item.id}.text`)}</p>
+            </li>
+          );
+        })}
       </ul>
     </Section>
   );

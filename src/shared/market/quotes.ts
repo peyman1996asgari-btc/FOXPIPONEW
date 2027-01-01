@@ -21,7 +21,7 @@ export const SYMBOL_INFO: Record<SymbolId, SymbolInfo> = {
     id: 'XAUUSD',
     label: 'XAU/USD',
     decimals: 2,
-    intervalMs: 60_000,
+    intervalMs: 20_000,
     staleMs: 180_000,
     delayed: false,
   },
@@ -29,7 +29,7 @@ export const SYMBOL_INFO: Record<SymbolId, SymbolInfo> = {
     id: 'BTCUSD',
     label: 'BTC/USD',
     decimals: 2,
-    intervalMs: 30_000,
+    intervalMs: 10_000,
     staleMs: 180_000,
     delayed: false,
   },
@@ -37,7 +37,7 @@ export const SYMBOL_INFO: Record<SymbolId, SymbolInfo> = {
     id: 'ETHUSD',
     label: 'ETH/USD',
     decimals: 2,
-    intervalMs: 30_000,
+    intervalMs: 10_000,
     staleMs: 180_000,
     delayed: false,
   },
@@ -193,7 +193,8 @@ function tick(force = false) {
   }
 }
 
-const onVisible = () => tick();
+// Coming back to the page or getting the connection back asks for every price at once.
+const onVisible = () => tick(true);
 
 export function getQuote(symbol: SymbolId): Quote {
   return state.get(symbol) ?? waiting(symbol);
@@ -207,6 +208,7 @@ export function subscribeQuote(symbol: SymbolId, listener: () => void): () => vo
   if (!timer) {
     timer = setInterval(() => tick(), 5_000);
     document.addEventListener('visibilitychange', onVisible);
+    window.addEventListener('online', onVisible);
   }
   if (nowMs() - (tried.get(symbol) ?? 0) >= SYMBOL_INFO[symbol].intervalMs) void refreshQuote(symbol);
   return () => {
@@ -215,6 +217,7 @@ export function subscribeQuote(symbol: SymbolId, listener: () => void): () => vo
       clearInterval(timer);
       timer = undefined;
       document.removeEventListener('visibilitychange', onVisible);
+      window.removeEventListener('online', onVisible);
     }
   };
 }

@@ -5,7 +5,7 @@ export default defineModule({
   contract: 1,
   id: 'paper-trading',
   kind: 'feature',
-  version: '0.3.0',
+  version: '0.4.0',
   nameKey: 'paper-trading:name',
   defaultStatus: 'disabled',
   minRole: 'user',

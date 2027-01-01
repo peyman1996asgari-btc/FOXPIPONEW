@@ -45,5 +45,16 @@
     "days": "Open for {{days}} d {{hours}} h",
     "hours": "Open for {{hours}} h {{minutes}} min",
     "minutes": "Open for {{minutes}} min"
+  },
+  "editor": {
+    "open": "Edit",
+    "title": "Edit stop loss and take profit",
+    "suggestions": "Calculator proposals",
+    "balance": "Account balance (USD)",
+    "ratio": "Risk to reward",
+    "risk": "Risk {{pct}}% of balance",
+    "none": "With this balance and volume no level is left that the price has not passed.",
+    "breakEven": "Move the stop to the entry (no risk)",
+    "save": "Save changes"
   }
 }

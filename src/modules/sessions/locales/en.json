@@ -143,7 +143,6 @@
   "deviceAhead": "Your device clock is about {{minutes}} minutes ahead. The times on this page come from the internet.",
   "deviceBehind": "Your device clock is about {{minutes}} minutes behind. The times on this page come from the internet.",
   "quickSettings": "Market clock settings",
-  "cryptoAlways": "Crypto trades around the clock",
   "noSession": "No session is open right now",
   "clockDesign": "Clock design",
   "timelineDesign": "Timeline design",
@@ -163,17 +162,17 @@
   "newsAvoid": "Minutes to stay out around very important news",
   "rule_news": "You are close to a very important release ({{name}}).",
   "closedForex": "The forex market is closed",
-  "reopens": "Opens: {{when}}",
+  "reopens": "Opens:",
   "untilOpen": "Time until it opens",
-  "cryptoStillOpen": "The crypto market is still open.",
   "activeNow": "Active markets",
   "none": "None",
   "heatHint": "The stronger the cell, the higher the usual liquidity.",
   "board": {
     "title": "Market now",
-    "crypto": "Crypto",
     "news": "Important releases ahead",
-    "more": "Market clock and economic calendar"
+    "more": "Market clock and economic calendar",
+    "openCount": "{{count}} markets open",
+    "noneOpen": "No market is open"
   },
   "news": {
     "title": "Economic calendar",
@@ -328,6 +327,11 @@
     "notify": {
       "soon": "{{currency}}: \"{{title}}\" is released in {{minutes}} minutes.",
       "result": "{{currency}}: \"{{title}}\" is out. Actual {{actual}}, forecast {{forecast}}."
+    },
+    "guest": {
+      "text": "Figures, the usual effect on gold and currencies and news alerts are shown after you sign up and sign in.",
+      "register": "Sign up",
+      "login": "Sign in"
     }
   },
   "admin": {

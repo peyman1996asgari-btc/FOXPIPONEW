@@ -61,6 +61,30 @@ import {
   Copy as CopyGlyph,
   SlidersHorizontal as SlidersHorizontalGlyph,
   Layers as LayersGlyph,
+  Rocket as RocketGlyph,
+  Sparkles as SparklesGlyph,
+  Gem as GemGlyph,
+  Globe as GlobeGlyph,
+  CalendarDays as CalendarDaysGlyph,
+  Phone as PhoneGlyph,
+  MessageCircle as MessageCircleGlyph,
+  Zap as ZapGlyph,
+  Crown as CrownGlyph,
+  Gift as GiftGlyph,
+  Heart as HeartGlyph,
+  Star as StarGlyph,
+  Wallet as WalletGlyph,
+  PiggyBank as PiggyBankGlyph,
+  ChartPie as ChartPieGlyph,
+  ChartLine as ChartLineGlyph,
+  Brain as BrainGlyph,
+  Lightbulb as LightbulbGlyph,
+  Trophy as TrophyGlyph,
+  Smartphone as SmartphoneGlyph,
+  Headset as HeadsetGlyph,
+  Flame as FlameGlyph,
+  Landmark as LandmarkGlyph,
+  ShieldQuestion as ShieldQuestionGlyph,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
@@ -128,9 +152,36 @@ const icons = {
   copy: CopyGlyph,
   sliders: SlidersHorizontalGlyph,
   layers: LayersGlyph,
+  rocket: RocketGlyph,
+  sparkles: SparklesGlyph,
+  gem: GemGlyph,
+  globe: GlobeGlyph,
+  calendar: CalendarDaysGlyph,
+  phone: PhoneGlyph,
+  chat: MessageCircleGlyph,
+  bolt: ZapGlyph,
+  crown: CrownGlyph,
+  gift: GiftGlyph,
+  heart: HeartGlyph,
+  star: StarGlyph,
+  wallet: WalletGlyph,
+  savings: PiggyBankGlyph,
+  pie: ChartPieGlyph,
+  line: ChartLineGlyph,
+  brain: BrainGlyph,
+  idea: LightbulbGlyph,
+  trophy: TrophyGlyph,
+  mobile: SmartphoneGlyph,
+  support: HeadsetGlyph,
+  flame: FlameGlyph,
+  bank: LandmarkGlyph,
+  help: ShieldQuestionGlyph,
 } satisfies Record<string, LucideIcon>;
 
 export type IconName = keyof typeof icons;
+
+export const ICON_NAMES = Object.keys(icons) as IconName[];
+export const isIconName = (name: string): name is IconName => Object.hasOwn(icons, name);
 
 export interface IconProps {
   name: IconName;

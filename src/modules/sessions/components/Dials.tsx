@@ -41,7 +41,11 @@ export function OrbitDial({ snapshot, tz, news, onNews }: DialProps) {
             <g key={s.id} className={cx(styles.ring, styles[s.id], s.open && styles.open)}>
               <circle cx={C} cy={C} r={r} className={styles.orbit} />
               {s.bars.map((b) => (
-                <path key={b.from} d={arcPath(r, b.from * 3.6, (b.from + b.size) * 3.6)} className={styles.trail} />
+                <path
+                  key={b.from}
+                  d={arcPath(r, b.from * 3.6, (b.from + b.size) * 3.6)}
+                  className={styles.trail}
+                />
               ))}
               <g className={styles.planet} transform={`translate(${px.toFixed(1)} ${py.toFixed(1)})`}>
                 {s.open ? <circle r={12} className={styles.halo} /> : null}
@@ -91,7 +95,16 @@ export function WatchDial({ snapshot, tz, news, onNews }: DialProps) {
         {hours(60).map((m) => {
           const [x1, y1] = polar(m % 5 === 0 ? 156 : 161, m * 6);
           const [x2, y2] = polar(165, m * 6);
-          return <line key={m} x1={x1} y1={y1} x2={x2} y2={y2} className={cx(styles.tick, m % 5 === 0 && styles.major)} />;
+          return (
+            <line
+              key={m}
+              x1={x1}
+              y1={y1}
+              x2={x2}
+              y2={y2}
+              className={cx(styles.tick, m % 5 === 0 && styles.major)}
+            />
+          );
         })}
         {hours(12).map((h) => {
           const [x, y] = polar(143, h * 30);
@@ -164,12 +177,23 @@ export function RadarDial({ snapshot, tz, news, onNews }: DialProps) {
           );
         })}
         <g className={styles.sweep}>
-          <path d={`M${C} ${C}L${C} 30A150 150 0 0 1 ${polar(150, 34)[0].toFixed(1)} ${polar(150, 34)[1].toFixed(1)}Z`} />
+          <path
+            d={`M${C} ${C}L${C} 30A150 150 0 0 1 ${polar(150, 34)[0].toFixed(1)} ${polar(150, 34)[1].toFixed(1)}Z`}
+          />
         </g>
         {Array.from({ length: 24 }, (_, h) => {
           const [x1, y1] = polar(150, h * 15);
           const [x2, y2] = polar(156, h * 15);
-          return <line key={h} x1={x1} y1={y1} x2={x2} y2={y2} className={cx(styles.tick, h % 6 === 0 && styles.major)} />;
+          return (
+            <line
+              key={h}
+              x1={x1}
+              y1={y1}
+              x2={x2}
+              y2={y2}
+              className={cx(styles.tick, h % 6 === 0 && styles.major)}
+            />
+          );
         })}
         {[0, 6, 12, 18].map((h) => {
           const [x, y] = polar(166, h * 15);

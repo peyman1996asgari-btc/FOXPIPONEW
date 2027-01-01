@@ -4,7 +4,7 @@ export default defineModule({
   contract: 1,
   id: 'articles',
   kind: 'feature',
-  version: '0.4.0',
+  version: '0.5.0',
   nameKey: 'articles:name',
   defaultStatus: 'disabled',
   minRole: 'user',

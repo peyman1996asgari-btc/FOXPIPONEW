@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { toAppError } from '@/core/api/errors';
 import { reportError } from '@/core/errors/report';
 import { formatNumber } from '@/shared/format/number';
+import { Icon } from '@/shared/icons';
 import { SYMBOL_INFO } from '@/shared/market/quotes';
 import type { Quote } from '@/shared/market/quotes';
 import { Button } from '@/shared/ui';
@@ -61,9 +62,15 @@ export function CloseButton({ trade, quote }: { trade: PaperTrade; quote: Quote 
         </div>
       ) : (
         <div className={styles.row}>
-          <Button variant="secondary" disabled={!usable} onClick={() => setAsking(true)}>
+          <button
+            type="button"
+            className={styles.closeButton}
+            disabled={!usable}
+            onClick={() => setAsking(true)}
+          >
+            <Icon name="close" size={18} />
             {t('close')}
-          </Button>
+          </button>
           {usable ? null : <span className={styles.muted}>{t('noPrice')}</span>}
         </div>
       )}

@@ -90,3 +90,20 @@ export const closeTrade = (
     if (error) throw error;
     return rows(data)[0] ?? null;
   });
+
+/** Changes the stop and the target of an open trade; null when it is no longer open. */
+export const updateLevels = (
+  id: string,
+  stop_loss: number | null,
+  take_profit: number | null,
+): Promise<PaperTrade | null> =>
+  guard(async () => {
+    const { data, error } = await client()
+      .from('paper_trades')
+      .update({ stop_loss, take_profit })
+      .eq('id', id)
+      .eq('status', 'open')
+      .select(COLUMNS);
+    if (error) throw error;
+    return rows(data)[0] ?? null;
+  });

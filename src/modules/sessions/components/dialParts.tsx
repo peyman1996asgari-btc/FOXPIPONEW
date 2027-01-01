@@ -1,6 +1,5 @@
 /** Pieces every analog design shares: the geometry, the countdown in the middle and the news marks on the face. */
 import { useTranslation } from 'react-i18next';
-import { useFocus } from '@/shared/market/focus';
 import { cx } from '@/shared/ui';
 import type { EconEvent } from '../logic/news';
 import type { Snapshot } from '../logic/sessions';
@@ -46,7 +45,6 @@ export function Level({ value }: { value: number }) {
 
 export function DialCenter({ snapshot, tz }: { snapshot: Snapshot; tz: string }) {
   const { t, i18n } = useTranslation('sessions');
-  const focus = useFocus();
   const { next, liquidity } = snapshot;
   const date = new Intl.DateTimeFormat(i18n.language === 'en' ? 'en-GB' : 'fa-IR-u-ca-gregory-nu-latn', {
     timeZone: tz,
@@ -64,9 +62,7 @@ export function DialCenter({ snapshot, tz }: { snapshot: Snapshot; tz: string })
         {next ? duration(next.msLeft) : '--:--:--'}
       </bdi>
       <Level value={liquidity} />
-      <span className={styles.levelText}>
-        {focus === 'crypto' && liquidity === 0 ? '24/7' : t(`liqLevels.l${liquidity}`)}
-      </span>
+      <span className={styles.levelText}>{t(`liqLevels.l${liquidity}`)}</span>
     </div>
   );
 }

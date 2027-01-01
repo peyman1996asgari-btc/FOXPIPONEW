@@ -25,6 +25,7 @@
   --ambient-blue: rgb(47 140 255 / 16%);
   --ambient-teal: rgb(73 214 200 / 12%);
   --ambient-coral: rgb(255 90 110 / 8%);
+  --color-cinema: #000;
   --color-mesh: #49d6c8;
 
   /* One hue per module, carried over from the 0.17 menu cubes. */

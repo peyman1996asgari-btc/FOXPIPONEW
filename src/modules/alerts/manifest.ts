@@ -5,7 +5,7 @@ export default defineModule({
   contract: 1,
   id: 'alerts',
   kind: 'system',
-  version: '0.2.0',
+  version: '0.3.0',
   nameKey: 'alerts:name',
   defaultStatus: 'enabled',
   minRole: 'user',
@@ -23,8 +23,15 @@ export default defineModule({
   listens: ['alert.requested', 'session.changed'],
   activate: startAlerts,
   api: {
-    tables: ['system_alerts', 'alerts_announcements', 'alerts_announcement_reads', 'profiles'],
-    rpc: ['set_preference'],
-    functions: [],
+    tables: [
+      'system_alerts',
+      'alerts_announcements',
+      'alerts_announcement_reads',
+      'profiles',
+      'push_settings',
+      'push_subscriptions',
+    ],
+    rpc: ['set_preference', 'push_subscribe'],
+    functions: ['push-send'],
   },
 });

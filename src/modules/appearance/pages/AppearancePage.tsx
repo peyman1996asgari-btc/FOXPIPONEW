@@ -2,13 +2,14 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toAppError } from '@/core/api/errors';
 import { reportError } from '@/core/errors/report';
-import { CLOCK_STYLES, PUBLIC_BOARDS, TIMELINE_STYLES, TOOL_IDS } from '@/core/site/config';
+import { ARTICLE_PLACES, CLOCK_STYLES, PUBLIC_BOARDS, TIMELINE_STYLES, TOOL_IDS } from '@/core/site/config';
 import type { SiteConfig } from '@/core/site/config';
 import { refreshSiteSettings, setSiteSettings, useSiteSettings } from '@/core/site/settings';
 import type { SiteSettings } from '@/core/site/settings';
 import { PageLayout } from '@/shared/layout';
 import { hasRole, useSession } from '@/core/session/store';
 import { Button, Notice, Panel, Select, Switch, TextField } from '@/shared/ui';
+import { MediaForm } from '../components/MediaForm';
 import { SocialLinksForm } from '../components/SocialLinksForm';
 import { saveSiteSettings } from '../data/appearance.repository';
 import styles from '../components/appearance.module.css';
@@ -20,7 +21,7 @@ const pick = <T extends string>(all: readonly T[], list: T[], id: T, on: boolean
   return next.length ? next : list;
 };
 
-/** /admin/appearance: motion, the home page, the session designs and (Owner) the social links. */
+/** /admin/appearance: motion, the home page, designs, icons and clips, and (Owner) the social links. */
 export default function AppearancePage() {
   const { t } = useTranslation('appearance');
   const common = useTranslation('common').t;
@@ -37,10 +38,11 @@ export default function AppearancePage() {
 
   const { config } = draft;
   // The older clock_style column stays in step for databases and tabs that only know it.
-  const setConfig = (patch: Partial<SiteConfig>) => {
-    const next = { ...config, ...patch };
-    setDraft({ ...draft, config: next, clockStyle: next.clock === 'digital' ? 'modern' : 'classic' });
-  };
+  const setConfig = (patch: Partial<SiteConfig>) =>
+    setDraft((old) => {
+      const next = { ...old.config, ...patch };
+      return { ...old, config: next, clockStyle: next.clock === 'digital' ? 'modern' : 'classic' };
+    });
 
   const save = async () => {
     setBusy(true);
@@ -126,7 +128,9 @@ export default function AppearancePage() {
                 <input
                   type="checkbox"
                   checked={config.clocks.includes(id)}
-                  onChange={(e) => setConfig({ clocks: pick(CLOCK_STYLES, config.clocks, id, e.target.checked) })}
+                  onChange={(e) =>
+                    setConfig({ clocks: pick(CLOCK_STYLES, config.clocks, id, e.target.checked) })
+                  }
                 />
                 {t(`designs.clock.${id}`)}
               </label>
@@ -160,6 +164,30 @@ export default function AppearancePage() {
             onChange={(e) => setConfig({ timeline: e.target.value as SiteConfig['timeline'] })}
           />
         </div>
+      </Panel>
+
+      <MediaForm config={config} setConfig={setConfig} />
+
+      <Panel title={t('articles.title')}>
+        <fieldset className={styles.checks}>
+          <legend>{t('articles.places')}</legend>
+          {ARTICLE_PLACES.map((id) => (
+            <label key={id}>
+              <input
+                type="checkbox"
+                checked={config.articlesOn.includes(id)}
+                onChange={(e) =>
+                  setConfig({
+                    articlesOn: ARTICLE_PLACES.filter((x) =>
+                      x === id ? e.target.checked : config.articlesOn.includes(x),
+                    ),
+                  })
+                }
+              />
+              {t(`articles.place.${id}`)}
+            </label>
+          ))}
+        </fieldset>
       </Panel>
 
       <div>

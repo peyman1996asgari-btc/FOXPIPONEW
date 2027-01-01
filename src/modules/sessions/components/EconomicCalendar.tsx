@@ -35,7 +35,9 @@ export function EconomicCalendar({ now, tz }: { now: number; tz: string }) {
     day === 'week' ? [dayRange(now, tz)[0], dayRange(now, tz, 6)[1]] : dayRange(now, tz, Number(day));
   const inRange = events.filter((e) => e.at >= range[0] && e.at < range[1]);
   const currencies = [...new Set(events.map((e) => e.currency))].sort();
-  const shown = inRange.filter((e) => levels.includes(e.importance) && (!currency || e.currency === currency));
+  const shown = inRange.filter(
+    (e) => levels.includes(e.importance) && (!currency || e.currency === currency),
+  );
   const nextUp = events.find((e) => e.at > now && e.importance === 3);
   const dayName = new Intl.DateTimeFormat(i18n.language === 'en' ? 'en-GB' : 'fa-IR-u-ca-gregory-nu-latn', {
     timeZone: tz,
@@ -99,7 +101,11 @@ export function EconomicCalendar({ now, tz }: { now: number; tz: string }) {
         {phase === 'loading' ? (
           <Skeleton height="160px" />
         ) : phase === 'failed' ? (
-          <ErrorState title={t('news.failed')} retryLabel={common('actions.retry')} onRetry={() => void loadNews(true)} />
+          <ErrorState
+            title={t('news.failed')}
+            retryLabel={common('actions.retry')}
+            onRetry={() => void loadNews(true)}
+          />
         ) : shown.length === 0 ? (
           <EmptyState title={t('news.empty')} />
         ) : (

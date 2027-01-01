@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { reportError } from '@/core/errors/report';
 import { useSession } from '@/core/session/store';
+import { autoRefresh } from '@/shared/time/autoRefresh';
 import { listBanners } from '../data/banners.repository';
 import type { Banner } from '../data/banners.repository';
 
@@ -16,6 +17,7 @@ export function useBanners() {
     banners: Banner[];
   }>(() => ({ key, phase: cache.has(key) ? 'ready' : 'loading', banners: cache.get(key) ?? [] }));
   const [attempt, setAttempt] = useState(0);
+  useEffect(() => autoRefresh(() => setAttempt((n) => n + 1), 60_000), []);
   useEffect(() => {
     if (session.status === 'loading') return;
     let current = true;

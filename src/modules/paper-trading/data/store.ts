@@ -3,11 +3,12 @@ import { useEffect, useSyncExternalStore } from 'react';
 import { bus } from '@/core/events/bus';
 import { reportError } from '@/core/errors/report';
 import { getSession, useSession } from '@/core/session/store';
+import { autoRefresh } from '@/shared/time/autoRefresh';
 import { positionResult } from '@/shared/market/contract';
 import { getQuote, subscribeQuote } from '@/shared/market/quotes';
 import type { SymbolId } from '@/shared/market/quotes';
 import { triggered } from '../logic/trading';
-import { closeTrade, listTrades, openTrade } from './trades.repository';
+import { closeTrade, listTrades, openTrade, updateLevels } from './trades.repository';
 import type { CloseReason, NewTrade, PaperTrade } from './trades.repository';
 
 export interface TradesState {
@@ -76,13 +77,21 @@ export async function loadTrades(): Promise<void> {
     if (state.owner === owner) set({ phase: 'ready', owner, trades });
   } catch (error) {
     report(error, 'PAPER_LIST_FAILED');
-    if (state.owner === owner) set({ phase: 'failed', owner, trades: [] });
+    // A failed background refresh keeps what is already on screen.
+    if (state.owner === owner && state.phase !== 'ready') set({ phase: 'failed', owner, trades: [] });
   }
 }
 
 export async function open(trade: NewTrade): Promise<void> {
   const created = await openTrade(trade);
   set({ ...state, trades: [created, ...state.trades] });
+}
+
+export async function edit(trade: PaperTrade, stop: number | null, target: number | null): Promise<void> {
+  const saved = await updateLevels(trade.id, stop, target);
+  // Closed meanwhile, here or in another tab: show what is really there.
+  if (!saved) return void (await loadTrades());
+  set({ ...state, trades: state.trades.map((t) => (t.id === saved.id ? saved : t)) });
 }
 
 export async function close(trade: PaperTrade, price: number, reason: CloseReason): Promise<void> {
@@ -113,8 +122,11 @@ export async function close(trade: PaperTrade, price: number, reason: CloseReaso
 export function startWatching(): () => void {
   void loadTrades();
   const stop = bus.on('session.changed', () => void loadTrades());
+  // Trades opened or changed on another device appear by themselves.
+  const stopRefresh = autoRefresh(() => void loadTrades(), 30_000);
   return () => {
     stop();
+    stopRefresh();
     resetTrades();
   };
 }

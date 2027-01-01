@@ -1,4 +1,6 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Icon } from '@/shared/icons';
 import { formatNumber, formatSigned } from '@/shared/format/number';
 import { positionResult } from '@/shared/market/contract';
 import { SYMBOL_INFO } from '@/shared/market/quotes';
@@ -8,6 +10,7 @@ import { cx } from '@/shared/ui';
 import type { PaperTrade } from '../data/trades.repository';
 import { age, levelPosition } from '../logic/board';
 import { CloseButton } from './CloseButton';
+import { LevelEditor } from './LevelEditor';
 import styles from './paper.module.css';
 
 /** One open position: its floating result, levels, where the price stands between them and a quick close. */
@@ -18,18 +21,21 @@ export function OpenPosition({ trade }: { trade: PaperTrade }) {
   const floating = positionResult(trade, quote.price);
   const line = levelPosition(trade, quote.price);
   const since = age(trade.opened_at, nowMs());
+  const [editing, setEditing] = useState(false);
+
+  const losing = floating !== null && floating < 0;
 
   return (
     <li className={cx(styles.position, trade.direction === 'buy' ? styles.buy : styles.sell)}>
       <div className={styles.row}>
-        <strong>
+        <strong className={styles.title}>
+          <span className={styles.arrow} aria-hidden="true">
+            <Icon name={trade.direction === 'buy' ? 'up' : 'down'} size={22} />
+          </span>
           <bdi dir="ltr">{info.label}</bdi> <span className={styles.side}>{t(trade.direction)}</span>{' '}
           <bdi dir="ltr">{trade.volume}</bdi>
         </strong>
-        <bdi
-          dir="ltr"
-          className={cx(styles.result, floating !== null && floating < 0 ? styles.bad : styles.good)}
-        >
+        <bdi dir="ltr" className={cx(styles.result, losing ? styles.bad : styles.good)}>
           {floating === null ? '—' : `${formatSigned(floating)} $`}
         </bdi>
       </div>
@@ -42,7 +48,7 @@ export function OpenPosition({ trade }: { trade: PaperTrade }) {
             ['target', trade.take_profit],
           ] as const
         ).map(([key, value]) => (
-          <div key={key}>
+          <div key={key} className={styles[`level_${key}`]}>
             <dt>{t(key)}</dt>
             <dd dir="ltr">{value === null ? '—' : formatNumber(value, info.decimals)}</dd>
           </div>
@@ -58,7 +64,17 @@ export function OpenPosition({ trade }: { trade: PaperTrade }) {
       <p className={styles.muted}>
         {t(since.days ? 'age.days' : since.hours ? 'age.hours' : 'age.minutes', since)}
       </p>
-      <CloseButton trade={trade} quote={quote} />
+      {editing ? (
+        <LevelEditor trade={trade} quote={quote} onDone={() => setEditing(false)} />
+      ) : (
+        <div className={styles.actions}>
+          <button type="button" className={styles.editButton} onClick={() => setEditing(true)}>
+            <Icon name="edit" size={18} />
+            {t('editor.open')}
+          </button>
+          <CloseButton trade={trade} quote={quote} />
+        </div>
+      )}
     </li>
   );
 }

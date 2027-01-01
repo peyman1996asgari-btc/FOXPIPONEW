@@ -1,0 +1,17 @@
+{
+  "name": "FOXPIPO",
+  "short_name": "FOXPIPO",
+  "description": "ژورنال، ماشین‌حساب ریسک و ساعت بازار",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./app",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090b1c",
+  "theme_color": "#090b1c",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

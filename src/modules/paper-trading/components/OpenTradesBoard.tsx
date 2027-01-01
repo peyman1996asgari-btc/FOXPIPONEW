@@ -48,7 +48,10 @@ export default function OpenTradesBoard() {
         {openList.length ? (
           <p className={styles.total} aria-live="off">
             <span className={styles.muted}>{t('totalFloating')}</span>
-            <bdi dir="ltr" className={cx(styles.totalValue, total !== null && total < 0 ? styles.bad : styles.good)}>
+            <bdi
+              dir="ltr"
+              className={cx(styles.totalValue, total !== null && total < 0 ? styles.bad : styles.good)}
+            >
               {total === null ? '—' : `${formatSigned(total)} $`}
             </bdi>
             {unpriced && total !== null ? (

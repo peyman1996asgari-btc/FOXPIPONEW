@@ -1,4 +1,5 @@
-export { IconTile } from './IconTile';
+export { IconTile, toneOf } from './IconTile';
+export type { IconLook, IconTone } from './IconTile';
 export { Badge } from './Badge';
 export type { BadgeTone } from './Badge';
 export { BrandLogo } from './BrandLogo';

@@ -4,7 +4,7 @@ export default defineModule({
   contract: 1,
   id: 'appearance',
   kind: 'system',
-  version: '0.2.0',
+  version: '0.3.0',
   nameKey: 'appearance:name',
   defaultStatus: 'enabled',
   minRole: 'admin',

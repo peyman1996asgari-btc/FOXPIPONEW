@@ -12,6 +12,7 @@ import { AdminHomePage } from '@/shells/admin/pages/AdminHomePage';
 import { AppShell } from '@/shells/app/AppShell';
 import { AppComingSoonPage } from '@/shells/app/pages/AppComingSoonPage';
 import { AppHomePage } from '@/shells/app/pages/AppHomePage';
+import { ContactPage } from '@/shells/app/pages/ContactPage';
 import { AuthShell } from '@/shells/auth/AuthShell';
 import { PublicShell } from '@/shells/public/PublicShell';
 import { HomePage } from '@/shells/public/pages/HomePage';
@@ -74,6 +75,14 @@ export function AppRoutes() {
           element={
             <ShellBoundary>
               <AppHomePage />
+            </ShellBoundary>
+          }
+        />
+        <Route
+          path="contact"
+          element={
+            <ShellBoundary>
+              <ContactPage />
             </ShellBoundary>
           }
         />

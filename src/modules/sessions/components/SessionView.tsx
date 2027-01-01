@@ -1,7 +1,5 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useFocus } from '@/shared/market/focus';
-import { FocusChip } from '@/shared/market/FocusChip';
 import { useDeviceSkew } from '@/shared/time/clock';
 import { Dialog, IconButton, Notice, Segmented, Select } from '@/shared/ui';
 import { useNews } from '../data/news.store';
@@ -58,7 +56,6 @@ function SkewNotice() {
 export function SessionView({ snapshot, tz }: { snapshot: Snapshot; tz: string }) {
   const { t } = useTranslation('sessions');
   const common = useTranslation('common').t;
-  const focus = useFocus();
   const { rules } = useSettings();
   const { clock, timeline } = useDesigns();
   const news = useNews();
@@ -69,22 +66,21 @@ export function SessionView({ snapshot, tz }: { snapshot: Snapshot; tz: string }
   const { rule, active } = snapshot;
 
   const [from, to] = dayRange(snapshot.now, tz);
-  const today = news.events.filter((e) => e.importance >= 2 && e.kind !== 'holiday' && e.at >= from && e.at < to);
+  const today = news.events.filter(
+    (e) => e.importance >= 2 && e.kind !== 'holiday' && e.at >= from && e.at < to,
+  );
   const next = spotlight(news.events, snapshot.now, news.windows);
   const quiet = rules.enabled ? nearBigNews(news.events, snapshot.now, rules.newsMinutes) : null;
 
   return (
     <div className={styles.view}>
       <div className={styles.topRow}>
-        <FocusChip />
         <IconButton icon="settings" label={t('quickSettings')} onClick={() => setGear(true)} />
       </div>
       <MarketClosed snapshot={snapshot} tz={tz} />
-      {snapshot.marketClosed && focus !== 'crypto' ? null : (
+      {snapshot.marketClosed ? null : (
         <p className={styles.headline}>
-          {active.length
-            ? active.map((id) => t(`names.${id}`)).join('، ')
-            : t(focus === 'crypto' ? 'cryptoAlways' : 'noSession')}
+          {active.length ? active.map((id) => t(`names.${id}`)).join('، ') : t('noSession')}
         </p>
       )}
       <Segmented
@@ -108,12 +104,19 @@ export function SessionView({ snapshot, tz }: { snapshot: Snapshot; tz: string }
       <ZonePicker now={snapshot.now} showTime={!(tab === 'clock' && clock === 'digital')} />
       <SkewNotice />
       {phase ? <Notice tone="warning">{t(`ny.${phase}`)}</Notice> : null}
-      {quiet ? <Notice tone="warning">{t('rule_news', { name: `${quiet.currency} ${quiet.name}` })}</Notice> : null}
+      {quiet ? (
+        <Notice tone="warning">{t('rule_news', { name: `${quiet.currency} ${quiet.name}` })}</Notice>
+      ) : null}
       {rule !== 'off' ? (
         <Notice tone={rule === 'ok' && !quiet ? 'success' : 'warning'}>{t(`rule_${rule}`)}</Notice>
       ) : null}
       <NewsDetails event={chosen} now={snapshot.now} tz={tz} onClose={() => setChosen(null)} />
-      <Dialog open={gear} onClose={() => setGear(false)} title={t('quickSettings')} closeLabel={common('actions.close')}>
+      <Dialog
+        open={gear}
+        onClose={() => setGear(false)}
+        title={t('quickSettings')}
+        closeLabel={common('actions.close')}
+      >
         {gear ? <SessionPreferences /> : null}
       </Dialog>
     </div>

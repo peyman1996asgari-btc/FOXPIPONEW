@@ -102,5 +102,38 @@
       "expired": "Ended",
       "archived": "Archived"
     }
+  },
+  "push": {
+    "title": "Phone app and notifications",
+    "install": "Install the app",
+    "installed": "The app is installed on this device.",
+    "installHelp": "To install: on Android choose “Add to Home screen / Install app” in the browser menu; on iPhone use Safari’s Share button, then “Add to Home Screen”.",
+    "unsupported": "This browser does not support notifications. On iPhone, add the app to the Home Screen first (iOS 16.4 or later) and open it from its icon.",
+    "notReady": "The administrator has not switched phone notifications on yet.",
+    "device": "Notifications on this device",
+    "deviceHint": "The browser asks for your permission once.",
+    "kind": {
+      "news": "High-impact economic news",
+      "trades": "A trade reaching its stop or target",
+      "announcements": "Important FOXPIPO announcements"
+    },
+    "test": "Send a test notification",
+    "testSent": "Test notification sent.",
+    "denied": "Permission was not given. Allow it in the browser or phone settings.",
+    "failed": "That did not work. Try again.",
+    "admin": {
+      "title": "Phone notifications",
+      "enabled": "Send notifications",
+      "minutes": "How early news is announced",
+      "minutesValue": "{{count}} minutes before",
+      "save": "Save notification settings",
+      "activate": "Set up the sender",
+      "inactive": "The sender is not set up: deploy the push-send function in Supabase, then press “Set up the sender”.",
+      "activated": "The sender is ready.",
+      "saved": "Saved.",
+      "saveFailed": "Not saved.",
+      "setupFailed": "Setup failed. Check that push-send is deployed with “Verify JWT” off.",
+      "noTables": "The notification tables do not exist. Run the SQL file of release 0.18.0.5."
+    }
   }
 }

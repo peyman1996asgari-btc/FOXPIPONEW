@@ -198,7 +198,11 @@ export default function CalculatorPage() {
                       label: t('result.riskPct'),
                       value: `${formatNumber((first.actual / plan.balance) * 100)}%`,
                     },
-                    { key: 'dist', label: t('result.distance'), value: `${formatNumber(first.dist, digits)} $` },
+                    {
+                      key: 'dist',
+                      label: t('result.distance'),
+                      value: `${formatNumber(first.dist, digits)} $`,
+                    },
                     { key: 'tp', label: t('levels.tp'), value: formatNumber(first.tp, digits), tone: 'good' },
                     { key: 'margin', label: t('result.margin'), value: usd(first.margin) },
                   ]}

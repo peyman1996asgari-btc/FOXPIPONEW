@@ -31,7 +31,13 @@ const schema = z.object({
       /** Stay out this long before and after a very important release; 0 is off. */
       newsMinutes: minutes(0),
     })
-    .catch({ enabled: false, allowed: ['london', 'newyork'], firstMinutes: 15, lastMinutes: 30, newsMinutes: 0 }),
+    .catch({
+      enabled: false,
+      allowed: ['london', 'newyork'],
+      firstMinutes: 15,
+      lastMinutes: 30,
+      newsMinutes: 0,
+    }),
   /** The person's own designs; null follows the admins' default. */
   clock: z.enum(CLOCK_STYLES).nullable().catch(null),
   timeline: z.enum(TIMELINE_STYLES).nullable().catch(null),

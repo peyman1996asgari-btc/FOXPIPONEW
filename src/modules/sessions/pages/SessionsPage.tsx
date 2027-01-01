@@ -1,5 +1,4 @@
 import { useTranslation } from 'react-i18next';
-import { useFocus } from '@/shared/market/focus';
 import { Panel } from '@/shared/ui';
 import { PageLayout } from '@/shared/layout';
 import { ClassicCards } from '../components/ClassicCards';
@@ -13,7 +12,6 @@ export default function SessionsPage() {
   const { t } = useTranslation('sessions');
   const { snapshot, settings } = useSnapshot();
   const { tz } = settings;
-  const focus = useFocus();
   const groups = [...new Set(EDUCATION.map((e) => e.group))];
 
   return (
@@ -25,9 +23,9 @@ export default function SessionsPage() {
         </Panel>
 
         {snapshot.overlap ? (
-          <p>{t(`overlapText.${snapshot.overlap.londonNewYork ? 'ldnny' : 'other'}.${focus}`)}</p>
+          <p>{t(`overlapText.${snapshot.overlap.londonNewYork ? 'ldnny' : 'other'}.forex`)}</p>
         ) : null}
-        <ClassicCards snapshot={snapshot} tz={tz} focus={focus} />
+        <ClassicCards snapshot={snapshot} tz={tz} />
 
         <Panel tone="education" title={t('learn')}>
           {groups.map((group) => (
@@ -46,7 +44,9 @@ export default function SessionsPage() {
           <p className={styles.muted}>{t('edu.disclaimer')}</p>
         </Panel>
 
-        <EconomicCalendar now={snapshot.now} tz={tz} />
+        <div id="calendar">
+          <EconomicCalendar now={snapshot.now} tz={tz} />
+        </div>
       </div>
     </PageLayout>
   );

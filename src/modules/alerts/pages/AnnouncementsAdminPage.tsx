@@ -14,6 +14,7 @@ import {
 import { SEVERITIES, announcementInputSchema } from '../data/alerts.schemas';
 import type { AnnouncementRow, Severity } from '../data/alerts.schemas';
 import { refreshAlerts } from '../alerts.store';
+import { PushAdminPanel } from '../components/PushAdminPanel';
 import styles from '../components/alerts.module.css';
 
 const TONE: Record<Severity, BadgeTone> = { info: 'info', warning: 'warning', critical: 'danger' };
@@ -214,6 +215,7 @@ export default function AnnouncementsAdminPage() {
           })}
         </ul>
       )}
+      <PushAdminPanel />
       <Dialog
         open={form !== null}
         onClose={() => setForm(null)}

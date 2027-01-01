@@ -13,7 +13,7 @@ const progress = (s: SessionState, now: number) =>
   s.open ? Math.min(100, Math.max(0, ((now - s.start) / (s.end - s.start)) * 100)) : 0;
 
 /** The session cards of 0.17.4.3: hours, state, countdown and progress; a tap shows behaviour and liquidity. */
-export function ClassicCards({ snapshot, tz, focus }: { snapshot: Snapshot; tz: string; focus: string }) {
+export function ClassicCards({ snapshot, tz }: { snapshot: Snapshot; tz: string }) {
   const { t } = useTranslation('sessions');
   const [open, setOpen] = useState<SessionId | null>(null);
   return (
@@ -48,7 +48,7 @@ export function ClassicCards({ snapshot, tz, focus }: { snapshot: Snapshot; tz: 
               <p>
                 {t('liquidity')} <Level value={LIQUIDITY[s.id]} />
               </p>
-              <p>{t(`behaviorText.${s.id}.${focus}`)}</p>
+              <p>{t(`behaviorText.${s.id}.forex`)}</p>
             </div>
           ) : null}
         </li>

@@ -17,7 +17,15 @@ import {
   TextArea,
   TextField,
 } from '@/shared/ui';
-import { addEvent, deleteEvent, listEvents, readConfig, refreshNow, saveConfig, updateEvent } from '../data/econ.repository';
+import {
+  addEvent,
+  deleteEvent,
+  listEvents,
+  readConfig,
+  refreshNow,
+  saveConfig,
+  updateEvent,
+} from '../data/econ.repository';
 import type { EconConfig } from '../data/econ.repository';
 import { loadNews } from '../data/news.store';
 import { formatValue } from '../logic/news';
@@ -142,7 +150,9 @@ export default function SessionsAdminPage() {
   });
   const levels = [3, 2, 1].map((l) => ({ value: String(l), label: t(`news.level.${l}`) }));
   const needle = search.trim().toLowerCase();
-  const shown = events.filter((e) => !needle || `${e.currency} ${e.name}`.toLowerCase().includes(needle)).slice(0, 80);
+  const shown = events
+    .filter((e) => !needle || `${e.currency} ${e.name}`.toLowerCase().includes(needle))
+    .slice(0, 80);
 
   return (
     <PageLayout title={t('admin.title')}>
@@ -151,7 +161,11 @@ export default function SessionsAdminPage() {
         {message ? <Notice tone={message.tone}>{message.text}</Notice> : null}
         {phase === 'loading' ? <Loader /> : null}
         {phase === 'failed' ? (
-          <ErrorState title={t('admin.notReady')} retryLabel={common('actions.retry')} onRetry={() => void load()} />
+          <ErrorState
+            title={t('admin.notReady')}
+            retryLabel={common('actions.retry')}
+            onRetry={() => void load()}
+          />
         ) : null}
         {phase === 'ready' && config ? (
           <>
@@ -200,7 +214,8 @@ export default function SessionsAdminPage() {
                 <Loader />
               )}
               <p className={styles.muted}>
-                {t('admin.lastRun')}: {config.last_run ? when.format(Date.parse(config.last_run)) : t('admin.never')}
+                {t('admin.lastRun')}:{' '}
+                {config.last_run ? when.format(Date.parse(config.last_run)) : t('admin.never')}
               </p>
               {config.last_error ? (
                 <Notice tone="warning">
@@ -264,7 +279,11 @@ export default function SessionsAdminPage() {
             </Panel>
 
             <Panel tone="sessions" title={t('admin.events')}>
-              <TextField label={t('admin.search')} value={search} onChange={(e) => setSearch(e.target.value)} />
+              <TextField
+                label={t('admin.search')}
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+              />
               <ul className={styles.adminList}>
                 {shown.map((e) => (
                   <li key={e.id}>
@@ -341,7 +360,12 @@ export default function SessionsAdminPage() {
               });
             }}
           >
-            <Select name="level" label={t('admin.level')} defaultValue={String(editing.importance)} options={levels} />
+            <Select
+              name="level"
+              label={t('admin.level')}
+              defaultValue={String(editing.importance)}
+              options={levels}
+            />
             <TextField
               name="actual"
               label={t('admin.actual')}

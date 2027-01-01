@@ -31,7 +31,12 @@ export const DEFAULTS = {
 export type Form = typeof DEFAULTS;
 
 /** A usual spread of each symbol, in its own price units. */
-export const SPREADS: Record<string, string> = { XAUUSD: '0.3', EURUSD: '0.0001', BTCUSD: '20', ETHUSD: '1.5' };
+export const SPREADS: Record<string, string> = {
+  XAUUSD: '0.3',
+  EURUSD: '0.0001',
+  BTCUSD: '20',
+  ETHUSD: '1.5',
+};
 
 /** What changes when another symbol is chosen: its contract size, and the spread unless the person typed one. */
 export function symbolFields(symbol: string, form: Form): Pick<Form, 'sym' | 'cs' | 'spr'> {
